@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Exam;
 
+use App\Enums\ExamDateOption;
 use App\Http\Dto\ExamIndexDto;
 use Carbon\Carbon;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -37,6 +38,7 @@ class ExamIndexRequest extends FormRequest
             'dateTo' => ['nullable', 'date'],
             'addressId' => ['nullable', 'integer', 'min:1'],
             'id' => ['nullable', 'integer', 'min:1'],
+            'dateOption' => ['nullable', 'string', 'in:' . implode(',', array_column(ExamDateOption::cases(), 'value'))],
         ];
     }
 
@@ -48,7 +50,8 @@ class ExamIndexRequest extends FormRequest
             examTypeId: $this->examTypeId,
             dateFrom: $this->dateFrom ? Carbon::parse($this->dateFrom) : null,
             dateTo: $this->dateTo ? Carbon::parse($this->dateTo): null,
-            cancelled: $this->cancelled
+            cancelled: $this->cancelled,
+            dateOption:$this->dateOption
         );
     }
 }

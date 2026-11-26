@@ -42,7 +42,7 @@ class ExamType extends Model
     public static function cached()
     {
         return Cache::rememberForever('exam_types', function () {
-            return self::all();
+            return self::select(['id', 'name'])->get();
         });
     }
 }

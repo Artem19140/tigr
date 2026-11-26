@@ -21,13 +21,33 @@ class GetExams
         $dateTo =  $dto->dateTo ?? false;
         $addressId =  $dto->addressId ?? false;
         $cancelled =  $dto->cancelled ?? false;
+        $dateOption = $dto->dateOption ?? false;
         $perPage = 10;
         
+        if($dateOption && $dateOption !== 'any'){
+            $now = now();
+
+            if($dateOption === 'today'){
+                $dateFrom = $now->copy();
+                $dateTo = $now->copy();
+            }
+
+            if($dateOption === 'yesterday'){
+                $dateFrom = $now->copy()->subDay();
+                $dateTo = $now->copy()->subDay();
+            }
+
+            if($dateOption === 'tomorrow'){
+                $dateFrom = $now->copy()->addDay();
+                $dateTo = $now->copy()->addDay();
+            }
+            
+        }
+
         $id = $dto->id ?? false;
 
         $query = Exam::with(['type'])
             ->withCount(['enrollments']);
-
 
         $query->visibleFor($employee);
 

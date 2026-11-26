@@ -55,27 +55,12 @@ const disabled = computed(() =>
 
     <v-container>
         <div class="mx-auto max-w-xl">
-            <v-card class="overflow-hidden rounded-xl">
-                <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-gray-900">
-                        МинОбрНауки
-                    </div>
-
-                    <div class="mt-1 text-sm text-gray-500">
-                        Выберите период для формирования данных.
-                    </div>
-                </v-card-text>
-
+            <v-card
+                title="МинОбрНауки"
+                subtitle="Выберите период для формирования данных."
+            >
                 <v-card-text class="px-6">
                     <div class="space-y-4">
-                        <v-checkbox
-                            v-model="http.lastWeek"
-                            label="Предыдущая неделя"
-                            :error-messages="http.errors.lastWeek"
-                            density="comfortable"
-                            hide-details="auto"
-                        />
-
                         <div v-if="!http.lastWeek">
                             <AppPeriodDate
                                 v-model:date-from="http.dateFrom"
@@ -83,6 +68,14 @@ const disabled = computed(() =>
                                 :errors="http.errors"
                             />
                         </div>
+
+                        <v-checkbox
+                            v-model="http.lastWeek"
+                            label="Предыдущая неделя"
+                            :error-messages="http.errors.lastWeek"
+                            density="comfortable"
+                            hide-details="auto"
+                        />
                     </div>
                 </v-card-text>
 

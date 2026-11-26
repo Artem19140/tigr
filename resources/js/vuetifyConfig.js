@@ -32,19 +32,25 @@ export const vuetify = createVuetify({
           info: '#0284C7',
           'on-surface': '#1e293b',
           'on-background': '#1e293b',
-          'create' : '#10b767'
+          'create' : '#10b767',
         }
       }
     }
   },
-   locale: {
+    locale: {
     locale: 'ru',
     fallback: 'ru',
     messages: { ru },
   },
   defaults:{
     VCard:{
-      rounded:'xl'
+      rounded:'xl',
+    },
+    VCardTitle:{
+      class: 'text-title-medium font-weight-semibold mt-4 text-gray-900'
+    },
+    VCardSubtitle: {
+      class: 'text-title-small mt-1 text-gray-500'
     },
     VTextField:{
       density:"comfortable",
@@ -56,6 +62,11 @@ export const vuetify = createVuetify({
       variant:'outlined',
       rounded:'lg',
       PersistentHint:true
+    },
+    VSelect:{
+      density:"comfortable",
+      variant:'outlined',
+      rounded:'lg'
     },
     VNumberInput:{
       density:"comfortable",

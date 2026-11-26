@@ -18,6 +18,7 @@ const props = defineProps<{
 }>()
 
 const headers = [
+	{title : ""},
 	{title : "ФИО",sortable: false, key: 'fullName', align: 'start' },
 	{title : "Дата рождения",sortable: false, key: 'dateBirth', align: 'start' },
 ]

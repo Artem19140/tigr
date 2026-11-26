@@ -59,54 +59,58 @@ watch(() => props.current,
         <title>Мои экзамены</title>
     </Head>
     <v-container> 
-        <BaseTable
-            :elements="exams.data"
-            :headers="headers"
-            title="Мои экзамены"
-            @row-click="( item:ExamIndex ) => router.visit(item.show.url, {
-                method:item.show.method
-            })"
-        >
-            <template #header-left>
-                <div class="grid grid-cols-[40px_minmax(0,1fr)_40px] gap-2 items-center">
-                    <v-btn
-                        variant="text"
-                        :icon="mdiChevronLeft"
-                        :disabled="loading"
-                        @click="visit(props.links.prev)"
-                      
-                    />
+        <div
+            class="max-w-4xl m-auto"
+        >   
+            <BaseTable
+                :elements="exams.data"
+                :headers="headers"
+                title="Мои экзамены"
+                @row-click="( item:ExamIndex ) => router.visit(item.show.url, {
+                    method:item.show.method
+                })"
+            >
+                <template #header-left>
+                    <div class="grid grid-cols-[40px_minmax(0,1fr)_40px] gap-2 items-center">
+                        <v-btn
+                            variant="text"
+                            :icon="mdiChevronLeft"
+                            :disabled="loading"
+                            @click="visit(props.links.prev)"
+                        
+                        />
 
-                    <v-date-input
-                        v-model="currentDate"
-                        hide-details
-                        width="140"
-                    />
+                        <v-date-input
+                            v-model="currentDate"
+                            hide-details
+                            width="140"
+                        />
 
-                    <v-btn
-                        variant="text"
-                        :icon="mdiChevronRight"
-                        :disabled="loading"
-                        @click="visit(props.links.next)"
-                    />
-                </div>
-            </template>
+                        <v-btn
+                            variant="text"
+                            :icon="mdiChevronRight"
+                            :disabled="loading"
+                            @click="visit(props.links.next)"
+                        />
+                    </div>
+                </template>
 
-            <template #item.capacity="{ item }">
-                <span
-                    :class="item?.enrollmentsCount >= item?.capacity
-                        ? 'rounded-full bg-red-500 px-2 py-1 text-white'
-                        : ''"
-                    >
-                    {{ `${item?.enrollmentsCount} / ${item?.capacity}` }}
-                </span>
-            </template>
+                <template #item.capacity="{ item }">
+                    <span
+                        :class="item?.enrollmentsCount >= item?.capacity
+                            ? 'rounded-full bg-red-500 px-2 py-1 text-white'
+                            : ''"
+                        >
+                        {{ `${item?.enrollmentsCount} / ${item?.capacity}` }}
+                    </span>
+                </template>
+                
+
+                <template #item.beginTime="{ item }">
+                    {{ new DateFormatter(item.beginTime).format('H:i • d M Y') }}
+                </template>
             
-
-            <template #item.beginTime="{ item }">
-                {{ new DateFormatter(item.beginTime).format('H:i • d M Y') }}
-            </template>
-        
-        </BaseTable>
+            </BaseTable>
+        </div>
     </v-container>
 </template>

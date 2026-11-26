@@ -38,17 +38,10 @@ const download = () => {
 
     <v-container>
         <div class="mx-auto max-w-xl">
-            <v-card class="overflow-hidden rounded-xl">
-                <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-gray-900">
-                        Плоская таблица
-                    </div>
-
-                    <div class="mt-1 text-sm text-gray-500">
-                        Выберите период для формирования таблицы.
-                    </div>
-                </v-card-text>
-
+            <v-card 
+                title="Плоская таблица"
+                subtitle="Выберите период для формирования таблицы"
+            >
                 <v-card-text class="px-6">
                     <AppPeriodDate
                         :errors="http.errors"
@@ -57,7 +50,7 @@ const download = () => {
                     />
                 </v-card-text>
 
-                <v-card-text class="px-6 pb-6">
+                <v-card-text>
                     <div class="flex justify-end">
                         <v-btn
                             color="primary"

@@ -9,7 +9,7 @@ const props = defineProps<{
 }>()
 
 const page = usePage<any>()
-const menu =  computed(() => page.props?.auth?.navigation.exam)
+const menu = computed(() => page.props?.auth?.navigation.exam)
 
 const activeItem = ref(page.url ?? '')
 </script>

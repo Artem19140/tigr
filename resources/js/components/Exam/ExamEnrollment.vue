@@ -61,7 +61,10 @@ onUnmounted(() => {
             :error-messages="http.errors.examTypeId"
             :loading="examTypesHttp.processing"
             :disabled="examTypesHttp.processing"
+            :persistent-hint="examTypesHttp.processing"
+            :hint="examTypesHttp.processing ? 'Идет загрузка' : '' "
             hide-details="auto"
+            clearable
         />
 
         <v-autocomplete
@@ -72,7 +75,9 @@ onUnmounted(() => {
             label="Дата и время"
             :error-messages="examValidationErrors"
             :loading="http.processing"
-            :disabled="http.processing"
+            :disabled="http.processing || examTypesHttp.processing || !http.examTypeId"
+            :persistent-hint="http.processing"
+            :hint="http.processing ? 'Идет загрузка списка экзаменов...' : '' "
             hide-details="auto"
         />
 

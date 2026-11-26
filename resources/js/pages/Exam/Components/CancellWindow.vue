@@ -39,18 +39,11 @@ const back = () => {
         max-width="600"
         persistent
     >
-        <v-card class="overflow-hidden">
-            <div class="px-6 pt-6">
-                <div class="text-lg font-semibold text-gray-900">
-                    Отмена экзамена
-                </div>
-
-                <div class="mt-1 text-sm text-gray-500">
-                    Укажите причину отмены и подтвердите действие.
-                </div>
-            </div>
-
-            <v-card-text class="px-6">
+        <v-card
+            title="Отмена экзамена"
+            subtitle="Укажите причину отмены и подтвердите действие."
+        >
+            <v-card-text>
                 <div class="mt-4 rounded-lg bg-gray-50 px-4 py-3">
                     <div class="flex items-center justify-between gap-4">
                         <span class="text-sm text-gray-500">

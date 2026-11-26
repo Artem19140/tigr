@@ -6,14 +6,29 @@ use App\Enums\CounterKey;
 use App\Exceptions\CounterNotFoundException;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Counter extends Model
 {
+    use LogsActivity;
+
     protected $fillable = [
         'key',
         'value',
         'last_increment_at'
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly([
+                'value',
+                'last_increment_at'
+            ])
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges();
+    }
 
     protected $casts = [
         'key' => CounterKey::class,

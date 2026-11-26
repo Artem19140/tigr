@@ -92,9 +92,6 @@ class ForeignNationalController
             );
 
         return response()->json([
-            // 'redirectUrl' => route('enrollments.full-documents', [
-            //     'enrollment' => $enrollement
-            // ])
             'redirectUrl' => route('foreign-nationals.show', [
                 'foreign_national' => $enrollement->foreign_national_id,
                 'redirectUrl' => route('enrollments.full-documents', [

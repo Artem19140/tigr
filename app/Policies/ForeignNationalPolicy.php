@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-use App\Enums\EmployeeRole;
 use App\Enums\Permission;
 use App\Models\Employee;
 use App\Models\ForeignNational;

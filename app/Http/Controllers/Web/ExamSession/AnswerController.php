@@ -39,8 +39,6 @@ class AnswerController
             return $answer;
         });
 
-        
-
         return new AttemptAnswerResource($updatedAnswer);
     }
 }

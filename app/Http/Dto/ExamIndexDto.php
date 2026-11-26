@@ -12,7 +12,8 @@ final readonly class ExamIndexDto
         public int | null $examTypeId,
         public Carbon | null $dateFrom,
         public Carbon | null $dateTo,
-        public bool | null $cancelled
+        public bool | null $cancelled,
+        public string | null $dateOption
     ){}
 
     public function toFilters()
@@ -23,7 +24,8 @@ final readonly class ExamIndexDto
             'examTypeId' =>   $this->examTypeId,
             'dateFrom' =>  $this->dateFrom?->format('Y-m-d'),
             'dateTo' =>  $this->dateTo?->format('Y-m-d'),
-            'cancelled' =>  $this->cancelled
+            'cancelled' =>  $this->cancelled,
+            'dateOption' => $this->dateOption
         ];
     }
 }

@@ -67,6 +67,10 @@ class MainMenuNavigation
                     'rolesMatrix' => [
                         'url' => route('platform-admin.roles-matrix', [], false),
                         'label' => 'Матрица ролей'
+                    ],
+                    'audit' => [
+                        'url' => route('platform-admin.audit', [], false),
+                        'label' => 'Аудит'
                     ]
                 ]
             ]

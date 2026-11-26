@@ -89,7 +89,7 @@ class HandleInertiaRequests extends Middleware
                 'url' => route('logout', [], false)
             ],
             'logoutAll' => [
-                'url' => route('logout.all', [], false)
+                'url' => route('logout-all', [], false)
             ]
         ];
 

@@ -5,9 +5,7 @@ import { router, usePage } from '@inertiajs/vue3'
 import { useDisplay } from 'vuetify'
 import { useConfirm } from '@/composables/useConfirm'
 import FileViewModal from '@/components/Modals/FileViewModal.vue'
-import BaseThreeDotDropdown from '@/components/BaseComponents/BaseThreeDotDropdown/BaseThreeDotDropdown.vue'
 import BaseLayout from './BaseLayout.vue'
-import LogoutAllDevicesModal from './LogoutAllDevicesModal.vue'
 
 import {
     mdiPaw,
@@ -20,6 +18,7 @@ import {
     mdiFileSign,
     mdiMenu,
     mdiClipboardList,
+    mdiDevices,
 } from '@mdi/js'
 import ProductionBadge from '@/components/ProductionBadge.vue'
 
@@ -41,7 +40,6 @@ const employeeName = computed(
 )
 
 const drawer = ref(false)
-const logoutAll = ref(false)
 
 const activeItem = ref<string[]>([page.url ?? ''])
 const opened = ref<string[]>([])
@@ -146,7 +144,7 @@ type MenuKey = keyof typeof menuProps
                 <v-list
                     v-model:selected="activeItem"
                     v-model:opened="opened"
-                    density="comfortable"
+                    density="compact"
                     nav
                     class="px-2 pt-3"
                 >
@@ -198,25 +196,22 @@ type MenuKey = keyof typeof menuProps
               
                 <div class="mt-auto px-2 pb-3">
                     <v-list
-                        density="comfortable"
+                        density="compact"
                         nav
                         class="pa-0"
                     >
+                        <v-list-item
+                            title="Другие устройства"
+                            :prepend-icon="mdiDevices"
+                            @click="router.visit('/auth/sessions')"
+                        />
+                                
                         <v-list-item
                             title="Выйти из аккаунта"
                             :prepend-icon="mdiLogout"
                             class="rounded-lg"
                             @click="logout"
-                        >
-                            <template #append>
-                                <BaseThreeDotDropdown nav>
-                                    <v-list-item
-                                        title="Выйти с других устройств"
-                                        @click.stop="logoutAll = true"
-                                    />
-                                </BaseThreeDotDropdown>
-                            </template>
-                        </v-list-item>
+                        />
                     </v-list>
                 </div>
             </div>
@@ -227,11 +222,6 @@ type MenuKey = keyof typeof menuProps
         />
         <slot />
     </BaseLayout>
-
-    <LogoutAllDevicesModal
-        v-model="logoutAll"
-        :url="navigation.auth.logoutAll.url"
-    />
 
     <FileViewModal />
 </template>

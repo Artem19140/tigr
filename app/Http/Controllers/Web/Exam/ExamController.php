@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Web\Exam;
 
 use App\Enums\BusinessCode;
-use App\Enums\Permission;
+use App\Enums\ExamDateOption;
 use App\Exceptions\BusinessException;
 use App\Http\Resources\Exam\ExamEditResource;
 use App\Http\Resources\Exam\ExamResource;
@@ -56,7 +56,11 @@ class ExamController
         );
         
         Inertia::flash([
-            'filters' => $dto->toFilters()
+            'filters' => $dto->toFilters(),
+            'dateOptions' => array_map(fn(ExamDateOption $item) => [
+                'value' => $item->value,
+                'label' => $item->label()
+            ], ExamDateOption::cases())
         ]);
         
         return Inertia::render('Exam/Index', [

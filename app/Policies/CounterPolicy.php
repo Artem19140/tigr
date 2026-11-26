@@ -20,6 +20,4 @@ class CounterPolicy
             Permission::CountersUpdate
         );
     }
-
-    
 }

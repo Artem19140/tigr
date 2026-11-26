@@ -95,6 +95,7 @@ const cancel = async () => {
     form.cancel()
     router.visit(props.backUrl)
 }
+
 </script>
 
 <template>

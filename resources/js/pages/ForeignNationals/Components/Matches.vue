@@ -120,7 +120,6 @@ const matchRequest = () => {
                 v-if="matchesCount"
                 location="bottom start"
                 :close-on-content-click="true"
-
             >
                 <template #activator="{ props }">
                     <v-btn

@@ -5,6 +5,7 @@ namespace App\Modules\Employee;
 use App\Http\Dto\EmployeeDto;
 use App\Models\Employee;
 use Illuminate\Support\Facades\DB;
+use Spatie\Activitylog\Enums\ActivityEvent;
 
 class CreateEmployee
 {
@@ -28,9 +29,20 @@ class CreateEmployee
                 'patronymic' => $dto->patronymic,
                 'email' => $dto->email
             ]);
-
+            
             $roles = $employee->roles()->sync($dto->rolesIds);
 
+            $onlyDirty = array_filter($roles, 
+                fn(array $item) => ! empty($item)
+            );
+
+            activity()
+                ->event(ActivityEvent::Created)
+                ->performedOn($employee)
+                ->withProperties([
+                    'roles' => $onlyDirty
+                ])
+                ->log('created');
             return $employee;
         });
         

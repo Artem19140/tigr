@@ -47,8 +47,6 @@ const change = () => {
             class="w-100 max-w-md mx-auto"
         >
             <v-card-text>
-
-            
                 <div class="text-center">
                     <h1 class="text-xl font-semibold tracking-tight text-gray-900">
                         Смена пароля

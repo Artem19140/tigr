@@ -53,20 +53,11 @@ const cancel = async () => {
 <template>
     <v-container>
         <div class="mx-auto max-w-2xl">
-            <v-card class="overflow-hidden rounded-xl">
-                <!-- Header -->
-                <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-gray-900">
-                        Редактирование экзамена
-                    </div>
-
-                    <div class="mt-1 text-sm text-gray-500">
-                        Измените параметры экзамена и сохраните изменения.
-                    </div>
-                </v-card-text>
-
-                <!-- Form -->
-                <v-card-text class="px-6">
+            <v-card
+                title="Редактирование экзамена"
+                subtitle="Измените параметры экзамена и сохраните изменения."
+            >
+                <v-card-text>
                     <div
                         v-if="exam.data.hasEnrollment"
                         class="mb-5 rounded-lg bg-gray-50 px-4 py-3 text-sm leading-relaxed text-gray-500"
@@ -84,8 +75,7 @@ const cancel = async () => {
                     />
                 </v-card-text>
 
-                <!-- Actions -->
-                <v-card-text class="px-6 pb-6">
+                <v-card-text>
                     <div class="flex justify-end gap-2">
                         <v-btn
                             variant="text"

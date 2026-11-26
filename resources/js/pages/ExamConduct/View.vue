@@ -112,7 +112,6 @@ const search = ref<string>('')
                     density="compact"
                     label="Поиск"
                     :prepend-inner-icon="mdiMagnify"
-                    variant="outlined"
                     hide-details
                     max-width="320"
                 />

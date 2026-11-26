@@ -12,10 +12,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Employee extends Authenticatable
 {
     use  HasFactory, Notifiable;
+    use LogsActivity;
 
     /** @use HasFactory<EmployeeFactory> */
     use HasFactory, Notifiable;
@@ -34,6 +37,23 @@ class Employee extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    protected static $doNotRecordEvents = ['created'];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly([
+                'surname',
+                'name',
+                'patronymic',
+                'email',
+                'is_active',
+                'password_set_at'
+            ])
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges();
+    }
 
     protected function casts(): array
     {

@@ -25,7 +25,6 @@ function required (v:any) {
 
 <template>
     <div class="space-y-6">
-        <!-- Основные параметры -->
         <div>
             <div class="mb-4 text-sm font-semibold text-gray-700">
                 Основные параметры
@@ -42,8 +41,6 @@ function required (v:any) {
                     :error-messages="form.errors.examTypeId"
                     :disabled="hasEnrollment"
                     clearable
-                    variant="outlined"
-                    density="comfortable"
                     :prepend-inner-icon="mdiSchoolOutline"
                 />
 
@@ -54,8 +51,6 @@ function required (v:any) {
                         :rules="[required]"
                         :disabled="hasEnrollment"
                         :error-messages="form.errors.date"
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <v-text-field
@@ -65,16 +60,8 @@ function required (v:any) {
                         :rules="[required]"
                         :disabled="hasEnrollment"
                         :error-messages="form.errors.time"
-                        variant="outlined"
-                        density="comfortable"
                     />
-
-                    
                 </div>
-
-                <!-- <div
-                    class="text-center p-4 bg-gray-50 border rounded-lg border-grey-1"
-                >Минимальное время </div> -->
 
                 <v-number-input
                     v-model="form.capacity"
@@ -83,14 +70,10 @@ function required (v:any) {
                     :min="0"
                     :error-messages="form.errors.capacity"
                     :prepend-inner-icon="mdiAccountGroupOutline"
-                    control-variant="hidden"
-                    variant="outlined"
-                    density="comfortable"
+                    control-variant="hidden"                
                 />
             </div>
         </div>
-
-        <!-- Место и экзаменаторы -->
         <div>
             <div class="mb-4 text-sm font-semibold text-gray-700">
                 Место и экзаменаторы

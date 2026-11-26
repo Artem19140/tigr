@@ -77,18 +77,11 @@ const isOpen = ref<boolean>(false)
 
         <v-container>
             <div class="space-y-5 max-w-6xl m-auto">
-                <v-card>
-                    <v-card-text class="px-6 pt-6">
-                        <div class="text-lg font-semibold text-gray-900">
-                            Информация
-                        </div>
-
-                        <div class="mt-1 text-sm text-gray-500">
-                            Основные сведения об экзамене.
-                        </div>
-                    </v-card-text>
-
-                    <v-card-text class="px-6 pb-6">
+                <v-card
+                    title="Информация"
+                    subtitle="Основные сведения об экзамене."
+                >
+                    <v-card-text>
                         <ExamInfo 
                             :exam="exam.data" 
                             :updateCountersUrl="updateCountersUrl"
@@ -96,18 +89,11 @@ const isOpen = ref<boolean>(false)
                     </v-card-text>
                 </v-card>
 
-                <v-card>
-                    <v-card-text class="px-6 pt-6">
-                        <div class="text-lg font-semibold text-gray-900">
-                            Документы
-                        </div>
-
-                        <div class="mt-1 text-sm text-gray-500">
-                            Документы, связанные с экзаменом.
-                        </div>
-                    </v-card-text>
-
-                    <v-card-text class="px-6 pb-6">
+                <v-card
+                    title="Документы"
+                    subtitle="Документы, связанные с экзаменом."
+                >
+                    <v-card-text>
                         <ExamDocuments :documents="documents" />
                         <div
                             v-if="documents.results?.availability.code === reviewStatus"
@@ -118,18 +104,11 @@ const isOpen = ref<boolean>(false)
                     </v-card-text>
                 </v-card>
 
-                <v-card>
-                    <v-card-text class="px-6 pt-6">
-                        <div class="text-lg font-semibold text-gray-900">
-                            Запись
-                        </div>
-
-                        <div class="mt-1 text-sm text-gray-500">
-                            Список записанных на экзамен.
-                        </div>
-                    </v-card-text>
-
-                    <v-card-text class="px-6 pb-6">
+                <v-card
+                    title="Запись"
+                    subtitle="Список записанных на экзамен."
+                >
+                    <v-card-text>
                         <EnrollmentsTable :exam="exam.data" />
                     </v-card-text>
                 </v-card>

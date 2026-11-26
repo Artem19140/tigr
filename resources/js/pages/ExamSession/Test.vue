@@ -55,9 +55,16 @@ document.addEventListener(
     handleFullscreenChange
 )
 
-onUnmounted(() => {
+onUnmounted(async () => {
     stopTimer()
-     document.removeEventListener(
+
+    try{
+        await document.exitFullscreen()
+    } catch (error) {
+        console.error('Fullscreen exit error:', error)
+    }
+    
+    document.removeEventListener(
         'fullscreenchange',
         handleFullscreenChange
     )

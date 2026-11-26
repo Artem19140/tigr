@@ -7,6 +7,7 @@ use App\Modules\Exam\ExamBeforeSaveValidator;
 use App\Exceptions\BusinessException;
 use App\Http\Dto\ExamDto;
 use App\Models\Exam;
+use App\Support\ModelChangesBuilder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Spatie\Activitylog\Enums\ActivityEvent;
@@ -16,6 +17,7 @@ final class UpdateExam
     public function __construct(
         protected ExamEditRules $examEditRules,
         protected ExamBeforeSaveValidator $examBeforeSaveValidator,
+        protected ModelChangesBuilder $changesBuilder
     ) {}
 
     public function execute(
@@ -51,8 +53,8 @@ final class UpdateExam
                 ->withProperties([
                     'examiners' => $onlyDirty
                 ])
-                ->withChanges($exam->getDirty())
-                ->log('');
+                ->withChanges($this->changesBuilder->build($exam))
+                ->log('updated');
 
             return $exam;
         });

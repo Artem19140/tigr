@@ -42,17 +42,10 @@ const items = [
 
     <v-container>
         <div class="mx-auto max-w-xl">
-            <v-card class="overflow-hidden rounded-xl">
-                <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-gray-900">
-                        ФИС ФРДО
-                    </div>
-
-                    <div class="mt-1 text-sm text-gray-500">
-                        Выберите тип и дату для формирования данных.
-                    </div>
-                </v-card-text>
-
+            <v-card
+                title="ФИС ФРДО"
+                subtitle="Выберите тип и дату для формирования данных."
+            >
                 <v-card-text class="px-6">
                     <div class="space-y-5">
                         <v-autocomplete

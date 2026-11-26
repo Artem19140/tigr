@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue';
-import countries from '@data/countries.json'
+import { computed, onMounted, ref, watch } from 'vue';
 import AppOptionalInput from '@/components/UI/AppOptionalInput/AppOptionalInput.vue';
 import { ForeignNationalCreate, ForeignNationalEditForm } from '@/interfaces/ForeignNational';
 import Matches from './Matches.vue';
+import { useHttp } from '@inertiajs/vue3';
 
 const props = defineProps<{
     errors:any,
@@ -25,12 +25,29 @@ watch(() => form.value.noPhone, () => {
     if(!form.value.noPhone) return
     form.value.phone = null
 })
+
+const countries = ref<Array<Country | undefined>>([])
+
+const countriesApi = useHttp<{}, Array<Country>>()
+
+onMounted(() => {
+    countriesApi.get('/storage/countries.json', {
+        onSuccess(response, httpResponse) {
+            console.log(response) 
+            countries.value = response
+        },
+    })
+})
+
+interface Country{
+    text: string,
+    value: string
+}
 </script>
 
 <template>
     <div class="space-y-5">
-
-        <v-card class="overflow-hidden rounded-xl">
+        <v-card>
             <v-card-text class="px-6 pt-6">
                 <div class="text-xl font-semibold text-gray-900">
                     Данные иностранного гражданина
@@ -53,8 +70,6 @@ watch(() => form.value.noPhone, () => {
                         :rules="[required]"
                         :readonly="readonly"
                         :error-messages="errors.surname"
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <v-text-field
@@ -63,8 +78,6 @@ watch(() => form.value.noPhone, () => {
                         :rules="[required]"
                         :readonly="readonly"
                         :error-messages="errors.name"
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <AppOptionalInput
@@ -101,8 +114,6 @@ watch(() => form.value.noPhone, () => {
                         :rules="[required]"
                         :readonly="readonly"
                         :error-messages="errors.surnameLatin"
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <v-text-field
@@ -111,8 +122,6 @@ watch(() => form.value.noPhone, () => {
                         :rules="[required]"
                         :readonly="readonly"
                         :error-messages="errors.nameLatin"
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <AppOptionalInput
@@ -146,6 +155,9 @@ watch(() => form.value.noPhone, () => {
                         :rules="[required]"
                         :readonly="readonly"
                         :error-messages="errors.citizenship"
+                        :loading="countriesApi.processing"
+                        :persistent-hint="countriesApi.processing"
+                        :hint="countriesApi.processing ? 'Идет загрузка списка стран...' : ''"
                         clearable
                     />
 
@@ -197,8 +209,6 @@ watch(() => form.value.noPhone, () => {
                         :readonly="readonly"
                         :error-messages="errors.issuedBy"
                         clearable
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <v-date-input
@@ -207,8 +217,6 @@ watch(() => form.value.noPhone, () => {
                         :rules="[required]"
                         :readonly="readonly"
                         :error-messages="errors.issuedDate"
-                        variant="outlined"
-                        density="comfortable"
                     />
                 </div>
             </v-card-text>
@@ -224,8 +232,6 @@ watch(() => form.value.noPhone, () => {
                     :rules="[required]"
                     :readonly="readonly"
                     :error-messages="errors.addressReg"
-                    variant="outlined"
-                    density="comfortable"
                 />
             </v-card-text>
 
@@ -251,7 +257,6 @@ watch(() => form.value.noPhone, () => {
                         v-model="form.noPhone"
                         label="Нет номера"
                         :error-messages="errors.noPhone"
-                        density="comfortable"
                         hide-details="auto"
                     />
                 </div>

@@ -7,7 +7,6 @@ use App\Exceptions\AttemptAnswerValidationException;
 use App\Models\Answer;
 use App\Models\AttemptAnswer;
 use App\Models\TaskVariant;
-use Illuminate\Support\Facades\DB;
 
 class SingleChoiceTaskHandler implements AnswerHandlerInterface
 {
@@ -68,27 +67,5 @@ class SingleChoiceTaskHandler implements AnswerHandlerInterface
             'answer_id' => $answer->id,
             'mark' => $mark
         ]);
-    }
-
-    protected function fd()
-    {
-        DB::transaction(function(){
-            AttemptAnswer::query()
-                ->whereHas('taskVariant.task',function($query){
-                    $query->where('type', TaskType::SingleChoice);
-                })
-                ->chunkById(200, function($answers){
-                    foreach($answers as $answer){
-
-                        if($answer->answer){
-                            $answer->update([
-                                'answer_id' => $answer->answer['id']
-                            ]);
-                        }
-                        
-                    }
-                });
-        });
-    }
-    
+    }    
 }

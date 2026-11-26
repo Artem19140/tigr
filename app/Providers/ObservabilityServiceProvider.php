@@ -18,9 +18,10 @@ class ObservabilityServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        DB::listen(function ($query) {
-            if ($query->time > 300) {
-                Log::warning('Slow query', [
+        $dbTresholdMs = 300;
+        DB::listen(function ($query) use($dbTresholdMs) {
+            if ($query->time > $dbTresholdMs) {
+                Log::warning("A db query took longer than $dbTresholdMs ms.", [
                     'sql' => $query->sql,
                     'time' => $query->time,
                 ]);
@@ -34,10 +35,14 @@ class ObservabilityServiceProvider extends ServiceProvider
             ]);
         });
 
+        $requestTresholdMs = 1000;
         $this->app[HttpKernel::class]->whenRequestLifecycleIsLongerThan(
-            1000,
-            function ($startedAt, $request, $response) {
-                Log::warning("A request took longer than 1 seconds.");
+            $requestTresholdMs,
+            function ($startedAt, $request, $response) use($requestTresholdMs) {
+                
+                Log::warning("A request took longer than $requestTresholdMs ms.", [
+                    'duration_ms' =>$startedAt->diffInMilliseconds(now())
+                ]);
             }
         );
     }

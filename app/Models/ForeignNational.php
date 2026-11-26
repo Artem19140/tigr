@@ -57,10 +57,7 @@ class ForeignNational extends Authenticatable
 
     public function getActivitylogOptions(): LogOptions
     {
-        return LogOptions::defaults()
-            ->logFillable()
-            ->logOnlyDirty()
-            ->dontLogEmptyChanges();
+        return LogOptions::defaults();
     }
 
     public function getAuthPassword(): string
@@ -70,7 +67,8 @@ class ForeignNational extends Authenticatable
 
     public function exams(): BelongsToMany
     {
-        return $this->belongsToMany(Exam::class, 'enrollments')->withPivot('reg_number', 'has_payment');
+        return $this->belongsToMany(Exam::class, 'enrollments')
+            ->withPivot('reg_number', 'has_payment');
     }
 
     public function enrollments(): HasMany
@@ -102,8 +100,6 @@ class ForeignNational extends Authenticatable
     {
         return $this->enrollments()->one()->latestOfMany();
     }
-
-    
 
     protected function fullPassport(): Attribute
     {

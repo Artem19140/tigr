@@ -75,7 +75,6 @@ function cleanFilters(data: Record<string, any>) {
                 class="rounded-lg"
             >
                 <v-badge
-                    
                     color="error"
                     :model-value="filledCount"
                     dot

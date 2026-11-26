@@ -77,7 +77,8 @@ export interface ExamFilters  {
     cancelled?: boolean,
     examTypeId?: number,
     dateTo?: string,
-    id?:number 
+    id?:number,
+    dateOption? : string
 }
 
 export interface ExamConduct  {
