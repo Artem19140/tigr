@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Exam;
 
+use App\Support\DateTimeFormatter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -16,7 +17,9 @@ class ExamIndexResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'beginTime' => $this->resource->beginTimeLocal()->toIso8601String(),
+            'beginTime' => $request->routeIs('my-exams.index') 
+                ?   $this->resource->beginTimeLocal()->format('H:i')
+                :   DateTimeFormatter::format($this->resource->beginTimeLocal()),
             'capacity' => $this->capacity,
             'shortName' => $this->whenLoaded('type', fn () => $this->shortName()),
             'enrollmentsCount' => $this->whenCounted('enrollments_count'),

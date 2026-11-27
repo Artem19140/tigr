@@ -51,7 +51,6 @@ const begin = () => {
                       elevation="0"
                   >
                       <v-card-text class="pa-5 pa-sm-8">
-                          <!-- Заголовок -->
                           <div class="mb-8 text-center">
                               <v-avatar
                                   color="primary-lighten-5"
@@ -74,7 +73,6 @@ const begin = () => {
                               </div>
                           </div>
 
-                          <!-- Информация об экзамене -->
                           <v-list
                               class="pa-0 mb-8"
                               bg-color="transparent"
@@ -181,11 +179,10 @@ const begin = () => {
                               </div>
                           </v-alert>
 
-                          <!-- Кнопки -->
                           <v-row
                               align="center"
                               justify="center"
-                              dense
+                              density="compact"
                           >
                               <v-col cols="auto">
                                   <v-btn

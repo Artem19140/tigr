@@ -23,7 +23,7 @@ const props = defineProps<{
 
 const headers = [
     {title:'Название', key:"shortName",sortable:false, align:'center'},
-    {title:'Дата', key:"beginTime",sortable:false, align:'start'},
+    {title:'Время', key:"beginTime",sortable:false, align:'start'},
     {title:'Запись', key:"capacity", sortable:false, align:'start'},
 ]
 
@@ -107,7 +107,7 @@ watch(() => props.current,
                 
 
                 <template #item.beginTime="{ item }">
-                    {{ new DateFormatter(item.beginTime).format('H:i • d M Y') }}
+                    {{ item.beginTime }}
                 </template>
             
             </BaseTable>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web\ExamConduct;
 use App\Http\Resources\Exam\ExamConductResource;
 use App\Models\Enrollment;
 use App\Models\Exam;
+use App\Modules\Exam\ExamGoingRules;
 use App\Modules\ExamConduct\ProtocolCommentRules;
 use App\Modules\ExamConduct\UpdateProtocolComment;
 use Illuminate\Http\RedirectResponse;
@@ -24,7 +25,8 @@ class ExamConductController
 {
     #[Get('{exam}/conduct', 'exams.conduct')]
     public function show(
-        Exam $exam
+        Exam $exam,
+        ExamGoingRules $rules
     ): \Inertia\Response {
         
         $exam->load([
@@ -55,7 +57,6 @@ class ExamConductController
             $enrollment->setRelation('exam', $exam);
             $enrollment->attempt?->setRelation('exam', $exam);
         });
-
         return Inertia::render('ExamConduct/View', [
             'exam' => new ExamConductResource($exam),
             'commentUrl' => route('exams.protocol-comments.edit', [

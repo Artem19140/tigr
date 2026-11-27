@@ -55,36 +55,41 @@ export const vuetify = createVuetify({
     VTextField:{
       density:"comfortable",
       variant:'outlined',
-      rounded:'lg'
+      rounded:'lg',
+      validateOn:"blur"
     },
     VTextarea:{
       density:"comfortable",
       variant:'outlined',
       rounded:'lg',
-      PersistentHint:true
+      PersistentHint:true,
+      validateOn:"blur"
     },
     VSelect:{
       density:"comfortable",
       variant:'outlined',
-      rounded:'lg'
+      rounded:'lg',
+      validateOn:"blur"
     },
     VNumberInput:{
       density:"comfortable",
       variant:'outlined',
       rounded:'lg',
-
+      validateOn:"blur"
     },
     VAutocomplete:{
       density:"comfortable",
       variant:'outlined',
-      rounded:'lg'
+      rounded:'lg',
+      validateOn:"blur"
     },
     VDateInput:{
-       density:"comfortable",
+        density:"comfortable",
         variant:'outlined',
         rounded:'lg',
         prependIcon:'',
-        prependInnerIcon:"$calendar"
+        prependInnerIcon:"$calendar",
+        validateOn:"blur"
     },
     VBtn:{
       rounded:'lg'

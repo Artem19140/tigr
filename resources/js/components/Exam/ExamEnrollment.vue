@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 import {useHttp} from '@inertiajs/vue3';
 import { ExamIndex, ExamType } from '@/interfaces/Exam';
+import { mdiRefresh } from '@mdi/js';
 
 const examId = defineModel<number | null>('examId', {default:null})
 const hasPayment = defineModel<boolean>('hasPayment', {default:false})
@@ -14,7 +15,7 @@ const props = defineProps<{
   examValidationErrors?:string
 }>()
 
-const http = useHttp<{
+const examDatesApi = useHttp<{
   examTypeId: number | null
   foreignNationalId?: number
 }, ExamIndex[]>({
@@ -22,29 +23,37 @@ const http = useHttp<{
   foreignNationalId: props.foreignNationalId ?? undefined
 })
 
-watch(() => http.examTypeId, async () => {
-  examId.value = null
-  if(http.examTypeId === null) return
-  examDates.value = []
-  
-  http.get('/exams/available',{
-    onSuccess:(response) => {
-      examDates.value = response
-    }
-  })
+const loadExamDates = () => {
+    examId.value = null
+    if(examDatesApi.examTypeId === null) return
+    examDates.value = []
+    
+    examDatesApi.get('/exams/available',{
+        onSuccess:(response) => {
+        examDates.value = response
+        }
+    })
+}
+
+watch(() => examDatesApi.examTypeId, async () => {
+  loadExamDates()
 })
 
-const examTypesHttp = useHttp<{}, ExamType[]>()
+const examTypesApi = useHttp<{}, ExamType[]>()
+
+const loadExamTypes = () => {
+    examTypesApi.get('/exams/types', {
+        onSuccess(response) {
+        examTypes.value = response
+        },
+    })
+}
 
 onMounted(() => {
-  examTypesHttp.get('/exams/types', {
-    onSuccess(response) {
-      examTypes.value = response
-    },
-  })
+    loadExamTypes()
 })
 onUnmounted(() => {
-  http.examTypeId = null
+  examDatesApi.examTypeId = null
   examId.value = null
   hasPayment.value = false
 })
@@ -52,36 +61,51 @@ onUnmounted(() => {
 
 <template>
     <div class="space-y-5">
-        <v-autocomplete
-            v-model="http.examTypeId"
-            :items="examTypes"
-            item-title="name"
-            item-value="id"
-            label="Тип экзамена"
-            :error-messages="http.errors.examTypeId"
-            :loading="examTypesHttp.processing"
-            :disabled="examTypesHttp.processing"
-            :persistent-hint="examTypesHttp.processing"
-            :hint="examTypesHttp.processing ? 'Идет загрузка' : '' "
-            hide-details="auto"
-            clearable
-        />
+        <div>
+            <v-autocomplete
+                v-model="examDatesApi.examTypeId"
+                :items="examTypes"
+                item-title="name"
+                item-value="id"
+                label="Тип экзамена"
+                :error-messages="examDatesApi.errors.examTypeId"
+                :loading="examTypesApi.processing"
+                :disabled="examTypesApi.processing"
+                hide-details="auto"
+                clearable
+            />
+            <v-btn
+                v-if="! examTypesApi.processing && ! examTypesApi.wasSuccessful "
+                variant="text"
+                density="compact"
+                :prepend-icon="mdiRefresh"
+                @click="loadExamTypes"
+                color="error"
+            >Не удалось загрузить типы экзаменов</v-btn>
+        </div> 
 
-        <v-autocomplete
-            v-model="examId"
-            :items="examDates"
-            item-title="beginTime"
-            item-value="id"
-            label="Дата и время"
-            :error-messages="examValidationErrors"
-            :loading="http.processing"
-            :disabled="http.processing || examTypesHttp.processing || !http.examTypeId"
-            :persistent-hint="http.processing"
-            :hint="http.processing ? 'Идет загрузка списка экзаменов...' : '' "
-            hide-details="auto"
-        />
-
-        <div class="rounded-lg px-4 py-3">
+        <div>
+            <v-autocomplete
+                v-model="examId"
+                :items="examDates"
+                item-title="beginTime"
+                item-value="id"
+                label="Дата и время"
+                :error-messages="examValidationErrors"
+                :loading="examDatesApi.processing"
+                :disabled="examDatesApi.processing || examTypesApi.processing || !examDatesApi.examTypeId"
+                hide-details="auto"
+            />
+            <v-btn
+                v-if="! examDatesApi.processing && ! examDatesApi.wasSuccessful && examDatesApi.examTypeId"
+                variant="text"
+                density="compact"
+                :prepend-icon="mdiRefresh"
+                @click="loadExamDates"
+                color="error"
+            >Не удалось загрузить список доступных экзаменов</v-btn>
+        </div>
+        <div>
             <v-checkbox
                 v-model="hasPayment"
                 label="Есть оплата"

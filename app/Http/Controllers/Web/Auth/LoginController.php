@@ -33,7 +33,7 @@ class LoginController
     
         $request->session()->regenerate();
 
-        return redirect()->to($employee->resolveRedirect());
+        return redirect()->intended($employee->resolveRedirect());
     }
     
     #[Get('login', 'login')]

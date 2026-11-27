@@ -78,11 +78,11 @@ const form = useHttp<ForeignNationalCreate, RedirectUrl>({
 })
 
 const create = async () => {
-  form.post(props.storeUrl, {
-    onSuccess:(response) => {
-      router.visit(response.redirectUrl)
-    }
-  })
+     form.post(props.storeUrl, {
+        onSuccess:(response) => {
+        router.visit(response.redirectUrl)
+        }
+    })
 }
 
 const cancel = async () => {

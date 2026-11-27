@@ -49,7 +49,7 @@ class OtherDevicesController
 
         return Inertia::render('Auth/OtherDevices', [
             'sessions' => $sessions,
-            'logoutAllDevicesUrl' => route('logout-all')
+            'logoutOtherDevicesUrl' => route('logout-all')
         ]);
     }
 

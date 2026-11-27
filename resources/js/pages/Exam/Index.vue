@@ -3,7 +3,6 @@ import EmployeeLayout from '@layouts/EmployeeLayout.vue';
 import { ExamIndex } from '@/interfaces/Exam';
 import { Paginated } from '@/interfaces/Interfaces';
 import { Head, router } from '@inertiajs/vue3';
-import { DateFormatter } from '@/helpers/DateFormatter.js';
 import BasePaginatedTable from '@/components/BaseComponents/BasePaginatedTable/BasePaginatedTable.vue';
 import TableFilters from './Components/TableFilters.vue';
 import { ref } from 'vue';
@@ -20,8 +19,8 @@ const props = defineProps<{
 
 const headers = [
   {title : "Название",sortable: false, key: 'shortName', align: 'center' },
-  {title : "Дата",sortable: false, key: 'beginTime', align: 'center' },
-  {title : "Запись",sortable: false, key: 'enrollmentsCount', align: 'center' },
+  {title : "Дата",sortable: false, key: 'beginTime' },
+  {title : "Запись",sortable: false, key: 'enrollmentsCount' },
 ]
 
 const loading = ref<boolean>(false)
@@ -70,7 +69,7 @@ const loading = ref<boolean>(false)
         </template>
 
         <template #item.beginTime="{ item }">
-            {{ new DateFormatter(item.beginTime).format('H:i • d M Y') }}
+            {{item.beginTime }}
         </template>
 
       </BasePaginatedTable>

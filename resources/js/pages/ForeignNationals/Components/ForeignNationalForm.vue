@@ -4,6 +4,8 @@ import AppOptionalInput from '@/components/UI/AppOptionalInput/AppOptionalInput.
 import { ForeignNationalCreate, ForeignNationalEditForm } from '@/interfaces/ForeignNational';
 import Matches from './Matches.vue';
 import { useHttp } from '@inertiajs/vue3';
+import { useValidationRules } from '@/composables/useValidationRules.js';
+import { mdiRefresh } from '@mdi/js';
 
 const props = defineProps<{
     errors:any,
@@ -17,10 +19,6 @@ const form = defineModel<ForeignNationalEditForm| ForeignNationalCreate>('form',
 
 const readonly = computed(() => props.loading)
 
-function required (v:any) {
-    return !!v || 'Поле обязательно'
-}
-
 watch(() => form.value.noPhone, () => {
     if(!form.value.noPhone) return
     form.value.phone = null
@@ -31,18 +29,24 @@ const countries = ref<Array<Country | undefined>>([])
 const countriesApi = useHttp<{}, Array<Country>>()
 
 onMounted(() => {
+    loadCountries()
+})
+
+const loadCountries = () => {
     countriesApi.get('/storage/countries.json', {
         onSuccess(response, httpResponse) {
             console.log(response) 
             countries.value = response
         },
     })
-})
+}
 
 interface Country{
     text: string,
     value: string
 }
+
+const rules = useValidationRules()
 </script>
 
 <template>
@@ -67,7 +71,7 @@ interface Country{
                     <v-text-field
                         v-model="form.surname"
                         label="Фамилия на кириллице"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.surname"
                     />
@@ -75,7 +79,7 @@ interface Country{
                     <v-text-field
                         v-model="form.name"
                         label="Имя на кириллице"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.name"
                     />
@@ -111,7 +115,7 @@ interface Country{
                     <v-text-field
                         v-model="form.surnameLatin"
                         label="Фамилия на латинице"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.surnameLatin"
                     />
@@ -119,7 +123,7 @@ interface Country{
                     <v-text-field
                         v-model="form.nameLatin"
                         label="Имя на латинице"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.nameLatin"
                     />
@@ -141,29 +145,39 @@ interface Country{
                     <v-date-input
                         v-model="form.dateBirth"
                         label="Дата рождения"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.dateBirth"
                     />
+                    <div>
+                        <v-autocomplete
+                            v-model="form.citizenship"
+                            :items="countries"
+                            item-title="text"
+                            item-value="value"
+                            label="Гражданство"
+                            :rules="[...rules.required]"
+                            :readonly="readonly"
+                            :error-messages="errors.citizenship"
+                            :loading="countriesApi.processing"
+                            :persistent-hint="countriesApi.processing"
+                            :hint="countriesApi.processing ? 'Идет загрузка списка стран...' : ''"
+                            clearable
+                        />
 
-                    <v-autocomplete
-                        v-model="form.citizenship"
-                        :items="countries"
-                        item-title="text"
-                        item-value="value"
-                        label="Гражданство"
-                        :rules="[required]"
-                        :readonly="readonly"
-                        :error-messages="errors.citizenship"
-                        :loading="countriesApi.processing"
-                        :persistent-hint="countriesApi.processing"
-                        :hint="countriesApi.processing ? 'Идет загрузка списка стран...' : ''"
-                        clearable
-                    />
+                        <v-btn
+                            v-if="! countriesApi.processing && ! countriesApi.wasSuccessful"
+                            variant="text"
+                            density="compact"
+                            :prepend-icon="mdiRefresh"
+                            @click="loadCountries"
+                            color="error"
+                        >Не удалось загрузить список стран</v-btn>
+                    </div>
 
                     <v-radio-group
                         v-model="form.gender"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         label="Пол"
                         inline
@@ -189,7 +203,7 @@ interface Country{
 
                     <AppOptionalInput
                         :form="form"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         v-model:input="form.passportNumber"
                         v-model:checkbox="form.noPassportNumber"
                         :input-attr="{
@@ -205,7 +219,7 @@ interface Country{
                     <v-text-field
                         v-model="form.issuedBy"
                         label="Кем выдан"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.issuedBy"
                         clearable
@@ -214,7 +228,7 @@ interface Country{
                     <v-date-input
                         v-model="form.issuedDate"
                         label="Дата выдачи"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.issuedDate"
                     />
@@ -229,7 +243,7 @@ interface Country{
                 <v-text-field
                     v-model="form.addressReg"
                     label="Адрес"
-                    :rules="[required]"
+                    :rules="[...rules.required]"
                     :readonly="readonly"
                     :error-messages="errors.addressReg"
                 />
@@ -251,6 +265,7 @@ interface Country{
                         control-variant="hidden"
                         :disabled="form.noPhone"
                         :error-messages="errors.phone"
+                        :rules="[...rules.required, ...rules.phone]"
                     />
 
                     <v-checkbox

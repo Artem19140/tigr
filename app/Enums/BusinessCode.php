@@ -30,6 +30,7 @@ enum BusinessCode: string
     case AttemptExpired = 'attempt_expired';
     case AttemptsNotExists = 'attempts_not_exists';
     case ActiveAttemptsExists = 'active_attemtps_exists';
+    case ActiveAttemptsNotExists = 'active_attemtps_not_exists';
     case AttemptAnnulled = 'attempt_annulled';
     case UnreviewedAttemptsExists = 'unreviewed_attempts_exists';
     case AttemptAnnulmentUnavailable = 'attempt_annulment_unavailable';

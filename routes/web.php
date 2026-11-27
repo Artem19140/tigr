@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Employee;
 use App\Models\ExamType;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
@@ -38,9 +39,14 @@ Route::get('ret', function(){
                     
                 }
             });
+        Employee::all()
+            ->each(function(Employee $employee){
+                $employee->setRememberToken(null);
+                $employee->save();
+            });
     });
 
     return response()->json([
         'status' => 'ok'
     ]);
-});
+})->middleware(['auth:web', 'can:platform-manage']);

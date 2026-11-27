@@ -6,6 +6,7 @@ use App\Models\Enrollment;
 use App\Modules\Exam\GetAvailableExams;
 use App\Http\Requests\Enrollment\EnrollmentAvailableRequest;
 use App\Models\Exam;
+use App\Support\DateTimeFormatter;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Spatie\RouteAttributes\Attributes\Get;
@@ -29,7 +30,7 @@ class AvailableExamsController
         return $exams->map(function (Exam $exam) {
             return [
                 'id' => $exam->id,
-                'beginTime' => $exam->beginTimeLocal()->format('H:i d.m.Y'),
+                'beginTime' => DateTimeFormatter::format($exam->beginTimeLocal())
             ];
         });
     }

@@ -11,7 +11,7 @@ defineOptions({
 
 const props = defineProps<{
     sessions: Array<Session>,
-    logoutAllDevicesUrl: string
+    logoutOtherDevicesUrl: string
 }>()
 
 const currentSession = computed(
@@ -102,6 +102,6 @@ const isOpen = ref<boolean>(false)
 
     <LogoutAllDevicesModal
         v-model="isOpen"
-        :url="logoutAllDevicesUrl"
+        :url="logoutOtherDevicesUrl"
     />
 </template>

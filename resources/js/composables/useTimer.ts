@@ -4,9 +4,7 @@ import { useAttempt } from "./useAttempt"
 const timeLeft = ref<number>(0)
 const canFinish = ref<boolean>(false)
 
-export const useTimer = (
-
-) => {
+export const useTimer = () => {
     const {examAttempt} = useAttempt()
     const clientNow = () :number  => Math.floor(Date.now() / 1000)  
     const offset = ref(0)
