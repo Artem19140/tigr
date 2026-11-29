@@ -2,13 +2,13 @@
 
 namespace App\Modules\ExamDocument;
 
-use App\Modules\Shared\RuleResult;
 use App\Enums\BusinessCode;
 use App\Models\Exam;
+use App\Modules\Shared\RuleResult;
 
 class ExamDocumentRules
 {
-    public function list(Exam $exam):RuleResult
+    public function list(Exam $exam): RuleResult
     {
 
         if ($exam->hasNoEnrollment()) {
@@ -22,29 +22,29 @@ class ExamDocumentRules
 
     public function codes(Exam $exam): RuleResult
     {
-        if($exam->isCancelled()){
+        if ($exam->isCancelled()) {
             return RuleResult::fail(
                 BusinessCode::ExamCancelled
             );
         }
 
-        if($exam->hasNoEnrollment()){
+        if ($exam->hasNoEnrollment()) {
             return RuleResult::fail(
                 BusinessCode::EnrollmentNotExists
             );
         }
-        
+
         $examIsNotToday = ! $exam->begin_time->setTimezone(
             $exam->timeZone()
         )->isToday();
 
-        if( $examIsNotToday ){
+        if ($examIsNotToday) {
             return RuleResult::fail(
                 BusinessCode::CodesUnavailable
             );
         }
 
-        if($exam->codesTtlExpired()){
+        if ($exam->codesTtlExpired()) {
             return RuleResult::fail(
                 BusinessCode::CodesTtlExpired
             );
@@ -53,43 +53,43 @@ class ExamDocumentRules
         return RuleResult::success();
     }
 
-    public function protocol(Exam $exam):RuleResult
+    public function protocol(Exam $exam): RuleResult
     {
-        if($exam->isCancelled()){
+        if ($exam->isCancelled()) {
             return RuleResult::fail(
                 BusinessCode::ExamCancelled
             );
         }
 
-        if($exam->isPending()){
+        if ($exam->isPending()) {
             return RuleResult::fail(
                 BusinessCode::ExamPending
             );
         }
 
-        if($exam->hasNoEnrollment()){
+        if ($exam->hasNoEnrollment()) {
             return RuleResult::fail(
                 BusinessCode::EnrollmentNotExists
             );
         }
 
-        if(
+        if (
             $exam->enrollments_with_no_attempts_exists
                 &&
             ! $exam->codesTtlExpired()
-        ){
+        ) {
             return RuleResult::fail(
                 BusinessCode::ExamCodesValid
             );
         }
 
-        if($exam->hasNoAttempts()){
+        if ($exam->hasNoAttempts()) {
             return RuleResult::fail(
                 BusinessCode::AttemptsNotExists
             );
         }
 
-        if($exam->hasActiveAttempts()){
+        if ($exam->hasActiveAttempts()) {
             return RuleResult::fail(
                 BusinessCode::ActiveAttemptsExists
             );
@@ -98,49 +98,49 @@ class ExamDocumentRules
         return RuleResult::success();
     }
 
-    public function results(Exam $exam):RuleResult
+    public function results(Exam $exam): RuleResult
     {
-        if($exam->isCancelled()){
+        if ($exam->isCancelled()) {
             return RuleResult::fail(
                 BusinessCode::ExamCancelled
             );
         }
 
-        if($exam->isPending()){
+        if ($exam->isPending()) {
             return RuleResult::fail(
                 BusinessCode::ExamPending
             );
         }
 
-        if($exam->hasNoEnrollment()){
+        if ($exam->hasNoEnrollment()) {
             return RuleResult::fail(
                 BusinessCode::EnrollmentNotExists
             );
         }
 
-        if(
+        if (
             $exam->enrollments_with_no_attempts_exists
                 &&
             ! $exam->codesTtlExpired()
-        ){
-           return RuleResult::fail(
+        ) {
+            return RuleResult::fail(
                 BusinessCode::ExamCodesValid
             );
         }
 
-        if($exam->hasNoAttempts()){
+        if ($exam->hasNoAttempts()) {
             return RuleResult::fail(
                 BusinessCode::AttemptsNotExists
             );
         }
 
-        if($exam->hasActiveAttempts()){
+        if ($exam->hasActiveAttempts()) {
             return RuleResult::fail(
                 BusinessCode::ActiveAttemptsExists
             );
         }
 
-        if($exam->hasUnreviewdAttemtps()){
+        if ($exam->hasUnreviewdAttemtps()) {
             return RuleResult::fail(
                 BusinessCode::ExamOnReview
             );

@@ -70,11 +70,11 @@ const update = () => {
     <v-container>
         <div class="mx-auto max-w-4xl space-y-5">
             <div>
-                <div class="text-2xl font-semibold tracking-tight text-gray-900">
+                <div class="text-2xl font-semibold tracking-tight text-high-emphasis">
                     Редактирование ИГ
                 </div>
 
-                <div class="mt-1 flex items-center gap-2 text-sm text-gray-500">
+                <div class="mt-1 flex items-center gap-2 text-sm text-medium-emphasis">
                     <span>{{ foreignNational.fullName }}</span>
                     <span class="text-gray-300">•</span>
                     <span>ID {{ foreignNational.id }}</span>

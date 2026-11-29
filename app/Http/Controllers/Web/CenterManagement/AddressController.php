@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Delete;
 use Spatie\RouteAttributes\Attributes\Get;
 use Spatie\RouteAttributes\Attributes\Patch;
@@ -25,7 +26,7 @@ class AddressController
     #[Authorize('viewAny', Address::class)]
     public function index(
         Request $request
-    ): \Inertia\Response {
+    ): Response {
         $addresses = Address::query()
             ->orderByDesc('is_active')
             ->orderByDesc('id')
@@ -35,13 +36,13 @@ class AddressController
             'addresses' => AddressIndexResource::collection($addresses),
             'createUrl' => $request->user()->can('create', Address::class)
                 ? route('addresses.create', [], false)
-                : null
+                : null,
         ]);
     }
 
     #[Get('addresses/create', 'addresses.create')]
     #[Authorize('create', Address::class)]
-    public function create(): \Inertia\Response
+    public function create(): Response
     {
         return Inertia::render('CenterManage/AddressCreate', [
             'backUrl' => route('addresses.index', [], false),
@@ -73,15 +74,16 @@ class AddressController
     #[Authorize('update', 'address')]
     public function edit(
         Address $address
-    ): \Inertia\Response {
+    ): Response {
         $address->loadExists(['exams as examsExists']);
+
         return Inertia::render('CenterManage/AddressEdit', [
             'address' => new AddressResource($address),
             'updateUrl' => route('addresses.update', ['address' => $address], false),
-            'backUrl' => route('addresses.index', [], false)
+            'backUrl' => route('addresses.index', [], false),
         ]);
     }
-    
+
     #[Patch('center-manage/addresses/{address}', 'addresses.update')]
     #[Authorize('update', 'address')]
     public function update(
@@ -92,13 +94,13 @@ class AddressController
             'address' => ['required', 'string'],
             'capacity' => ['required', 'integer', 'min:1'],
         ]);
-        
+
         if (! $address->exams()->exists()) {
             $address->address = $request->input('address');
         }
 
         $address->update([
-            'capacity' => $request->input('capacity')
+            'capacity' => $request->input('capacity'),
         ]);
 
         return redirect()->route('addresses.index');
@@ -111,7 +113,7 @@ class AddressController
     ): RedirectResponse {
 
         $address->update([
-            'is_active' => false
+            'is_active' => false,
         ]);
 
         return redirect()->route('addresses.index');

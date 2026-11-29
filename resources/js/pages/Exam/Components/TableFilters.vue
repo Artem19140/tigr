@@ -25,7 +25,6 @@ const filters = computed(() =>
 
 const form = useForm<ExamFilters>({
     dateFrom: filters.value?.dateFrom,
-    cancelled: Boolean(filters.value?.cancelled) ?? undefined,
     examTypeId: filters.value?.examTypeId ? Number(filters.value?.examTypeId) : filters.value?.examTypeId,
     dateTo: filters.value?.dateTo,
     id: filters.value?.id ?  Number(filters.value.id) : undefined,
@@ -94,12 +93,6 @@ watch(() => form.dateOption, (value) => {
             label="ID"
             :min="1"
             :error-messages="form.errors.id"
-        />
-        
-        <v-checkbox
-            v-model="form.cancelled"
-            label="Отмененные"
-            :error-messages="form.errors.cancelled"
         />
     </BaseFilter>
 </template>

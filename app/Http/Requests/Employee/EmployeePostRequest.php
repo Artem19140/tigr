@@ -27,7 +27,7 @@ class EmployeePostRequest extends FormRequest
             'surname' => ['required', 'string'],
             'name' => ['required', 'string'],
             'patronymic' => ['required', 'string'],
-            'email' => ['required', 'email', 'unique:employees,email']
+            'email' => ['required', 'email', 'unique:employees,email'],
         ];
     }
 

@@ -4,20 +4,19 @@ namespace App\Http\Controllers\Web\PlatformManage;
 
 use App\Models\Employee;
 use App\Models\ForeignNational;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Inertia\Inertia;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\RouteAttributes\Attributes\Get;
-use Illuminate\Database\Eloquent\Relations\Relation;
 
 #[Middleware('auth:web')]
 #[Authorize('platform-manage')]
 class AuditController
 {
     #[Get('admin/audit', 'platform-admin.audit')]
-    
     public function audit(Request $request)
     {
         $filters = $request->validate([
@@ -32,17 +31,13 @@ class AuditController
 
         $activities = Activity::query()
             ->with(['causer', 'subject'])
-            ->when($filters['causer_id'] ?? null, fn ($q, $v) =>
-                $q->where('causer_id', $v)
+            ->when($filters['causer_id'] ?? null, fn ($q, $v) => $q->where('causer_id', $v)
             )
-            ->when($filters['subject_id'] ?? null, fn ($q, $v) =>
-                $q->where('subject_id', $v)
+            ->when($filters['subject_id'] ?? null, fn ($q, $v) => $q->where('subject_id', $v)
             )
-            ->when($filters['causer_type'] ?? null, fn ($q, $v) =>
-                $q->where('causer_type', $v)
+            ->when($filters['causer_type'] ?? null, fn ($q, $v) => $q->where('causer_type', $v)
             )
-            ->when($filters['subject_type'] ?? null, fn ($q, $v) =>
-                $q->where('subject_type', $v)
+            ->when($filters['subject_type'] ?? null, fn ($q, $v) => $q->where('subject_type', $v)
             )
             ->when($filters['action'] ?? null, function ($q, $v) {
                 $q->where(function ($query) use ($v) {
@@ -56,13 +51,13 @@ class AuditController
 
         $activities->through(function (Activity $activity) {
             $getLabel = function ($model) {
-                if (!$model) {
+                if (! $model) {
                     return null;
                 }
 
                 return $model->name
                     ?? $model->email
-                    ?? class_basename($model) . ' #' . $model->getKey();
+                    ?? class_basename($model).' #'.$model->getKey();
             };
 
             $properties = $activity->properties->toArray();
@@ -119,16 +114,15 @@ class AuditController
             'causerTypes' => [
                 [
                     'title' => 'Employee',
-                    'value' => (new Employee())->getMorphClass(),
+                    'value' => (new Employee)->getMorphClass(),
                 ],
                 [
                     'title' => 'Foreign national',
-                    'value' => (new ForeignNational())->getMorphClass(),
+                    'value' => (new ForeignNational)->getMorphClass(),
                 ],
             ],
 
             'subjectTypes' => $morphTypes,
         ]);
     }
-
 }

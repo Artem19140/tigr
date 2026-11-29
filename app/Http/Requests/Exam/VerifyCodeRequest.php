@@ -27,7 +27,7 @@ class VerifyCodeRequest extends FormRequest
             'code' => [
                 'required',
                 'string',
-                'size:' . ExamSettings::codesLength(),
+                'size:'.ExamSettings::codesLength(),
             ],
         ];
     }

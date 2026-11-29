@@ -11,9 +11,8 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Session\Middleware\AuthenticateSession;
 use Inertia\Inertia;
-use Illuminate\Http\Exceptions\ThrottleRequestsException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -26,10 +25,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             'throttle:web',
-            \Illuminate\Session\Middleware\AuthenticateSession::class,
+            AuthenticateSession::class,
             HandleInertiaRequests::class,
             EnsureEmployeeActive::class,
-            LogContext::class
+            LogContext::class,
         ]);
 
         $middleware->alias([
@@ -48,28 +47,23 @@ return Application::configure(basePath: dirname(__DIR__))
             BusinessException::class,
         ]);
 
-        $exceptions->report(function(ThrottleRequestsException $e){
-            Log::warning('Rate limiter exceeded');
-        });
-
         $exceptions->render(function (BusinessException $e, Request $request) {
-            $translator = new CodeTranslator();
+            $translator = new CodeTranslator;
 
             $message = $translator->translate(
-                $e->reasonCode, 
+                $e->reasonCode,
                 $e->params
             );
 
+            $body = [
+                'message' => $message,
+                'code' => $e->reasonCode,
+            ];
+
             if ($request->expectsJson()) {
-                return response()->json([
-                    'message' => $message,
-                    'code' => $e->reasonCode
-                ], 400);
+                return response()->json($body, 400);
             }
 
-            return Inertia::flash([
-                'error' => $message,
-                'code' => $e->reasonCode
-            ])->back();
+            return Inertia::flash($body)->back();
         });
     })->create();

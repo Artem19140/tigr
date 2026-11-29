@@ -86,11 +86,11 @@ const home = () => {
                     />
                 </div>
 
-                <div class="mt-6 text-2xl font-semibold tracking-tight text-gray-900">
+                <div class="mt-6 text-2xl font-semibold tracking-tight text-high-emphasis">
                     {{ config.title }}
                 </div>
 
-                <div class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500">
+                <div class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-medium-emphasis">
                     {{ config.description }}
                 </div>
 

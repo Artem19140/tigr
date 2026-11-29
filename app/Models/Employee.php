@@ -17,11 +17,11 @@ use Spatie\Activitylog\Support\LogOptions;
 
 class Employee extends Authenticatable
 {
-    use  HasFactory, Notifiable;
-    use LogsActivity;
-
+    use HasFactory, Notifiable;
     /** @use HasFactory<EmployeeFactory> */
     use HasFactory, Notifiable;
+
+    use LogsActivity;
 
     protected $fillable = [
         'surname',
@@ -30,7 +30,7 @@ class Employee extends Authenticatable
         'email',
         'password',
         'password_set_at',
-        'is_active'
+        'is_active',
     ];
 
     protected $hidden = [
@@ -49,7 +49,7 @@ class Employee extends Authenticatable
                 'patronymic',
                 'email',
                 'is_active',
-                'password_set_at'
+                'password_set_at',
             ])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
@@ -153,12 +153,12 @@ class Employee extends Authenticatable
         Permission $permission
     ): bool {
 
-        if($this->isPlatformAdmin()){
+        if ($this->isPlatformAdmin()) {
             return true;
         }
 
         $permissions = config('roles_matrix');
-        
+
         return $this->roles->contains(
             fn (Role $role) => \in_array(
                 $permission->value,
@@ -166,5 +166,4 @@ class Employee extends Authenticatable
             )
         );
     }
-    
 }

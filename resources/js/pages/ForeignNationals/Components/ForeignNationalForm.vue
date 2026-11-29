@@ -35,7 +35,6 @@ onMounted(() => {
 const loadCountries = () => {
     countriesApi.get('/storage/countries.json', {
         onSuccess(response, httpResponse) {
-            console.log(response) 
             countries.value = response
         },
     })
@@ -53,17 +52,17 @@ const rules = useValidationRules()
     <div class="space-y-5">
         <v-card>
             <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-gray-900">
+                <div class="text-xl font-semibold text-high-emphasis">
                     Данные иностранного гражданина
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Укажите данные в соответствии с нотариальным переводом и паспортом.
                 </div>
             </v-card-text>
 
             <v-card-text class="px-6">
-                <div class="mb-4 text-sm font-semibold text-gray-700">
+                <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                     Нотариальный перевод
                 </div>
 
@@ -107,7 +106,7 @@ const rules = useValidationRules()
             </v-card-text>
 
             <v-card-text class="px-6">
-                <div class="mb-4 text-sm font-semibold text-gray-700">
+                <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                     Паспортные данные
                 </div>
 
@@ -236,11 +235,11 @@ const rules = useValidationRules()
             </v-card-text>
 
             <v-card-text class="px-6">
-                <div class="mb-4 text-sm font-semibold text-gray-700">
+                <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                     Адрес регистрации
                 </div>
 
-                <v-text-field
+                <v-combobox
                     v-model="form.addressReg"
                     label="Адрес"
                     :rules="[...rules.required]"
@@ -250,7 +249,7 @@ const rules = useValidationRules()
             </v-card-text>
 
             <v-card-text class="px-6 pb-6">
-                <div class="mb-4 text-sm font-semibold text-gray-700">
+                <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                     Контакты
                 </div>
 
@@ -280,11 +279,11 @@ const rules = useValidationRules()
 
         <v-card class="overflow-hidden rounded-xl">
             <v-card-text class="px-6 pt-6">
-                <div class="text-lg font-semibold text-gray-900">
+                <div class="text-lg font-semibold text-high-emphasis">
                     Дополнительная информация
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Необязательный комментарий.
                 </div>
             </v-card-text>

@@ -27,13 +27,13 @@ const deleteAddress = async () => {
             <div class="flex items-start justify-between gap-4">
 
                 <div class="min-w-0 flex-1">
-                    <div class="truncate text-base font-semibold text-gray-900">
+                    <div class="truncate text-base font-semibold text-high-emphasis">
                         {{ address.address }}
                     </div>
 
-                    <div class="mt-1 text-sm text-gray-500">
+                    <div class="mt-1 text-sm text-medium-emphasis">
                         Вместимость:
-                        <span class="font-medium text-gray-700">
+                        <span class="font-medium text-medium-emphasis">
                             {{ address.capacity }}
                         </span>
                         человек

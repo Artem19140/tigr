@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Enums\Permission;
 use App\Models\Employee;
-use Illuminate\Auth\Access\Response;
 
 class CenterPolicy
 {
@@ -14,6 +13,7 @@ class CenterPolicy
             Permission::CentersView
         );
     }
+
     public function edit(Employee $employee): bool
     {
         return $employee->hasPermission(

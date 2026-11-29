@@ -28,7 +28,7 @@ onMounted(() => {
 <template>
     <div class="space-y-5">
         <div>
-            <div class="mb-4 text-sm font-semibold text-gray-700">
+            <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                 Личные данные
             </div>
 
@@ -66,7 +66,7 @@ onMounted(() => {
         </div>
 
         <div>
-            <div class="mb-4 text-sm font-semibold text-gray-700">
+            <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                 Доступ
             </div>
 

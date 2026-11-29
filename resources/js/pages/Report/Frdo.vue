@@ -72,7 +72,7 @@ const items = [
                 </v-card-text>
 
                 <v-card-text class="px-6 pb-6">
-                    <div class="rounded-lg bg-gray-50 px-4 py-3 text-center text-sm leading-relaxed text-gray-500">
+                    <div class="rounded-lg bg-gray-50 px-4 py-3 text-center text-sm leading-relaxed text-medium-emphasis">
                         Все попытки за выбранный день должны быть
                         закончены и проверены.
                     </div>

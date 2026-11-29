@@ -10,5 +10,5 @@ class EmployeeDto
         public string $name,
         public ?string $patronymic,
         public string $email
-    ){}
+    ) {}
 }

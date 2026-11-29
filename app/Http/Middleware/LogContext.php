@@ -23,7 +23,7 @@ class LogContext
             'user_agent' => request()->userAgent(),
             'actor_type' => $request->user()?->getMorphClass(),
             'url' => $request->url(),
-            'request_id' => uuid_create()
+            'request_id' => uuid_create(),
         ]);
 
         return $next($request);

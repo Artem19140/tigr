@@ -11,10 +11,10 @@ class CreateEmployee
 {
     public function __construct(
         protected EmployeeBeforeSaveValidator $validator
-    ){}
-    
+    ) {}
+
     public function execute(
-        EmployeeDto $dto, 
+        EmployeeDto $dto,
         Employee $creator
     ): Employee {
         $this->validator->validate(
@@ -27,24 +27,25 @@ class CreateEmployee
                 'surname' => $dto->surname,
                 'name' => $dto->name,
                 'patronymic' => $dto->patronymic,
-                'email' => $dto->email
+                'email' => $dto->email,
             ]);
-            
+
             $roles = $employee->roles()->sync($dto->rolesIds);
 
-            $onlyDirty = array_filter($roles, 
-                fn(array $item) => ! empty($item)
+            $onlyDirty = array_filter($roles,
+                fn (array $item) => ! empty($item)
             );
 
             activity()
                 ->event(ActivityEvent::Created)
                 ->performedOn($employee)
                 ->withProperties([
-                    'roles' => $onlyDirty
+                    'roles' => $onlyDirty,
                 ])
                 ->log('created');
+
             return $employee;
         });
-        
+
     }
 }

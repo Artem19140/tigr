@@ -21,8 +21,8 @@ class EnrollmentReviewResource extends JsonResource
                 'id' => $this->attempt->id,
                 'reviewedAt' => $this->attempt->reviewed_at,
                 'checkUrl' => route('attempts.review', [
-                    'attempt' => $this->attempt
-                ], false)
+                    'attempt' => $this->attempt,
+                ], false),
             ]),
         ];
     }

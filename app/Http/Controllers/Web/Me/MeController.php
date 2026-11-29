@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Web\Me;
 
+use App\Http\RedirectResolver;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Spatie\RouteAttributes\Attributes\Get;
-use App\Http\RedirectResolver;
 
 #[Middleware('auth')]
 class MeController
@@ -14,5 +14,4 @@ class MeController
     {
         return redirect($resolver->execute());
     }
-    
 }

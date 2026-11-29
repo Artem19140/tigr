@@ -17,8 +17,8 @@ class EnsureValidAttemptStatus
 {
     public function __construct(
         protected ActiveAttemptRules $rules
-    ){}
-    
+    ) {}
+
     /**
      * Handle an incoming request.
      *
@@ -30,7 +30,7 @@ class EnsureValidAttemptStatus
 
         $result = $this->rules->check($attempt);
 
-        if($result->isNotAvailable()){
+        if ($result->isNotAvailable()) {
 
             $this->log(
                 $result->code() ?? '',
@@ -50,7 +50,7 @@ class EnsureValidAttemptStatus
         string $message,
         Request $request
     ): JsonResponse|RedirectResponse {
-        
+
         if ($request->expectsJson()) {
             return response()->json([
                 'message' => $message,
@@ -66,9 +66,9 @@ class EnsureValidAttemptStatus
     protected function log(
         BusinessCode $code,
         int $attemptId
-    ){
+    ) {
         Log::info($code->value, [
-            'attempt_id' => $attemptId
+            'attempt_id' => $attemptId,
         ]);
     }
 }

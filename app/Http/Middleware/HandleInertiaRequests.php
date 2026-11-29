@@ -2,11 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Employee;
 use App\Models\ForeignNational;
 use App\Navigation\CenterManageNavigation;
 use App\Navigation\ExamNavigation;
 use App\Navigation\MainMenuNavigation;
-use App\Models\Employee;
 use App\Navigation\ReportNavigation;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -18,7 +18,8 @@ class HandleInertiaRequests extends Middleware
         private ReportNavigation $reportNavigation,
         protected CenterManageNavigation $centerManageNavigation,
         private ExamNavigation $examNavigation
-    ){}
+    ) {}
+
     /**
      * The root template that's loaded on the first page visit.
      *
@@ -48,63 +49,64 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
-        
+
         return array_merge(parent::share($request), [
             'flash' => [
                 'success' => session('success'),
                 'error' => session('error'),
             ],
 
-            'auth.user' => fn () => $user 
-                ?  $this->resolveUser($user) 
+            'auth.user' => fn () => $user
+                ? $this->resolveUser($user)
                 : null,
 
-            'auth.navigation' => fn () => $user 
-                ? $this->resolveNavigation($user) 
+            'auth.navigation' => fn () => $user
+                ? $this->resolveNavigation($user)
                 : null,
-            'warningIsProduction' => app()->isProduction() && auth()->user()?->isPlatformAdmin()
+            'warningIsProduction' => app()->isProduction() && auth()->user()?->isPlatformAdmin(),
         ]);
     }
 
-    protected function resolveUser(Employee |  ForeignNational $user): array | null
+    protected function resolveUser(Employee|ForeignNational $user): ?array
     {
-        if ($user instanceof ForeignNational){
+        if ($user instanceof ForeignNational) {
             return null;
         }
+
         return $user->only('id', 'surname', 'name', 'email');
     }
 
-    protected function resolveNavigation(Employee |  ForeignNational $user): array | null
+    protected function resolveNavigation(Employee|ForeignNational $user): ?array
     {
-        if ($user instanceof ForeignNational){
+        if ($user instanceof ForeignNational) {
             return null;
         }
-        
+
         $navigation = [];
 
         $navigation['menu'] = $this->menuNavigation->resolve($user);
 
         $navigation['auth'] = [
             'logout' => [
-                'url' => route('logout', [], false)
+                'url' => route('logout', [], false),
             ],
             'logoutAll' => [
-                'url' => route('logout-all', [], false)
-            ]
+                'url' => route('logout-all', [], false),
+            ],
         ];
 
-        if(request()->routeIs(
+        if (request()->routeIs(
             'exams.show',
             'exams.conduct',
             'exams.review',
             'exams.results'
-        )){
+        )) {
             $navigation['exam'] = $this->examNavigation->resolve(
-                $user, 
+                $user,
                 request()->route('exam')
             );
         }
 
-        return $navigation; 
+        return $navigation;
     }
 }

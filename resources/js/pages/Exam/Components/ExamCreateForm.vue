@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useValidationRules } from '@/composables/useValidationRules';
 import { Address } from '@/interfaces/Address';
 import { Employee } from '@/interfaces/Employee';
 import { ExamType } from '@/interfaces/Exam';
@@ -21,12 +22,14 @@ const props = defineProps<{
 function required (v:any) {
   return !!v || 'Поле обязательно'
 }
+
+const rules = useValidationRules()
 </script>
 
 <template>
     <div class="space-y-6">
         <div>
-            <div class="mb-4 text-sm font-semibold text-gray-700">
+            <div class="mb-4 text-sm font-semibold text-text-secondary">
                 Основные параметры
             </div>
 
@@ -34,7 +37,7 @@ function required (v:any) {
                 <v-autocomplete
                     v-model="form.examTypeId"
                     label="Тип экзамена"
-                    :rules="[required]"
+                    :rules="[...rules.required]"
                     item-title="name"
                     item-value="id"
                     :items="examTypes"
@@ -48,7 +51,7 @@ function required (v:any) {
                     <v-date-input
                         v-model="form.date"
                         label="Дата"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :disabled="hasEnrollment"
                         :error-messages="form.errors.date"
                     />
@@ -57,7 +60,7 @@ function required (v:any) {
                         v-model="form.time"
                         type="time"
                         label="Время"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :disabled="hasEnrollment"
                         :error-messages="form.errors.time"
                     />
@@ -66,7 +69,7 @@ function required (v:any) {
                 <v-number-input
                     v-model="form.capacity"
                     label="Вместимость"
-                    :rules="[required]"
+                    :rules="[...rules.required]"
                     :min="0"
                     :error-messages="form.errors.capacity"
                     :prepend-inner-icon="mdiAccountGroupOutline"
@@ -75,7 +78,7 @@ function required (v:any) {
             </div>
         </div>
         <div>
-            <div class="mb-4 text-sm font-semibold text-gray-700">
+            <div class="mb-4 text-sm font-semibold text-text-secondary">
                 Место и экзаменаторы
             </div>
 
@@ -86,7 +89,7 @@ function required (v:any) {
                     item-title="address"
                     item-value="id"
                     :items="addresses"
-                    :rules="[required]"
+                    :rules="[...rules.required]"
                     :disabled="hasEnrollment"
                     :error-messages="form.errors.addressId"
                     clearable
@@ -101,7 +104,7 @@ function required (v:any) {
                     item-title="fullName"
                     item-value="id"
                     :items="examiners"
-                    :rules="[required]"
+                    :rules="[...rules.required]"
                     :error-messages="form.errors.examiners"
                     multiple
                     chips
@@ -114,9 +117,8 @@ function required (v:any) {
             </div>
         </div>
 
-        <!-- Дополнительно -->
         <div>
-            <div class="mb-4 text-sm font-semibold text-gray-700">
+            <div class="mb-4 text-sm font-semibold text-text-secondary">
                 Дополнительно
             </div>
 
@@ -136,7 +138,7 @@ function required (v:any) {
 
             <div
                 v-if="hasEnrollment"
-                class="mt-4 rounded-lg bg-gray-50 px-4 py-3 text-sm leading-relaxed text-gray-500"
+                class="mt-4 rounded-lg bg-gray-50 px-4 py-3 text-sm leading-relaxed text-text-secondary"
             >
                 Тип экзамена, дата, время и адрес нельзя изменить после
                 первой записи на экзамен.

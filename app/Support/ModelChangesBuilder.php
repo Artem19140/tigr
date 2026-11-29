@@ -8,8 +8,7 @@ class ModelChangesBuilder
 {
     public function build(
         Model $model
-    ): array
-    {
+    ): array {
         $before = $model->getPrevious();
         $after = $model->getChanges();
         unset($before['updated_at'], $after['updated_at']);

@@ -60,7 +60,7 @@ const cancel = async () => {
                 <v-card-text>
                     <div
                         v-if="exam.data.hasEnrollment"
-                        class="mb-5 rounded-lg bg-gray-50 px-4 py-3 text-sm leading-relaxed text-gray-500"
+                        class="mb-5 rounded-lg bg-gray-50 px-4 py-3 text-sm leading-relaxed text-medium-emphasis"
                     >
                         Некоторые поля нельзя изменить, поскольку эти данные
                         уже используются в заявлениях иностранных граждан.

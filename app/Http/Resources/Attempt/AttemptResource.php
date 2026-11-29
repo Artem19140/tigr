@@ -19,12 +19,12 @@ class AttemptResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            
+
             'examName' => $this->whenLoaded(
-                'exam', 
+                'exam',
                 fn () => $this->exam->shortName()
             ),
-            
+
             'foreignNational' => new ForeignNationalResource($this->whenLoaded('foreignNational')),
 
             'startedAt' => $this->started_at_local?->toIso8601String(),
@@ -34,9 +34,9 @@ class AttemptResource extends JsonResource
             'isPassed' => $this->is_passed,
             'tasks' => TaskVariantResource::collection(
                 $this->whenLoaded(
-                    'taskVariants', 
+                    'taskVariants',
                     fn () => $this->taskVariants)
-                ),
+            ),
             'answers' => AttemptAnswerResource::collection(
                 $this->whenLoaded('answers')
             ),

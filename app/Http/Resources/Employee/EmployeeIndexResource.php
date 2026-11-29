@@ -15,6 +15,7 @@ class EmployeeIndexResource extends JsonResource
     public function toArray(Request $request): array
     {
         $employee = $request->user();
+
         return [
             'id' => $this->resource->id,
             'fullName' => $this->resource->surname.' '.$this->resource->name.' '.$this->resource->patronymic,
@@ -25,7 +26,7 @@ class EmployeeIndexResource extends JsonResource
             'editUrl' => $employee->can('update', $this->resource)
                 ? route('employees.edit', ['employee' => $this->resource], false)
                 : null,
-            'isActive' => $this->resource->is_active
+            'isActive' => $this->resource->is_active,
         ];
     }
 }

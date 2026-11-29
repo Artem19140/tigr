@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Web\Enrollment;
 
 use App\Enums\CounterKey;
 use App\Exceptions\BusinessException;
+use App\Http\Requests\Enrollment\EnrollmentStoreRequest;
 use App\Models\Counter;
+use App\Models\Enrollment;
 use App\Models\Exam;
 use App\Modules\Enrollment\ChangePaymentStatus;
 use App\Modules\Enrollment\CreateEnrollment;
-use App\Http\Requests\Enrollment\EnrollmentStoreRequest;
-use App\Models\Enrollment;
 use App\Modules\Enrollment\EnrollmentCancelledRules;
 use App\Modules\Shared\CenterData;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -58,13 +58,14 @@ class EnrollmentController
         ChangePaymentStatus $changePaymentStatus
     ): Response {
         $request->validate([
-            'status' => ['required', 'boolean']
+            'status' => ['required', 'boolean'],
         ]);
 
         $changePaymentStatus->execute(
             $enrollment,
             $request->boolean('status')
         );
+
         return response()->noContent();
     }
 
@@ -73,20 +74,20 @@ class EnrollmentController
     public function fullDocuments(
         Enrollment $enrollment,
     ): Response {
-        
+
         $enrollment->load([
             'foreignNational',
             'exam.type',
-            'creator'
+            'creator',
         ]);
 
         $statementPdf = Pdf::loadView('pdf.enrollment.enrollment-full', [
             'enrollment' => $enrollment,
-            'center' => new CenterData()
+            'center' => new CenterData,
         ]);
 
         $fileName = "Заявление_согласие_{$enrollment->foreignNational->full_name}.pdf";
-        
+
         return $statementPdf->stream($fileName);
     }
 
@@ -98,16 +99,16 @@ class EnrollmentController
         $enrollment->load([
             'foreignNational',
             'exam.type',
-            'creator'
+            'creator',
         ]);
 
         $statementPdf = Pdf::loadView('pdf.enrollment.statement', [
             'enrollment' => $enrollment,
-            'center' => new CenterData()
+            'center' => new CenterData,
         ]);
 
-         $fileName = "Заявление_{$enrollment->foreignNational->full_name}.pdf";
-        
+        $fileName = "Заявление_{$enrollment->foreignNational->full_name}.pdf";
+
         return $statementPdf->stream($fileName);
     }
 
@@ -119,62 +120,64 @@ class EnrollmentController
         $enrollment->load([
             'foreignNational',
             'exam.type',
-            'creator'
+            'creator',
         ]);
 
         $statementPdf = Pdf::loadView('pdf.enrollment.approval', [
             'enrollment' => $enrollment,
-            'center' => new CenterData()
+            'center' => new CenterData,
         ]);
 
         $fileName = "Согласие_{$enrollment->foreignNational->full_name}.pdf";
-        
+
         return $statementPdf->stream($fileName);
     }
-    
-    #[Delete('exams/{exam}/enrollments/{enrollment}','enrollments.destroy')]
+
+    #[Delete('exams/{exam}/enrollments/{enrollment}', 'enrollments.destroy')]
     #[ScopeBindings()]
     #[Authorize('delete', Enrollment::class)]
     public function destroy(
         Exam $exam,
         Enrollment $enrollment,
         EnrollmentCancelledRules $rules
-    ): Response{
+    ): Response {
 
         $result = $rules->check(
             $enrollment,
             $exam
         );
 
-        if($result->isNotAvailable()){
+        if ($result->isNotAvailable()) {
             throw new BusinessException(
                 $result->code()
             );
         }
 
         $enrollment->update([
-            'cancelled_at' => now()
+            'cancelled_at' => now(),
         ]);
+
         return response()->noContent();
     }
-    
+
     #[Put('enrollments/{enrollment}/reg-number', 'enrollments.update.reg-number')]
     #[Authorize('create', Enrollment::class)]
     public function changeRegNumber(
-        Enrollment $enrollment, 
+        Enrollment $enrollment,
         Request $request
     ): Response {
         $request->validate([
             'newRegNumber' => [
-                'required', 
-                'integer', 
-                'regex:' . Counter::firstWhere(['key' => CounterKey::RegNum])->regexValidaton()
-            ]
+                'required',
+                'integer',
+                'regex:'.Counter::firstWhere(['key' => CounterKey::RegNum])->regexValidaton(),
+            ],
         ]);
 
         $enrollment->update([
-            'reg_number' => $request->input('newRegNumber')
+            'reg_number' => $request->input('newRegNumber'),
         ]);
+
         return response()->noContent();
     }
 }

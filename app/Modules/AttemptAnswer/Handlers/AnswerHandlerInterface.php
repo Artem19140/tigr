@@ -10,5 +10,4 @@ interface AnswerHandlerInterface
         mixed $foreignNationalAnswer,
         AttemptAnswer $attemptAnswer
     ): void;
-    
 }

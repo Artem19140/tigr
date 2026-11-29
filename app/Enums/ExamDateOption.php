@@ -11,12 +11,11 @@ enum ExamDateOption: string
 
     public function label()
     {
-        return match($this){
+        return match ($this) {
             self::Yesterday => 'Вчера',
             self::Tomorrow => 'Завтра',
             self::Today => 'Сегодня',
             self::Any => 'Любая дата'
         };
     }
-    
 }

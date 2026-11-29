@@ -18,7 +18,7 @@ const props = defineProps<{
         >
             <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
-                    <div class="truncate text-sm font-semibold text-gray-900">
+                    <div class="truncate text-sm font-semibold text-high-emphasis">
                         {{ enrollment.exam.shortName }}
                     </div>
 
@@ -30,7 +30,7 @@ const props = defineProps<{
                     </span>
                 </div>
 
-                <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+                <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-medium-emphasis">
                     <span>
                         {{ new DateFormatter(enrollment.exam.beginTime).format('H:i • d.m.Y') }}
                     </span>

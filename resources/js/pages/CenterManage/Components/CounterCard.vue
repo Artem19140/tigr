@@ -41,24 +41,18 @@ const cancelEdit = () => {
 </script>
 
 <template>
-    <v-card class="overflow-hidden rounded-xl">
-        <!-- Header -->
-        <v-card-text class="px-6 pt-6">
-            <div class="text-base font-semibold text-gray-900">
-                {{ keyLabel(counter.key) }}
-            </div>
-        </v-card-text>
-
-        <!-- Content -->
-        <v-card-text class="px-6">
+    <v-card
+        :title=" keyLabel(counter.key)"
+    >
+        <v-card-text>
             <template v-if="mode === 'view'">
                 <div class="grid grid-cols-2 gap-6">
                     <div>
-                        <div class="text-sm text-gray-500">
+                        <div class="text-sm text-medium-emphasis">
                             Последний сгенерированный
                         </div>
 
-                        <div class="mt-1 text-2xl font-semibold text-gray-900">
+                        <div class="mt-1 text-2xl font-semibold text-high-emphasis">
                             {{ form.value }}
                         </div>
 
@@ -66,11 +60,11 @@ const cancelEdit = () => {
                     </div>
 
                     <div>
-                        <div class="text-sm text-gray-500">
+                        <div class="text-sm text-medium-emphasis">
                             Следующий к генерации
                         </div>
 
-                        <div class="mt-1 text-2xl font-semibold text-gray-900">
+                        <div class="mt-1 text-2xl font-semibold text-high-emphasis">
                             {{ counter.nextValue }}
                         </div>
                     </div>
@@ -81,8 +75,6 @@ const cancelEdit = () => {
                 <v-text-field
                     v-model="form.value"
                     label="Номер"
-                    variant="outlined"
-                    density="comfortable"
                     :error-messages="form.errors.value"
                     :readonly="form.processing"
                     hide-details="auto"
@@ -90,10 +82,10 @@ const cancelEdit = () => {
             </div>
         </v-card-text>
 
-        <v-card-text class="px-6 pb-6">
+        <v-card-text>
             
             <div class="flex justify-between items-center">
-                <div class="text-xs text-grey">Последняя генерация: {{ counter.lastIncrementAt ?? ''}} </div>
+                <div class="text-xs text-disabled">Последнее изменение: {{ counter.lastIncrementAt ?? ''}} </div>
                 <template v-if="mode === 'view'">
                     <v-btn
                         variant="text"

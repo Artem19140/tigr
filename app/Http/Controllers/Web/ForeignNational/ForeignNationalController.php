@@ -2,19 +2,19 @@
 
 namespace App\Http\Controllers\Web\ForeignNational;
 
-use App\Http\Resources\ForeignNational\ForeignNationalEditResource;
-use App\Models\Enrollment;
-use App\Models\ForeignNationalDocument;
-use App\Modules\ForeignNational\CreateForeignNationalWithEnrollment;
-use App\Modules\ForeignNational\UpdateForeignNational;
-use App\Modules\ForeignNational\ForeignNationalViewBuilder;
-use App\Modules\ForeignNational\GetForeignNationals;
 use App\Http\Requests\ForeignNational\ForeignNationalIndexRequest;
 use App\Http\Requests\ForeignNational\ForeignNationalPostRequest;
 use App\Http\Requests\ForeignNational\ForeignNationalUpdateRequest;
+use App\Http\Resources\ForeignNational\ForeignNationalEditResource;
 use App\Http\Resources\ForeignNational\ForeignNationalIndexResource;
 use App\Http\Resources\ForeignNational\ForeignNationalViewResource;
+use App\Models\Enrollment;
 use App\Models\ForeignNational;
+use App\Models\ForeignNationalDocument;
+use App\Modules\ForeignNational\CreateForeignNationalWithEnrollment;
+use App\Modules\ForeignNational\ForeignNationalViewBuilder;
+use App\Modules\ForeignNational\GetForeignNationals;
+use App\Modules\ForeignNational\UpdateForeignNational;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,39 +38,39 @@ class ForeignNationalController
     public function index(
         ForeignNationalIndexRequest $request,
         GetForeignNationals $getForeignNationals
-    ): Response 
-    {
+    ): Response {
         $dto = $request->toDto();
         $foreignNationals = $getForeignNationals->execute($dto)
             ->simplePaginate($dto->perPage ?? 10)
             ->withQueryString();
 
-        Inertia::flash([ 'filters' => $dto->toFilters()]);
+        Inertia::flash(['filters' => $dto->toFilters()]);
 
         $employee = $request->user();
 
         return Inertia::render('ForeignNationals/Index', [
             'foreignNationals' => ForeignNationalIndexResource::collection($foreignNationals),
-            'createUrl' =>  $employee->can('create', ForeignNational::class)
+            'createUrl' => $employee->can('create', ForeignNational::class)
                 ? route('foreign-nationals.create', [], false)
                 : null,
-            'indexUrl' => route('foreign-nationals.index', [], false)
+            'indexUrl' => route('foreign-nationals.index', [], false),
         ]);
     }
 
     #[Get('foreign-nationals/create', 'foreign-nationals.create')]
     #[Authorize('create', ForeignNational::class)]
-    public function create(): Response 
+    public function create(): Response
     {
         $indexUrl = route('foreign-nationals.index', [], false);
+
         return Inertia::render('ForeignNationals/Create', [
             'backUrl' => url()->previous($indexUrl),
             'storeUrl' => route('foreign-nationals.store', [], false),
             'documentConstraints' => [
                 'mimes' => ForeignNationalDocument::allowedMimes(),
-                'maxSizeMb' => ForeignNationalDocument::MAX_SIZE_MB
+                'maxSizeMb' => ForeignNationalDocument::MAX_SIZE_MB,
             ],
-            'findMatchesUrl' => route('foreign-nationals.matches', [], false)
+            'findMatchesUrl' => route('foreign-nationals.matches', [], false),
         ]);
     }
 
@@ -79,10 +79,10 @@ class ForeignNationalController
     public function store(
         ForeignNationalPostRequest $request,
         CreateForeignNationalWithEnrollment $createForeignNationalWithEnrollment
-    ) : JsonResponse {
+    ): JsonResponse {
 
         Gate::authorize('create', ForeignNational::class);
-        
+
         $enrollement = $createForeignNationalWithEnrollment
             ->execute(
                 $request->toDto(),
@@ -95,13 +95,13 @@ class ForeignNationalController
             'redirectUrl' => route('foreign-nationals.show', [
                 'foreign_national' => $enrollement->foreign_national_id,
                 'redirectUrl' => route('enrollments.full-documents', [
-                    'enrollment' => $enrollement
-                ])
-            ])
+                    'enrollment' => $enrollement,
+                ]),
+            ]),
         ]);
     }
 
-    #[Get('foreign-nationals/{foreign_national}',  'foreign-nationals.show')]
+    #[Get('foreign-nationals/{foreign_national}', 'foreign-nationals.show')]
     #[Authorize('view', 'foreign_national')]
     public function show(
         Request $request,
@@ -110,26 +110,26 @@ class ForeignNationalController
     ): Response {
 
         $buildedForeignNational = $builder->build(
-            $foreignNational, 
+            $foreignNational,
             $request->user()
         );
 
         return Inertia::render('ForeignNationals/View', [
             'foreignNational' => new ForeignNationalViewResource($buildedForeignNational),
-            'editUrl' => $request->user()->can('update', $foreignNational) 
+            'editUrl' => $request->user()->can('update', $foreignNational)
                 ? route('foreign-nationals.edit', [
-                    'foreign_national' => $foreignNational
-                ], false) 
+                    'foreign_national' => $foreignNational,
+                ], false)
                 : null,
 
-            'enrollUrl' =>  $request->user()->can('create', Enrollment::class) 
+            'enrollUrl' => $request->user()->can('create', Enrollment::class)
                 ? route('enrollments.store', [], false)
-                : null, 
+                : null,
             'documentConstraints' => [
                 'mimes' => ForeignNationalDocument::allowedMimes(),
-                'maxSizeMb' => ForeignNationalDocument::MAX_SIZE_MB
+                'maxSizeMb' => ForeignNationalDocument::MAX_SIZE_MB,
             ],
-            'redirectUrl' => $request->input('redirectUrl')
+            'redirectUrl' => $request->input('redirectUrl'),
         ]);
     }
 
@@ -137,37 +137,34 @@ class ForeignNationalController
     #[Authorize('update', 'foreign_national')]
     public function edit(
         ForeignNational $foreignNational
-    ): Response 
-    {
+    ): Response {
         return Inertia::render('ForeignNationals/Edit', [
             'foreignNational' => new ForeignNationalEditResource($foreignNational),
             'updateUrl' => route('foreign-nationals.update', [
-                'foreign_national' => $foreignNational
-            ], false), 
+                'foreign_national' => $foreignNational,
+            ], false),
             'backUrl' => route('foreign-nationals.show', [
-                'foreign_national' => $foreignNational
-            ], false) 
+                'foreign_national' => $foreignNational,
+            ], false),
         ]);
     }
 
-    
     #[Put('foreign-nationals/{foreign_national}', 'foreign-nationals.update')]
     #[Authorize('update', 'foreign_national')]
     public function update(
         ForeignNationalUpdateRequest $request,
         ForeignNational $foreignNational,
         UpdateForeignNational $updateForeignNational
-    ) : RedirectResponse 
-    {
+    ): RedirectResponse {
         Gate::authorize('update', $foreignNational);
-        
+
         $updateForeignNational->execute(
             $request->toDto(),
             $foreignNational
         );
 
         return response()->redirectTo(route('foreign-nationals.show', [
-            'foreign_national' => $foreignNational 
+            'foreign_national' => $foreignNational,
         ]));
     }
 }

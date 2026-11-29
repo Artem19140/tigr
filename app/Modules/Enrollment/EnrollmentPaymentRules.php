@@ -2,9 +2,9 @@
 
 namespace App\Modules\Enrollment;
 
-use App\Modules\Shared\RuleResult;
 use App\Enums\BusinessCode;
 use App\Models\Enrollment;
+use App\Modules\Shared\RuleResult;
 
 class EnrollmentPaymentRules
 {
@@ -12,20 +12,20 @@ class EnrollmentPaymentRules
     {
         $exam = $enrollment->exam;
 
-        if($exam->isCancelled()){
+        if ($exam->isCancelled()) {
             return RuleResult::fail(
                 BusinessCode::ExamCancelled
             );
         }
 
-        if($enrollment->attempt){
+        if ($enrollment->attempt) {
             return RuleResult::fail(
                 BusinessCode::AttemptExists
             );
         }
 
-        if($exam->codesTtlExpired()){
-            return RuleResult::fail( 
+        if ($exam->codesTtlExpired()) {
+            return RuleResult::fail(
                 BusinessCode::ExamCodeExpired
             );
         }

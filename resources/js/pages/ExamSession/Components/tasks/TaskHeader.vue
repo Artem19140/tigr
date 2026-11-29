@@ -16,7 +16,7 @@ const props = defineProps<{
 
         <div
             v-if="saving"
-            class="flex items-center gap-2 text-xs text-gray-500"
+            class="flex items-center gap-2 text-xs text-medium-emphasis"
         >
             <v-progress-circular
                 indeterminate

@@ -30,12 +30,12 @@ class FlatTableGenerator
 
         Attempt::query()
             ->with([
-                'foreignNational', 
-                'exam.type', 
+                'foreignNational',
+                'exam.type',
                 'attemptAnswers' => [
                     'taskVariant.task',
                     'answer',
-                ]
+                ],
             ])
             ->whereBetween('created_at', $period)
 
@@ -53,12 +53,12 @@ class FlatTableGenerator
                         if ($task->type === TaskType::SingleChoice) {
                             $answerInTable = $answer->answer['order'] ?? '';
                         }
-                        
+
                         if ($task->type === TaskType::SingleInput) {
                             $answerInTable = $answer->answer;
                         }
 
-                        $this->csvWriter->writeRow( [
+                        $this->csvWriter->writeRow([
                             $strNumber,
                             $attempt->exam->level(),
                             $attempt->foreign_national_id,
@@ -78,9 +78,9 @@ class FlatTableGenerator
         event(new ReportGenerated(ReportType::FlatTable, [
             'period' => [
                 'from' => $dateFrom->copy()->format('d.m.Y'),
-                'to' => $dateTo->copy()->format('d.m.Y')
+                'to' => $dateTo->copy()->format('d.m.Y'),
             ],
-            'count_attempts' => $strNumber
+            'count_attempts' => $strNumber,
         ]));
     }
 
@@ -105,6 +105,7 @@ class FlatTableGenerator
         Carbon $dateTo
     ): array {
         $timeZone = CenterData::timeZone();
+
         return [
             $dateFrom->copy()->setTimezone($timeZone)->startOfDay()->utc(),
             $dateTo->copy()->setTimezone($timeZone)->endOfDay()->utc(),

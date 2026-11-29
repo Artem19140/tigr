@@ -12,10 +12,10 @@ class ContentTransformer
     public function transform(
         array $content,
         AttemptAnswer $attemptAnswer,
-        Employee | ForeignNational $actor
+        Employee|ForeignNational $actor
     ): array {
         foreach ($content as $key => $block) {
-            if (!\is_array($block)) {
+            if (! \is_array($block)) {
                 continue;
             }
 
@@ -69,9 +69,9 @@ class ContentTransformer
     protected function transformBlock(
         array &$block,
         AttemptAnswer $attemptAnswer,
-        Employee | ForeignNational $actor
+        Employee|ForeignNational $actor
     ): void {
-        
+
         if ($this->isAudioBlock($block)) {
             $this->transformAudioBlock(
                 $attemptAnswer,
@@ -87,12 +87,12 @@ class ContentTransformer
 
     protected function isAudioBlock(array $block): bool
     {
-        return $block['type']  === 'audio';
+        return $block['type'] === 'audio';
     }
 
     protected function transformAudioBlock(
         AttemptAnswer $attemptAnswer,
-        Employee | ForeignNational $actor,
+        Employee|ForeignNational $actor,
         array &$block
     ): void {
         $audioNotPlayed = $attemptAnswer->audio_played_at === null;
@@ -129,5 +129,5 @@ class ContentTransformer
             ->url($block['value']);
 
         unset($block['value']);
-    } 
+    }
 }

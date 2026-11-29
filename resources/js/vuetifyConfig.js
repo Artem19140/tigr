@@ -23,18 +23,28 @@ export const vuetify = createVuetify({
           background: '#F7F9FC',
           surface: '#FFFFFF',
 
-          primary: '#2563EB',
           secondary: '#64748B',
 
           success: '#16A36A',
           warning: '#D97706',
           error: '#DC4C4C',
           info: '#0284C7',
+
           'on-surface': '#1e293b',
           'on-background': '#1e293b',
           'create' : '#10b767',
+          
+          'text-secondary': '#616161',
+          'text-muted': '#667085',
+        },
+
+        dark: {
+          colors: {
+            'create' : '#10b767',
+          }
         }
-      }
+      },
+      transition: true,
     }
   },
     locale: {
@@ -47,12 +57,18 @@ export const vuetify = createVuetify({
       rounded:'xl',
     },
     VCardTitle:{
-      class: 'text-title-medium font-weight-semibold mt-4 text-gray-900'
+      class: 'text-title-large font-weight-semibold mt-4'
     },
     VCardSubtitle: {
-      class: 'text-title-small mt-1 text-gray-500'
+      class: 'text-title-small mt-1'
     },
     VTextField:{
+      density:"comfortable",
+      variant:'outlined',
+      rounded:'lg',
+      validateOn:"blur"
+    },
+    VCombobox:{
       density:"comfortable",
       variant:'outlined',
       rounded:'lg',

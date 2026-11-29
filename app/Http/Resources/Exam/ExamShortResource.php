@@ -18,7 +18,7 @@ class ExamShortResource extends JsonResource
             'id' => $this->id,
             'shortName' => $this->whenLoaded('type', fn () => $this->shortName()),
             'beginTime' => $this->resource->beginTimeLocal()->toIso8601String(),
-            'cancelledAt' => $this->cancelled_at
+            'cancelledAt' => $this->cancelled_at,
         ];
     }
 }

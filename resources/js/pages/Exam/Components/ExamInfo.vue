@@ -12,12 +12,12 @@ const props = defineProps<{
 </script>
 
 <template>
-    <div class="overflow-hidden ">
+    <div>
         <div
             v-if="exam?.cancelledAt"
             class="grid grid-cols-1 gap-2 border-b border-red-100 bg-red-50 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6"
         >
-            <div class="flex items-center gap-2 text-sm font-medium text-red-600">
+            <div class="flex items-center gap-2 text-sm font-medium text-error">
                 <v-icon
                     :icon="mdiAlertCircleOutline"
                     size="18"
@@ -25,13 +25,13 @@ const props = defineProps<{
                 <span>Причина отмены</span>
             </div>
 
-            <div class="break-words text-sm text-red-700">
+            <div class="break-words text-sm text-error">
                 {{ exam?.cancelledReason ?? '—' }}
             </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-1 border-b border-gray-100 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <div class="flex items-center gap-2 text-sm font-medium text-gray-500">
+        <div class="grid grid-cols-1 gap-1 border-b  px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
+            <div class="flex items-center gap-2 text-sm font-medium text-medium-emphasis">
                 <v-icon
                     :icon="mdiPound"
                     size="18"
@@ -40,8 +40,7 @@ const props = defineProps<{
                 
             </div>
 
-            <div class="text-sm font-medium text-gray-900">
-                <!-- {{ exam?.sessionNumber ?? '—' }} / {{ exam?.group ?? '—' }} -->
+            <div class="text-sm font-medium text-high-emphasis">
                 <session-and-group-change
                     :session="exam.sessionNumber"
                     :group="exam.group"
@@ -52,7 +51,7 @@ const props = defineProps<{
 
         <!-- Адрес -->
         <div class="grid grid-cols-1 gap-1 border-b border-gray-100 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <div class="flex items-center gap-2 text-sm font-medium text-gray-500">
+            <div class="flex items-center gap-2 text-sm font-medium text-medium-emphasis">
                 <v-icon
                     :icon="mdiMapMarkerOutline"
                     size="18"
@@ -60,13 +59,13 @@ const props = defineProps<{
                 <span>Адрес</span>
             </div>
 
-            <div class="break-words text-sm font-medium leading-relaxed text-gray-900">
+            <div class="break-words text-sm font-medium leading-relaxed text-high-emphasis">
                 {{ exam?.address ?? '—' }}
             </div>
         </div>
 
         <div class="grid grid-cols-1 gap-1 border-b border-gray-100 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <div class="flex items-center gap-2 text-sm font-medium text-gray-500">
+            <div class="flex items-center gap-2 text-sm font-medium text-medium-emphasis">
                 <v-icon
                     :icon="mdiAccountGroupOutline"
                     size="18"
@@ -74,7 +73,7 @@ const props = defineProps<{
                 <span>Экзаменаторы</span>
             </div>
 
-            <div class="break-words text-sm font-medium leading-relaxed text-gray-900">
+            <div class="break-words text-sm font-medium leading-relaxed text-high-emphasis">
                 {{ exam.examiners || '—' }}
             </div>
         </div>
@@ -83,7 +82,7 @@ const props = defineProps<{
             v-if="exam?.comment"
             class="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6"
         >
-            <div class="flex items-center gap-2 text-sm font-medium text-gray-500">
+            <div class="flex items-center gap-2 text-sm font-medium text-medium-emphasis">
                 <v-icon
                     :icon="mdiMessageTextOutline"
                     size="18"
@@ -91,7 +90,7 @@ const props = defineProps<{
                 <span>Комментарий</span>
             </div>
 
-            <div class="whitespace-pre-wrap break-words text-sm leading-relaxed text-gray-900">
+            <div class="whitespace-pre-wrap break-words text-sm leading-relaxed text-high-emphasis">
                 {{ exam.comment }}
             </div>
         </div>

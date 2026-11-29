@@ -90,11 +90,11 @@ onMounted(() => {
 
             <div class="flex items-start justify-between gap-6 max-sm:flex-col">
                 <div class="min-w-0">
-                    <h1 class="text-2xl font-semibold tracking-tight text-gray-900">
+                    <h1 class="text-2xl font-semibold tracking-tight text-high-emphasis">
                         {{ foreignNational.data.fullName }}
                     </h1>
 
-                    <div class="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-500">
+                    <div class="mt-1 flex flex-wrap items-center gap-2 text-sm text-medium-emphasis">
                         <span>ID {{ foreignNational.data.id }}</span>
                         <span class="text-gray-300">•</span>
                         <span>
@@ -130,11 +130,11 @@ onMounted(() => {
                             'border-b border-gray-100': index !== personalData.length - 1
                         }"
                     >
-                        <div class="text-sm font-medium text-gray-500">
+                        <div class="text-sm font-medium text-medium-emphasis">
                             {{ item.label }}
                         </div>
 
-                        <div class="break-words text-sm font-medium text-gray-900">
+                        <div class="break-words text-sm font-medium text-high-emphasis">
                             {{ item.value || '—' }}
                         </div>
                     </div>

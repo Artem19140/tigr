@@ -14,7 +14,7 @@ use Spatie\RouteAttributes\Attributes\Get;
 
 class MatchesController
 {
-    #[Get('foreign-nationals/matches', 'foreign-nationals.matches')]    
+    #[Get('foreign-nationals/matches', 'foreign-nationals.matches')]
     public function index(
         ForeignNationalIndexRequest $request,
         GetForeignNationals $getForeignNationals
@@ -24,20 +24,19 @@ class MatchesController
         )
             ->limit(10)
             ->get()
-            ->map(function($match){
+            ->map(function ($match) {
                 return [
                     'id' => $match->id,
                     'fullName' => $match->full_name,
-                    'passport'=> $match->formattedDateBirth(),
+                    'passport' => $match->formattedDateBirth(),
                     'showUrl' => route('foreign-nationals.show', [
-                        'foreign_national' => $match->id
-                    ], false)
+                        'foreign_national' => $match->id,
+                    ], false),
                 ];
             });
 
         return response()->json([
-            'matches' => $matches
+            'matches' => $matches,
         ]);
     }
-    
 }

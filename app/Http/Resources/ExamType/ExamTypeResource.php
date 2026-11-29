@@ -23,8 +23,8 @@ class ExamTypeResource extends JsonResource
             'minMark' => $this->min_mark,
             'tasksCount' => $this->tasks_count,
             'blocksUrl' => route('blocks.index', [
-                'exam_type' => $this->resource
-            ])
+                'exam_type' => $this->resource,
+            ]),
         ];
     }
 }

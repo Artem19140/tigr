@@ -17,11 +17,13 @@ use Tests\TestCase;
 class ForeignNationalShowAuthorizeTest extends TestCase
 {
     use RefreshDatabase;
+
     protected ForeignNationalPolicy $policy;
+
     protected array $allowedRoles = [
-        EmployeeRole::PlatformAdmin, 
-        EmployeeRole::Operator, 
-        EmployeeRole::Director
+        EmployeeRole::PlatformAdmin,
+        EmployeeRole::Operator,
+        EmployeeRole::Director,
     ];
 
     protected function setUp(): void
@@ -53,7 +55,7 @@ class ForeignNationalShowAuthorizeTest extends TestCase
 
         Enrollment::factory()->create([
             'foreign_national_id' => $foreignNational->id,
-            'exam_id' => $exam->id
+            'exam_id' => $exam->id,
         ]);
 
         $response = $this->actingAs($employee)

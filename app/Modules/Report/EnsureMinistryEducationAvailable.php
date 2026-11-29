@@ -12,8 +12,7 @@ class EnsureMinistryEducationAvailable
     public function execute(
         Carbon $dateFrom,
         Carbon $dateTo
-    ):void
-    {
+    ): void {
         $hasNoData = ! Attempt::query()
             ->whereBetween('created_at', [
                 $dateFrom,
@@ -21,7 +20,7 @@ class EnsureMinistryEducationAvailable
             ])
             ->exists();
 
-        if($hasNoData){
+        if ($hasNoData) {
             throw new BusinessException(
                 BusinessCode::NoData
             );

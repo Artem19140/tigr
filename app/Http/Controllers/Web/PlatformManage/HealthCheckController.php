@@ -6,6 +6,7 @@ use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Get;
 
 #[Middleware('auth:web')]
@@ -13,12 +14,11 @@ use Spatie\RouteAttributes\Attributes\Get;
 class HealthCheckController
 {
     #[Get('admin/health-check', 'platform-admin.health-check')]
-    public function check(): \Inertia\Response
+    public function check(): Response
     {
         $disk = Storage::disk('public');
 
-        $directoryHasFiles = fn (string $path): bool =>
-            \count($disk->allFiles($path)) > 0;
+        $directoryHasFiles = fn (string $path): bool => \count($disk->allFiles($path)) > 0;
 
         return Inertia::render('PlatformAdmin/HealthCheck', [
             'groups' => [

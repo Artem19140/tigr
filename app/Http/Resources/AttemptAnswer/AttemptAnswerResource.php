@@ -15,10 +15,10 @@ class AttemptAnswerResource extends JsonResource
     public function toArray(Request $request): array
     {
         $needReview = $request->routeIs(
-            'attempts.review', 
+            'attempts.review',
             'attempts.speaking.show'
         );
-        
+
         return [
             'id' => $this->id,
             'answer' => $this->answer,
@@ -30,25 +30,27 @@ class AttemptAnswerResource extends JsonResource
             ]),
 
             $this->mergeWhen($request->routeIs(
-                'attempts.show', 
+                'attempts.show',
                 'attempts.answers.update'
-            ),[
+            ), [
                 'updateUrl' => $this->updateUrl(),
-            ])
+            ]),
         ];
     }
 
-    protected function rateUrl(): string {
+    protected function rateUrl(): string
+    {
         return route('attempts.answers.rate', [
             'attempt' => $this->resource->attempt_id,
-            'attempt_answer' => $this->resource->id
+            'attempt_answer' => $this->resource->id,
         ], false);
     }
 
-    protected function updateUrl(): string {
+    protected function updateUrl(): string
+    {
         return route('attempts.answers.update', [
             'attempt' => $this->resource->attempt_id,
-            'attempt_answer' => $this->resource->id
+            'attempt_answer' => $this->resource->id,
         ], false);
-    }    
+    }
 }

@@ -39,11 +39,11 @@ const close = async () => {
         <v-card class="overflow-hidden rounded-xl">
 
             <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-gray-900">
+                <div class="text-xl font-semibold text-high-emphasis">
                     Редактирование адреса
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Измените адрес и вместимость экзаменационного места.
                 </div>
             </v-card-text>
@@ -62,7 +62,7 @@ const close = async () => {
                         />
 
                         <div
-                            class="mt-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-500"
+                            class="mt-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-medium-emphasis"
                         >
                             <template v-if="address.data.examsExists">
                                 Адрес нельзя изменить, поскольку к нему уже

@@ -63,11 +63,11 @@ interface RecoveryCode{
     >
         <v-card class="max-w-2xl m-auto">
             <v-card-text>
-                <div class="text-xl font-semibold text-gray-900">
+                <div class="text-xl font-semibold text-high-emphasis">
                     Восстановление доступа
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Проверьте данные и подтвердите создание повторного кода.
                 </div>
             </v-card-text>
@@ -75,21 +75,21 @@ interface RecoveryCode{
             <v-card-text>
                 <div class="rounded-xl bg-gray-50 px-5 py-4 space-y-4">
                     <div>
-                        <div class="text-xs font-medium uppercase tracking-wide text-gray-500">
+                        <div class="text-xs font-medium uppercase tracking-wide text-medium-emphasis">
                             ФИО
                         </div>
 
-                        <div class="mt-1 text-sm font-medium text-gray-900">
+                        <div class="mt-1 text-sm font-medium text-high-emphasis">
                             {{ foreignNational.fullName }}
                         </div>
                     </div>
 
                     <div>
-                        <div class="text-xs font-medium uppercase tracking-wide text-gray-500">
+                        <div class="text-xs font-medium uppercase tracking-wide text-medium-emphasis">
                             Дата рождения
                         </div>
 
-                        <div class="mt-1 text-sm font-medium text-gray-900">
+                        <div class="mt-1 text-sm font-medium text-high-emphasis">
                             {{ foreignNational.dateBirth }}
                         </div>
                     </div>
@@ -104,7 +104,7 @@ interface RecoveryCode{
                         size="40"
                     />
 
-                    <div class="text-sm text-gray-500">
+                    <div class="text-sm text-medium-emphasis">
                         {{ checkRecoveryCodeHttp.processing
                             ? 'Проверка кода...'
                             : 'Создание нового кода...'
@@ -130,11 +130,11 @@ interface RecoveryCode{
                             </div>
                         </div>
 
-                        <h3 class="mt-3 text-base font-semibold text-gray-900">
+                        <h3 class="mt-3 text-base font-semibold text-high-emphasis">
                             Новый код создан
                         </h3>
 
-                        <p class="mt-1 text-sm leading-5 text-gray-500">
+                        <p class="mt-1 text-sm leading-5 text-medium-emphasis">
                             Передайте код участнику лично для восстановления
                             доступа к текущей попытке.
                         </p>
@@ -142,12 +142,12 @@ interface RecoveryCode{
                         <div
                             class="mt-5 rounded-lg border border-gray-200 bg-white px-3 py-4"
                         >
-                            <div class="text-xs font-medium uppercase tracking-widest text-gray-500">
+                            <div class="text-xs font-medium uppercase tracking-widest text-medium-emphasis">
                                 Одноразовый код
                             </div>
 
                             <div
-                                class="mt-2 break-all font-mono text-2xl font-semibold tracking-widest text-gray-900 sm:text-3xl"
+                                class="mt-2 break-all font-mono text-2xl font-semibold tracking-widest text-high-emphasis sm:text-3xl"
                             >
                                 {{ recoveryCode }}
                             </div>
@@ -161,7 +161,7 @@ interface RecoveryCode{
                                 class="mt-0.5"
                             />
 
-                            <p class="text-xs leading-5 text-gray-500">
+                            <p class="text-xs leading-5 text-medium-emphasis">
                                 Код предназначен только для восстановления
                                 доступа к текущей попытке. Срок действия <strong>10</strong> минут.
                             </p>
@@ -208,11 +208,11 @@ interface RecoveryCode{
                         />
 
                         <div class="min-w-0">
-                            <div class="text-sm font-medium text-gray-900">
+                            <div class="text-sm font-medium text-high-emphasis">
                                 Действие будет записано в журнал
                             </div>
 
-                            <p class="mt-1 text-sm leading-5 text-gray-500">
+                            <p class="mt-1 text-sm leading-5 text-medium-emphasis">
                                 Будут зафиксированы экзаменатор, участник,
                                 время и причина восстановления.
                             </p>

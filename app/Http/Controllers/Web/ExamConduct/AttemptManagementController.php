@@ -26,13 +26,13 @@ class AttemptManagementController
         ]);
 
         $annulAttempt->execute(
-            $attempt, 
-            $request->input('reason'), 
+            $attempt,
+            $request->input('reason'),
             $request->user()
         );
 
         return redirect()->route('exams.conduct', [
-            'exam' => $attempt->exam_id
+            'exam' => $attempt->exam_id,
         ]);
     }
 }

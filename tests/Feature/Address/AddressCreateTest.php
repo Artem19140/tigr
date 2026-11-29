@@ -11,7 +11,9 @@ use Tests\TestCase;
 class AddressCreateTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -49,7 +51,7 @@ class AddressCreateTest extends TestCase
             ->actingAs($this->actor)
             ->postJson(route('addresses.store'), [
                 'address' => fake()->streetAddress,
-                'capacity' => -12
+                'capacity' => -12,
             ]);
 
         $response->assertUnprocessable();

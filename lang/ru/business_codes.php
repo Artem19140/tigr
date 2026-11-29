@@ -8,19 +8,17 @@ return [
     BusinessCode::ExamAlreadyFinished->value => 'Экзамен уже завершен',
     BusinessCode::ExamAlreadyStarted->value => 'Экзамен уже начался',
     BusinessCode::ExamOnReview->value => 'Идет проверка результатов',
-    BusinessCode::ExamsConflict->value => "В это время по данному адресу уже проводится экзамен по :name в :time",
+    BusinessCode::ExamsConflict->value => 'В это время по данному адресу уже проводится экзамен по :name в :time',
     BusinessCode::ExaminersBusy->value => 'Выбранные экзаменаторы недоступны в указанное время :names',
     BusinessCode::ExaminersNotWork->value => ':names уже не работает(-ют) в центре',
     BusinessCode::HasNoRoleExaminer->value => ':names не имеет(-ют) роли экзаменатора',
-    BusinessCode::ProtocolCommentEditUnavailable->value => "Редактировать комментарий возможно только в течении :days дней после экзамена",
+    BusinessCode::ProtocolCommentEditUnavailable->value => 'Редактировать комментарий возможно только в течении :days дней после экзамена',
     BusinessCode::PendingExamsExists->value => 'Не все экзамены :date проведены',
-
 
     BusinessCode::CodesUnavailable->value => 'Кода доступны только в день экзамена',
     BusinessCode::ExamCodeExpired->value => 'Код для начала экзамена не был использован',
     BusinessCode::CodesTtlExpired->value => 'Срок действия кодов истек',
-    BusinessCode::ExamCodesValid->value =>  'Срок действия кодов еще не истек и существуют неиспользованные коды',
-
+    BusinessCode::ExamCodesValid->value => 'Срок действия кодов еще не истек и существуют неиспользованные коды',
 
     BusinessCode::EnrollmentNotExists->value => 'На экзамен отсутвует запись',
     BusinessCode::EnrollmentWindowClosed->value => 'Запись закрывается за :min минут до начала экзамена',
@@ -28,7 +26,6 @@ return [
     BusinessCode::EnrollmentAlreadyExists->value => 'Запись на экзамен уже сущестует',
     BusinessCode::EnrollmentsConflict->value => 'ИГ имеет парралельные записи на экзамен',
     BusinessCode::EnrollmentCancelled->value => 'Запись отменена',
-
 
     BusinessCode::AttemptsNotExists->value => 'Нет попыток экзамена',
     BusinessCode::ActiveAttemptsExists->value => 'Существуют активные попытки экзамена',
@@ -42,7 +39,6 @@ return [
     BusinessCode::AttemptAlreadyReviwed->value => 'Попытка уже проверена',
     BusinessCode::UnreviewedAnswersExists->value => 'Существуют непроверенные ответы',
     BusinessCode::AttemptExpired->value => 'Время прохождения истекло',
-    
 
     BusinessCode::SpeakingAlreadyStarted->value => 'Говорение уже начато',
     BusinessCode::SpeakingNotStarted->value => 'Говорение не начато',
@@ -50,9 +46,8 @@ return [
     BusinessCode::SpeakingAlreadyFinished->value => 'Говорение уже завершено',
     BusinessCode::SpeakingUnavailable->value => 'Говорение доступно в день прохождения попытки',
 
-
     BusinessCode::NoData->value => 'Нет данных для выгрузки',
     BusinessCode::NoDataForReport->value => 'Нет данных для :report',
 
-    BusinessCode::EmployeeAlreadyFired->value => 'Сотрудник уже уволен'
+    BusinessCode::EmployeeAlreadyFired->value => 'Сотрудник уже уволен',
 ];

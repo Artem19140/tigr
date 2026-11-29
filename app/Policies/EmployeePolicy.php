@@ -21,13 +21,13 @@ class EmployeePolicy
         );
     }
 
-    public function update(Employee $actor, Employee $employee ): bool
+    public function update(Employee $actor, Employee $employee): bool
     {
-        if($employee->isPlatformAdmin()){
+        if ($employee->isPlatformAdmin()) {
             return false;
         }
 
-        if($actor->id === $employee->id){
+        if ($actor->id === $employee->id) {
             return false;
         }
 
@@ -38,11 +38,11 @@ class EmployeePolicy
 
     public function delete(Employee $actor, Employee $employee): bool
     {
-        if($employee->isPlatformAdmin()){
+        if ($employee->isPlatformAdmin()) {
             return false;
         }
 
-        if($actor->id === $employee->id){
+        if ($actor->id === $employee->id) {
             return false;
         }
 

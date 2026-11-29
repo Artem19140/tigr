@@ -13,22 +13,23 @@ class CheckPassingThresholds
     {
 
         $blocksPassing = $this->checkBlocksThresholdPassing($attempt);
-        
-        if(! $blocksPassing){
+
+        if (! $blocksPassing) {
             return false;
         }
 
-        return  $this->checkSubblocksThresholdPassing($attempt);
+        return $this->checkSubblocksThresholdPassing($attempt);
 
     }
 
-    protected function checkBlocksThresholdPassing(Attempt $attempt):bool
+    protected function checkBlocksThresholdPassing(Attempt $attempt): bool
     {
         $answersByBlock = $attempt->attemptAnswers
             ->groupBy(function (AttemptAnswer $answer) {
                 return $answer->taskVariant->task->subblock->block_id;
             });
         $blocks = $attempt->exam->type->blocks;
+
         return $this->checkPassingThreshold(
             $answersByBlock,
             $blocks,
@@ -36,7 +37,7 @@ class CheckPassingThresholds
         );
     }
 
-    protected function checkSubblocksThresholdPassing(Attempt $attempt):bool
+    protected function checkSubblocksThresholdPassing(Attempt $attempt): bool
     {
         $answersBySubblock = $attempt->attemptAnswers
             ->groupBy(function (AttemptAnswer $answer) {
@@ -45,12 +46,14 @@ class CheckPassingThresholds
         $subblocks = $attempt->exam->type->blocks
             ->pluck('subblocks')
             ->flatten();
+
         return $this->checkPassingThreshold(
             $answersBySubblock,
             $subblocks,
             $attempt
         );
     }
+
     protected function checkPassingThreshold(
         Collection $answersByItems,
         Collection $items,
@@ -59,10 +62,10 @@ class CheckPassingThresholds
         foreach ($answersByItems as $itemId => $answers) {
             $item = $items->firstWhere('id', $itemId);
             if (! $item) {
-                Log::critical('not found item during tresholds passing counting',[
+                Log::critical('not found item during tresholds passing counting', [
                     'item_id' => $itemId,
                     'attempt_id' => $attempt->id,
-                    'items' => $items
+                    'items' => $items,
                 ]);
                 abort(400, 'Произошла ошибка во время подсчета результатов');
             }
@@ -71,6 +74,7 @@ class CheckPassingThresholds
                 return false;
             }
         }
+
         return true;
     }
 }

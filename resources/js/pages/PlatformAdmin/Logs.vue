@@ -58,11 +58,11 @@ const audit = () => {
                 </div>
 
                 <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-gray-900">
+                    <h1 class="text-2xl font-bold tracking-tight text-high-emphasis">
                         Системные инструменты
                     </h1>
 
-                    <p class="mt-1 text-sm text-gray-500">
+                    <p class="mt-1 text-sm text-medium-emphasis">
                         Логи, аудит и параметры системы
                     </p>
                 </div>
@@ -84,11 +84,11 @@ const audit = () => {
                     </div>
 
                     <div class="min-w-0">
-                        <h2 class="text-base font-semibold text-gray-900">
+                        <h2 class="text-base font-semibold text-high-emphasis">
                             Журналы системы
                         </h2>
 
-                        <p class="mt-1 text-sm leading-relaxed text-gray-500">
+                        <p class="mt-1 text-sm leading-relaxed text-medium-emphasis">
                             Выберите дату и тип данных для выгрузки
                         </p>
                     </div>
@@ -151,11 +151,11 @@ const audit = () => {
                         </div>
 
                         <div class="min-w-0">
-                            <h3 class="text-sm font-semibold text-gray-900">
+                            <h3 class="text-sm font-semibold text-high-emphasis">
                                 Аудит
                             </h3>
 
-                            <p class="mt-1 text-sm leading-relaxed text-gray-500">
+                            <p class="mt-1 text-sm leading-relaxed text-medium-emphasis">
                                 Записи аудита за выбранную дату
                             </p>
                         </div>
@@ -188,11 +188,11 @@ const audit = () => {
                         </div>
 
                         <div class="min-w-0">
-                            <h3 class="text-sm font-semibold text-gray-900">
+                            <h3 class="text-sm font-semibold text-high-emphasis">
                                 Git log
                             </h3>
 
-                            <p class="mt-1 text-sm leading-relaxed text-gray-500">
+                            <p class="mt-1 text-sm leading-relaxed text-medium-emphasis">
                                 История изменений исходного кода
                             </p>
                         </div>
@@ -231,11 +231,11 @@ const audit = () => {
                     </div>
 
                     <div>
-                        <h2 class="text-base font-semibold text-gray-900">
+                        <h2 class="text-base font-semibold text-high-emphasis">
                             Временные параметры
                         </h2>
 
-                        <p class="mt-1 text-sm text-gray-500">
+                        <p class="mt-1 text-sm text-medium-emphasis">
                             Минимальные временные интервалы системы
                         </p>
                     </div>
@@ -245,16 +245,16 @@ const audit = () => {
                     <div
                         class="rounded-xl border border-gray-200 bg-gray-50/70 p-4"
                     >
-                        <div class="text-sm text-gray-500">
+                        <div class="text-sm text-medium-emphasis">
                             Попытка
                         </div>
 
                         <div class="mt-2 flex items-baseline gap-1">
-                            <span class="text-2xl font-bold tracking-tight text-gray-900">
+                            <span class="text-2xl font-bold tracking-tight text-high-emphasis">
                                 {{ attemptMinDurationMin }}
                             </span>
 
-                            <span class="text-sm text-gray-500">мин</span>
+                            <span class="text-sm text-medium-emphasis">мин</span>
                         </div>
 
                         <div class="mt-1 text-xs text-gray-400">
@@ -265,16 +265,16 @@ const audit = () => {
                     <div
                         class="rounded-xl border border-gray-200 bg-gray-50/70 p-4"
                     >
-                        <div class="text-sm text-gray-500">
+                        <div class="text-sm text-medium-emphasis">
                             Экзамен
                         </div>
 
                         <div class="mt-2 flex items-baseline gap-1">
-                            <span class="text-2xl font-bold tracking-tight text-gray-900">
+                            <span class="text-2xl font-bold tracking-tight text-high-emphasis">
                                 {{ examMinTimeBefore }}
                             </span>
 
-                            <span class="text-sm text-gray-500">мин</span>
+                            <span class="text-sm text-medium-emphasis">мин</span>
                         </div>
 
                         <div class="mt-1 text-xs text-gray-400">
@@ -285,16 +285,16 @@ const audit = () => {
                     <div
                         class="rounded-xl border border-gray-200 bg-gray-50/70 p-4"
                     >
-                        <div class="text-sm text-gray-500">
+                        <div class="text-sm text-medium-emphasis">
                             Запись
                         </div>
 
                         <div class="mt-2 flex items-baseline gap-1">
-                            <span class="text-2xl font-bold tracking-tight text-gray-900">
+                            <span class="text-2xl font-bold tracking-tight text-high-emphasis">
                                 {{ enrollmentMinTimeBefore }}
                             </span>
 
-                            <span class="text-sm text-gray-500">мин</span>
+                            <span class="text-sm text-medium-emphasis">мин</span>
                         </div>
 
                         <div class="mt-1 text-xs text-gray-400">

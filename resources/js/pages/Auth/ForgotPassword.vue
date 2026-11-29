@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useValidationRules } from '@/composables/useValidationRules';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 
 const props = defineProps<{
@@ -9,10 +10,7 @@ const props = defineProps<{
 const form = useForm({
     email:null
 })
-const emailRules = [
-  v => !!v || 'Введите email',
-  v => /.+@.+\..+/.test(v) || 'Некорректный email',
-]
+const rules = useValidationRules()
 const page = usePage()
 </script>
 
@@ -27,11 +25,11 @@ const page = usePage()
         >
             <v-card-text class="space-y-8">
                 <div class="text-center">
-                    <div class="text-xl font-semibold tracking-tight text-gray-900">
+                    <div class="text-xl font-semibold tracking-tight text-high-emphasis">
                         Восстановление пароля
                     </div>
 
-                    <div class="mt-2 text-sm leading-relaxed text-gray-500">
+                    <div class="mt-2 text-sm leading-relaxed text-medium-emphasis">
                         Введите адрес электронной почты, указанный при регистрации.
                         Мы отправим ссылку для сброса пароля.
                     </div>
@@ -45,7 +43,7 @@ const page = usePage()
                         type="email"
                         :error-messages="form.errors.email || page.props.errors.status"
                         :disabled="form.processing"
-                        :rules="emailRules"
+                        :rules="[...rules.required, ...rules.email]"
                         variant="outlined"
                         density="comfortable"
                         hide-details="auto"

@@ -41,7 +41,7 @@ class ForeignNationalIndexRequest extends FormRequest
             surname: $this->surname,
             name: $this->name,
             patronymic: $this->patronymic,
-            passportSeries:$this->passportSeries,
+            passportSeries: $this->passportSeries,
             passportNumber: $this->passportNumber,
             perPage: $this->perPage
         );

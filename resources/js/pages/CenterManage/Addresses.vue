@@ -26,11 +26,11 @@ defineOptions({
     <v-container max-width="700">
         <div class="flex items-center justify-between">
             <div>
-                <div class="text-xl font-semibold text-gray-900">
+                <div class="text-xl font-semibold text-high-emphasis">
                     Адреса
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Экзаменационные адреса центра.
                 </div>
             </div>

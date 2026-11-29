@@ -60,7 +60,7 @@ enum Permission: string
 
     case Statistics = 'statistics';
 
-    public function label(): string 
+    public function label(): string
     {
         return __("permissions.$this->value");
     }

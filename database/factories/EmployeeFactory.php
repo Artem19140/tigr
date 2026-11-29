@@ -40,7 +40,7 @@ class EmployeeFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'is_active' => true,
-            'remember_token' => Str::random(10)
+            'remember_token' => Str::random(10),
         ];
     }
 
@@ -92,6 +92,7 @@ class EmployeeFactory extends Factory
     {
         return $this->withRole(EmployeeRole::Director);
     }
+
     public function examiner()
     {
         return $this->withRole(EmployeeRole::Examiner);

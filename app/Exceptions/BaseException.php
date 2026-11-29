@@ -8,11 +8,9 @@ use Inertia\Inertia;
 
 class BaseException extends Exception
 {
-    
     public function __construct(
-        string $message = '', 
-    )
-    {
+        string $message = '',
+    ) {
         parent::__construct($message);
     }
 
@@ -26,7 +24,7 @@ class BaseException extends Exception
         }
 
         return Inertia::flash([
-            'error' => $this->getMessage()
+            'error' => $this->getMessage(),
         ])->back();
     }
 }

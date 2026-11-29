@@ -15,7 +15,9 @@ use Tests\TestCase;
 class EnsureAttemptValidStatusTest extends TestCase
 {
     use RefreshDatabase;
+
     protected ForeignNational $actor;
+
     protected function setUp(): void
     {
         parent::setUp();

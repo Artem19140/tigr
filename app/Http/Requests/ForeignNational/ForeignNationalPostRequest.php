@@ -35,7 +35,7 @@ class ForeignNationalPostRequest extends FormRequest
             'surname.regex' => 'Фамилия должна содержать только кириллические буквы. Допускаются пробел, дефис и апостроф.',
             'name.regex' => 'Имя должно содержать только кириллические буквы. Допускаются пробел, дефис и апостроф.',
             'patronymic.regex' => 'Отчество должно содержать только кириллические буквы. Допускаются пробел, дефис и апостроф.',
-        ];  
+        ];
     }
 
     public function rules(): array
@@ -67,42 +67,42 @@ class ForeignNationalPostRequest extends FormRequest
             'surname' => [
                 'required',
                 'string',
-                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u'
+                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u',
             ],
             'name' => [
                 'required',
                 'string',
-                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u'
+                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u',
             ],
             'patronymic' => [
                 'prohibited_if_accepted:noPatronymic',
                 'required_if_declined:noPatronymic',
                 'nullable',
                 'string',
-                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u'
+                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u',
             ],
             'patronymicLatin' => [
                 'prohibited_if_accepted:noPatronymicLatin',
                 'required_if_declined:noPatronymicLatin',
                 'nullable',
                 'string',
-                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/'
+                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/',
             ],
             'dateBirth' => [
                 'required',
                 'date',
                 Rule::date()->format('Y-m-d'),
-                'before_or_equal:today'
+                'before_or_equal:today',
             ],
             'surnameLatin' => [
                 'required',
                 'string',
-                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/'
+                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/',
             ],
             'nameLatin' => [
                 'required',
                 'string',
-                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/'
+                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/',
             ],
             'passportNumber' => [
                 'prohibited_if_accepted:noPassportNumber',
@@ -118,13 +118,13 @@ class ForeignNationalPostRequest extends FormRequest
             ],
             'issuedBy' => [
                 'required',
-                'string'
+                'string',
             ],
             'issuedDate' => [
                 'required',
                 'date',
                 Rule::date()->format('Y-m-d'),
-                'before_or_equal:today'
+                'before_or_equal:today',
             ],
             'citizenship' => [
                 'required',
@@ -135,14 +135,14 @@ class ForeignNationalPostRequest extends FormRequest
             ],
             'noPhone' => [
                 'required',
-                'boolean'  
+                'boolean',
             ],
             'phone' => [
                 'prohibited_if_accepted:noPhone',
                 'required_if_declined:noPhone',
                 'string',
-                'regex:/^\d+$/',  
-                'digits:10',   
+                'regex:/^\d+$/',
+                'digits:10',
             ],
             'comment' => [
                 'nullable',
@@ -170,12 +170,13 @@ class ForeignNationalPostRequest extends FormRequest
         ];
     }
 
-    public function fileRules(): array 
+    public function fileRules(): array
     {
         $allowedMimes = ForeignNationalDocument::allowedMimes();
         $allowedMimesImploded = implode(',', $allowedMimes);
-        
+
         $maxSizeMb = ForeignNationalDocument::MAX_SIZE_MB;
+
         return [
             'required',
             'file',
@@ -184,7 +185,6 @@ class ForeignNationalPostRequest extends FormRequest
                 ->max("{$maxSizeMb}mb"),
         ];
     }
-    
 
     public function toDto(): ForeignNationalStoreDto
     {

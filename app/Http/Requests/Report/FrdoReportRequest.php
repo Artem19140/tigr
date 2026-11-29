@@ -17,7 +17,7 @@ class FrdoReportRequest extends FormRequest
     {
         return [
             'date.before_or_equal' => 'Дата не может быть позже сегодняшнего дня.',
-            'type.in' => 'Парметр должен быть справки или сертификаты'
+            'type.in' => 'Парметр должен быть справки или сертификаты',
         ];
     }
 
@@ -30,15 +30,15 @@ class FrdoReportRequest extends FormRequest
     {
         return [
             'type' => [
-                'required', 
-                'string', 
-                'in:certificates,references'
+                'required',
+                'string',
+                'in:certificates,references',
             ],
             'date' => [
-                'required', 
+                'required',
                 'date',
                 Rule::date()->format('Y-m-d'),
-                'before_or_equal:today'
+                'before_or_equal:today',
             ],
         ];
     }

@@ -35,18 +35,18 @@ class LogoutController
         $password = $request->input('password');
 
         $passwordWrong = ! Hash::check(
-            $password, 
+            $password,
             $request->user()->password
         );
 
         if ($passwordWrong) {
             throw ValidationException::withMessages([
-                'password' => 'Неверные учетные данные'
+                'password' => 'Неверные учетные данные',
             ]);
         }
 
         Auth::logoutOtherDevices($password);
-        
+
         DB::table('sessions')
             ->where('id', '<>', session()->getId())
             ->delete();

@@ -27,11 +27,11 @@ const {isOpen, getUrl, close} = useFileViewer()
           </div>
 
           <div class="min-w-0">
-            <div class="truncate text-base font-semibold text-gray-900">
+            <div class="truncate text-base font-semibold text-high-emphasis">
               Просмотр документа
             </div>
 
-            <div class="text-xs text-gray-500">
+            <div class="text-xs text-medium-emphasis">
               Предпросмотр файла
             </div>
           </div>

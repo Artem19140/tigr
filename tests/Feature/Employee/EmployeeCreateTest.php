@@ -13,9 +13,13 @@ use Tests\TestCase;
 class EmployeeCreateTest extends TestCase
 {
     use RefreshDatabase;
+
     protected $seeder = RolesSeeder::class;
+
     protected Role $platformAdminRole;
+
     protected Role $orgAdminRole;
+
     protected Employee $actor;
 
     protected function setUp(): void
@@ -46,7 +50,7 @@ class EmployeeCreateTest extends TestCase
             'patronymic' => fake()->name(),
             'password' => '12345678',
             'password_confirmation' => '12345678',
-            'roles' => [ Role::findByEnum(EmployeeRole::Operator)->id ],
+            'roles' => [Role::findByEnum(EmployeeRole::Operator)->id],
             'email' => 'unique@bk.ru',
         ], $overrrides);
     }
@@ -54,7 +58,7 @@ class EmployeeCreateTest extends TestCase
     protected function postEmployee(Employee $actingAs, array $overrrides = [])
     {
         return $this->actingAs($actingAs)
-            ->post("employees", $this->employeeBody($overrrides));
+            ->post('employees', $this->employeeBody($overrrides));
     }
 
     public function test_success(): void
@@ -75,7 +79,7 @@ class EmployeeCreateTest extends TestCase
             ->create();
 
         $response = $this->postEmployee($platformAdmin, [
-            'roles' => [ $this->orgAdminRole->id ]
+            'roles' => [$this->orgAdminRole->id],
         ]);
 
         $response->assertRedirectToRoute('employees.index');
@@ -86,8 +90,8 @@ class EmployeeCreateTest extends TestCase
         $operator = Employee::factory()
             ->operator()
             ->create();
-        $response = $this->postEmployee($operator,[
-            'roles' => [$this->orgAdminRole->id]
+        $response = $this->postEmployee($operator, [
+            'roles' => [$this->orgAdminRole->id],
         ]);
 
         $response->assertForbidden();
@@ -96,9 +100,9 @@ class EmployeeCreateTest extends TestCase
     public function test_fail_unauthorized_platform_admin_creating(): void
     {
         $response = $this->postEmployee($this->actor, [
-            'roles' => [$this->platformAdminRole->id]
+            'roles' => [$this->platformAdminRole->id],
         ]);
-        
+
         $response->assertNotFound();
     }
 }

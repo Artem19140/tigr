@@ -14,34 +14,32 @@ class GetExams
     public function execute(
         ExamIndexDto $dto,
         Employee $employee
-    ): Paginator
-    {
+    ): Paginator {
         $examTypeId = $dto->examTypeId ?? false;
-        $dateFrom =  $dto->dateFrom ?? false;
-        $dateTo =  $dto->dateTo ?? false;
-        $addressId =  $dto->addressId ?? false;
-        $cancelled =  $dto->cancelled ?? false;
+        $dateFrom = $dto->dateFrom ?? false;
+        $dateTo = $dto->dateTo ?? false;
+        $addressId = $dto->addressId ?? false;
         $dateOption = $dto->dateOption ?? false;
         $perPage = 10;
-        
-        if($dateOption && $dateOption !== 'any'){
+
+        if ($dateOption && $dateOption !== 'any') {
             $now = now();
 
-            if($dateOption === 'today'){
+            if ($dateOption === 'today') {
                 $dateFrom = $now->copy();
                 $dateTo = $now->copy();
             }
 
-            if($dateOption === 'yesterday'){
+            if ($dateOption === 'yesterday') {
                 $dateFrom = $now->copy()->subDay();
                 $dateTo = $now->copy()->subDay();
             }
 
-            if($dateOption === 'tomorrow'){
+            if ($dateOption === 'tomorrow') {
                 $dateFrom = $now->copy()->addDay();
                 $dateTo = $now->copy()->addDay();
             }
-            
+
         }
 
         $id = $dto->id ?? false;
@@ -52,41 +50,37 @@ class GetExams
         $query->visibleFor($employee);
 
         $query->when(
-            $id, 
+            $id,
             fn ($q) => $q->where('id', $id)
         );
 
         $query->when(
-            $examTypeId, 
+            $examTypeId,
             fn ($q) => $q->where('exam_type_id', $examTypeId)
         );
 
         $query->when(
-            $dateFrom, 
+            $dateFrom,
             fn ($q) => $q->where(
-                'begin_time', 
-                '>=', 
+                'begin_time',
+                '>=',
                 $this->dateFromStartOfDay($dateFrom)
             )
         );
 
         $query->when(
-            $dateTo, 
+            $dateTo,
             fn ($q) => $q->where(
-                'begin_time', 
-                '<', 
+                'begin_time',
+                '<',
                 $this->dateToEndOfDay($dateTo)
             )
         );
 
         $query->when(
-            $addressId, 
+            $addressId,
             fn ($q) => $q->where('address_id', $addressId)
         );
-
-        $cancelled 
-            ? $query->whereNotNull('cancelled_at') 
-            : $query->notCancelled();
 
         $query->latest('begin_time');
 

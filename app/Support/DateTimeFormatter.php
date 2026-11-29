@@ -10,15 +10,13 @@ class DateTimeFormatter
     {
         $date = $date->locale('ru', 'en');
         $day = '';
-        
-        $day = match(true){
+
+        $day = match (true) {
             $date->isToday() => 'Сегодня',
             $date->isTomorrow() => 'Завтра',
-            default => $date->copy()->format("d.m.Y") . " ({$date->dayName})"
+            default => $date->copy()->format('d.m.Y')." ({$date->dayName})"
         };
-
 
         return "$day • {$date->format('H:i')}";
     }
-    
 }

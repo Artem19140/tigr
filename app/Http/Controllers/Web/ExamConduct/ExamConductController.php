@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Get;
 use Spatie\RouteAttributes\Attributes\Prefix;
 use Spatie\RouteAttributes\Attributes\Put;
@@ -27,14 +28,14 @@ class ExamConductController
     public function show(
         Exam $exam,
         ExamGoingRules $rules
-    ): \Inertia\Response {
-        
+    ): Response {
+
         $exam->load([
             'enrollments' => [
                 'foreignNational',
-                'attempt'
+                'attempt',
             ],
-            'type'
+            'type',
         ]);
 
         $exam->enrollments = $exam->enrollments
@@ -46,53 +47,54 @@ class ExamConductController
             },
             'attempts',
             'enrollments',
-            'enrollments as enrollments_with_no_attempts_exists' => function($query){
+            'enrollments as enrollments_with_no_attempts_exists' => function ($query) {
                 return $query->whereDoesntHave('attempt');
-            }
+            },
         ]);
-        
-        $exam->enrollments->each(function(Enrollment $enrollment) use (
+
+        $exam->enrollments->each(function (Enrollment $enrollment) use (
             $exam
-        ){
+        ) {
             $enrollment->setRelation('exam', $exam);
             $enrollment->attempt?->setRelation('exam', $exam);
         });
+
         return Inertia::render('ExamConduct/View', [
             'exam' => new ExamConductResource($exam),
             'commentUrl' => route('exams.protocol-comments.edit', [
-                'exam' => $exam
+                'exam' => $exam,
             ], false),
             'polling' => $exam->needPolling(),
             'comment' => [
                 'url' => route('exams.protocol-comments.edit', [
-                    'exam' => $exam
+                    'exam' => $exam,
                 ], false),
                 'availability' => [
-                    'disabled' => app(ProtocolCommentRules::class)->check($exam)->isNotAvailable()
-                ]
-            ]
-        ]); 
+                    'disabled' => app(ProtocolCommentRules::class)->check($exam)->isNotAvailable(),
+                ],
+            ],
+        ]);
     }
 
     #[Get('{exam}/protocol-comments/edit', 'exams.protocol-comments.edit')]
     public function protocolCommentEdit(Exam $exam)
     {
         return Inertia::render('ExamConduct/ProtocolComment', [
-            'exam' =>[
+            'exam' => [
                 'id' => $exam->id,
                 'comment' => $exam->protocol_comment,
                 'shortName' => $exam->shortName(),
-                'date' => $exam->beginTimeLocal()->format('H:i d.m.Y')
+                'date' => $exam->beginTimeLocal()->format('H:i d.m.Y'),
             ],
-            
+
             'updateUrl' => route('exams.protocol-comments.update', [
-                'exam' => $exam
+                'exam' => $exam,
             ], false),
 
             'backUrl' => route('exams.conduct', [
-                'exam' => $exam
+                'exam' => $exam,
             ], false),
-            'editTtlDays' => Exam::PROTOCOL_COMMENT_EDIT_TTL_DAYS
+            'editTtlDays' => Exam::PROTOCOL_COMMENT_EDIT_TTL_DAYS,
         ]);
     }
 
@@ -113,11 +115,11 @@ class ExamConductController
         );
 
         Inertia::flash([
-            'success' => 'Комментарий обновлен'
+            'success' => 'Комментарий обновлен',
         ]);
 
         return redirect()->route('exams.conduct', [
-            'exam' => $exam
+            'exam' => $exam,
         ]);
     }
 }

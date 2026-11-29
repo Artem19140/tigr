@@ -13,7 +13,9 @@ use Tests\TestCase;
 class FrdoGenerationAvailableTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected function setUp(): void
     {
         parent::setUp();

@@ -30,15 +30,15 @@ class FlatTableRequest extends FormRequest
     {
         return [
             'dateFrom' => [
-                'required', 
+                'required',
                 'date',
-                'before_or_equal:dateTo'
+                'before_or_equal:dateTo',
             ],
             'dateTo' => [
-                'required', 
-                'date', 
+                'required',
+                'date',
                 Rule::date()->format('Y-m-d'),
-                'before_or_equal:today'
+                'before_or_equal:today',
             ],
         ];
     }

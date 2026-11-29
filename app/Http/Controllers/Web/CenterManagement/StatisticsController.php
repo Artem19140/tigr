@@ -15,7 +15,7 @@ use Spatie\RouteAttributes\Attributes\Get;
 class StatisticsController
 {
     #[Get('center-manage/statistics', 'statistics.index')]
-    public function index(StatisticsRequest $request) 
+    public function index(StatisticsRequest $request)
     {
         $dateFrom = Carbon::parse($request->input('dateFrom'))->startOfDay();
         $dateTo = Carbon::parse($request->input('dateTo'))->endOfDay();
@@ -25,24 +25,24 @@ class StatisticsController
         $examsCount = Exam::query()
             ->whereBetween('begin_time', $period)
             ->count();
-        
+
         $foreignNationalsCount = ForeignNational::query()
             ->whereBetween('created_at', $period)
             ->count();
 
-        $enrollmentsCount = Enrollment::query()  
+        $enrollmentsCount = Enrollment::query()
             ->whereBetween('created_at', $period)
             ->count();
 
-        $absentCount = Enrollment::query()  
+        $absentCount = Enrollment::query()
             ->whereBetween('created_at', $period)
             ->whereDoesntHave('attempt')
-            ->whereHas('exam', function(Builder $query){
+            ->whereHas('exam', function (Builder $query) {
                 $query->notCancelled();
             })
             ->count();
-        
-        $cancelledEnrolmentsCount = Enrollment::query()  
+
+        $cancelledEnrolmentsCount = Enrollment::query()
             ->whereBetween('created_at', $period)
             ->whereNotNull('cancelled_at')
             ->count();
@@ -60,7 +60,7 @@ class StatisticsController
             ->failed()
             ->whereBetween('created_at', $period)
             ->count();
-        
+
         $attendanceCount = $enrollmentsCount - $absentCount;
 
         $passRate = $attemptsCount > 0
@@ -70,7 +70,6 @@ class StatisticsController
         $attendanceRate = $enrollmentsCount > 0
             ? round($attendanceCount / $enrollmentsCount * 100)
             : 0;
-
 
         return Inertia::render('CenterManage/Statistics', [
             'filters' => [
@@ -96,8 +95,8 @@ class StatisticsController
                             'description' => 'Записи на экзамены',
                             'icon' => 'clipboard',
                             'color' => 'info',
-                        ], 
-                        [ 
+                        ],
+                        [
                             'title' => 'Отмененные записи',
                             'value' => $cancelledEnrolmentsCount,
                             'description' => 'Отказались сдавать',

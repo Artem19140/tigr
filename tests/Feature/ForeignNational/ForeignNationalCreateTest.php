@@ -17,7 +17,9 @@ use Tests\TestCase;
 class ForeignNationalCreateTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected Exam $exam;
 
     protected function setUp(): void
@@ -29,14 +31,14 @@ class ForeignNationalCreateTest extends TestCase
         Carbon::setTestNow(now());
         $this->exam = Exam::factory()->create([
             'begin_time' => Carbon::now()->addDay(),
-            'end_time' => Carbon::now()->addDay()->addMinutes(90)
+            'end_time' => Carbon::now()->addDay()->addMinutes(90),
         ]);
 
         Storage::fake('private');
-        
+
         Counter::create([
             'key' => CounterKey::RegNum,
-            'value' => Carbon::now()->format('y').'0000'
+            'value' => Carbon::now()->format('y').'0000',
         ]);
     }
 

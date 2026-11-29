@@ -20,18 +20,19 @@ final class StartExamSession
         protected ExamAttributesInitializer $examAttributesInitializer,
         protected ExamVariantGenerator $examVariantGenerator
     ) {}
+
     public function execute(
         Enrollment $enrollment
     ): Attempt {
-        return DB::transaction(function() use($enrollment) {
+        return DB::transaction(function () use ($enrollment) {
             $exam = Exam::find($enrollment->exam_id);
 
-            if(! $exam){
+            if (! $exam) {
                 Log::critical('exam_not_found', [
                     'enrollment_id' => $enrollment->id,
-                    'exam_id' => $enrollment->exam_id
+                    'exam_id' => $enrollment->exam_id,
                 ]);
-                throw new ModelNotFoundException();
+                throw new ModelNotFoundException;
             }
 
             $this->ensureExamInValidState($exam);
@@ -56,16 +57,16 @@ final class StartExamSession
 
     protected function ensureExamInValidState(
         Exam $exam
-    ): void{
-        if($exam->isCancelled()){
+    ): void {
+        if ($exam->isCancelled()) {
             throw ValidationException::withMessages([
-                'code' => 'Экзамен отменен'
+                'code' => 'Экзамен отменен',
             ]);
         }
 
         if ($exam->begin_time->isFuture()) {
             throw ValidationException::withMessages([
-                'code' => 'Экзамен еще не начался'
+                'code' => 'Экзамен еще не начался',
             ]);
         }
     }
@@ -81,7 +82,7 @@ final class StartExamSession
                 'enrollment_id' => $enrollment->id,
                 'exam_id' => $enrollment->exam_id,
             ]);
-            
+
             throw new BusinessException(
                 BusinessCode::ActiveAttemptsExists
             );
@@ -90,7 +91,7 @@ final class StartExamSession
         return Attempt::create([
             'foreign_national_id' => $enrollment->foreign_national_id,
             'enrollment_id' => $enrollment->id,
-            'exam_id' => $enrollment->exam_id
+            'exam_id' => $enrollment->exam_id,
         ]);
     }
 }

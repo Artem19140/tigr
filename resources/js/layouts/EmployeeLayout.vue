@@ -19,6 +19,9 @@ import {
     mdiMenu,
     mdiClipboardList,
     mdiDevices,
+    mdiAccount,
+    mdiChevronDown,
+    mdiMenuOpen,
 } from '@mdi/js'
 import ProductionBadge from '@/components/ProductionBadge.vue'
 
@@ -40,6 +43,7 @@ const employeeName = computed(
 )
 
 const drawer = ref(false)
+const rail = ref(true)
 
 const activeItem = ref<string[]>([page.url ?? ''])
 const opened = ref<string[]>([])
@@ -102,39 +106,83 @@ type MenuKey = keyof typeof menuProps
 
 <template>
     <BaseLayout>
+
         <v-app-bar
-            v-if="mobile"
-            density="comfortable"
+            density="compact"
             flat
-            class="border-b border-gray-200"
+            class="border-b border-gray-200 bg-background pr-4"
         >
             <v-app-bar-nav-icon
-                :icon="mdiMenu"
+                v-if="mobile"
+                :icon="drawer ? mdiMenuOpen : mdiMenu"
                 aria-label="Открыть меню"
                 @click="drawer = !drawer"
             />
+            
+            <div class="d-flex align-center justify-end pa-2">
+                <v-app-bar-nav-icon
+                    v-if="!mobile"
+                    icon
+                    size="small"
+                    variant="text"
+                    :title="rail ? 'Закрепить меню' : 'Открепить меню'"
+                    @click="rail = !rail"
+                >
+                    <v-icon
+                        :icon="rail ? mdiMenu : mdiMenuOpen"
+                    />
+                </v-app-bar-nav-icon>
+            </div>
 
-            <v-toolbar-title class="text-base">
-                {{ employeeName }}
-            </v-toolbar-title>
+            <div class="flex items-center gap-2 font-semibold text-base">
+                <v-icon :icon="mdiPaw" size="22" color="grey" />
+                <span>Тигр</span>
+            </div>
+
+            <v-spacer />
+
+            <v-menu location="bottom end">
+                <template #activator="{ props }">
+                    <v-btn
+                        v-bind="props"
+                        variant="text"
+                        class="normal-case"
+                        :append-icon="mdiChevronDown"
+                    >
+                        {{ employeeName }}
+                    </v-btn>
+                </template>
+
+                <v-list density="compact" min-width="180">
+                    <v-list-item
+                        title="Другие устройства"
+                        :prepend-icon="mdiDevices"
+                        @click="router.visit('/auth/sessions')"
+                    />
+
+                    <v-divider />
+
+                    <v-list-item
+                        :prepend-icon="mdiLogout"
+                        title="Выйти"
+                        value="logout"
+                        @click="logout"
+                    />
+                </v-list>
+            </v-menu>
         </v-app-bar>
 
         <v-navigation-drawer
             v-model="drawer"
             :permanent="!mobile"
             :temporary="mobile"
-            :rail="!mobile"
-            :expand-on-hover="!mobile"
-            :scrim="mobile"  
+            :rail="!mobile && rail"
+            :expand-on-hover="!mobile && rail"
+            :scrim="mobile"
         >
+            
             <div class="flex h-full flex-col">
-  
-                <div class="py-3">
-                    <v-list-item
-                        :title="employeeName"
-                        :prepend-icon="mdiPaw"
-                    />
-                </div>
+                
 
                 <div class="px-3">
                     <div class="border-t border-gray-200" />
@@ -192,28 +240,6 @@ type MenuKey = keyof typeof menuProps
                         />
                     </template>
                 </v-list>
-
-              
-                <div class="mt-auto px-2 pb-3">
-                    <v-list
-                        density="compact"
-                        nav
-                        class="pa-0"
-                    >
-                        <v-list-item
-                            title="Другие устройства"
-                            :prepend-icon="mdiDevices"
-                            @click="router.visit('/auth/sessions')"
-                        />
-                                
-                        <v-list-item
-                            title="Выйти из аккаунта"
-                            :prepend-icon="mdiLogout"
-                            class="rounded-lg"
-                            @click="logout"
-                        />
-                    </v-list>
-                </div>
             </div>
         </v-navigation-drawer>
 

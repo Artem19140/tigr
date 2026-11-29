@@ -20,7 +20,7 @@ class BlockResource extends JsonResource
             'name' => $this->resource->name,
             'minMark' => $this->resource->min_mark,
             'subblocks' => SubblockIndexResource::collection($this->subblocks),
-            'backUrl' => route('exams-types.index')
+            'backUrl' => route('exams-types.index'),
         ];
     }
 }

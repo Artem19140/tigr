@@ -22,10 +22,10 @@ class AttemptReviewResource extends JsonResource
 
             'tasks' => TaskVariantResource::collection(
                 $this->whenLoaded(
-                    'taskVariants', 
+                    'taskVariants',
                     fn () => $this->taskVariants)
-                ),
-                
+            ),
+
             'reviewedAt' => $this->reviewed_at,
         ];
     }

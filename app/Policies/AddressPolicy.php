@@ -5,7 +5,6 @@ namespace App\Policies;
 use App\Enums\Permission;
 use App\Models\Address;
 use App\Models\Employee;
-use Illuminate\Auth\Access\Response;
 
 class AddressPolicy
 {
@@ -16,6 +15,7 @@ class AddressPolicy
         );
 
     }
+
     public function create(Employee $employee): bool
     {
         return $employee->hasPermission(

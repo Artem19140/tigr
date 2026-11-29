@@ -20,7 +20,7 @@ return new class extends Migration
             $table->dateTime('last_increment_at')
                 ->nullable()
                 ->default(null);
-                
+
             $table->unique(['key']);
             $table->timestamps();
         });

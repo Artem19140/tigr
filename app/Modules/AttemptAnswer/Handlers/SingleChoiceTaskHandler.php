@@ -19,7 +19,7 @@ class SingleChoiceTaskHandler implements AnswerHandlerInterface
                 'attempt_answer_id' => $attemptAnswer->id,
                 'type' => TaskType::SingleChoice->value,
                 'message' => 'Attempt answer unvalid format',
-                'answer' => $answerId
+                'answer' => $answerId,
             ]);
         }
 
@@ -61,11 +61,11 @@ class SingleChoiceTaskHandler implements AnswerHandlerInterface
 
         $attemptAnswer->update([
             'answer' => [
-                'id' =>  $answer->id,
-                'order' => $answer->order
+                'id' => $answer->id,
+                'order' => $answer->order,
             ],
             'answer_id' => $answer->id,
-            'mark' => $mark
+            'mark' => $mark,
         ]);
-    }    
+    }
 }

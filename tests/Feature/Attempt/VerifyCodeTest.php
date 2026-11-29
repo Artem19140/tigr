@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Attempt;
 
-use App\Modules\ExamSession\ExamCodeVerifier;
 use App\Models\Enrollment;
+use App\Modules\ExamSession\ExamCodeVerifier;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;

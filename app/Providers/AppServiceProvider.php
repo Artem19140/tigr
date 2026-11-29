@@ -23,7 +23,7 @@ use Inertia\Inertia;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public function register(): void 
+    public function register(): void
     {
         if ($this->app->environment('local') && class_exists(\Laravel\Telescope\TelescopeServiceProvider::class)) {
             $this->app->register(\Laravel\Telescope\TelescopeServiceProvider::class);
@@ -48,7 +48,7 @@ class AppServiceProvider extends ServiceProvider
             'attempt' => Attempt::class,
             'attempt_answer' => AttemptAnswer::class,
             'foreign_national_document' => ForeignNationalDocument::class,
-            'center' => Center::class
+            'center' => Center::class,
         ]);
 
         Model::shouldBeStrict(! app()->isProduction());
@@ -57,7 +57,7 @@ class AppServiceProvider extends ServiceProvider
             if (\in_array($response->statusCode(), [403, 404, 500, 503])) {
                 return $response->render('ErrorPage', [
                     'status' => $response->statusCode(),
-                    'message' => $response->exception->getMessage()
+                    'message' => $response->exception->getMessage(),
                 ])->withSharedData();
             }
         });

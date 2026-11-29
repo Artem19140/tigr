@@ -11,8 +11,10 @@ class PatentSeeder extends Seeder
 {
     public function __construct(
         protected ExamTypeSeeder $seeder
-    ){}
+    ) {}
+
     private string $path = 'resources/data/PATENT/';
+
     public function run(): void
     {
         $examType = ExamType::updateOrCreate(
@@ -125,7 +127,7 @@ class PatentSeeder extends Seeder
                     'description' => 'Прочитайте текст и вставьте пропущенное слово.',
                     'mark' => 1,
                     'variants' => json_decode(file_get_contents(base_path($this->path.'task7.json')), true),
-                    'review_mode' => 'auto'
+                    'review_mode' => 'auto',
                 ],
             ],
         ];

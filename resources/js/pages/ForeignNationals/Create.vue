@@ -105,11 +105,11 @@ const cancel = async () => {
         <div class="mx-auto max-w-4xl space-y-5">
             <v-card>
                 <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-gray-900">
+                    <div class="text-xl font-semibold text-high-emphasis">
                         Экзамен
                     </div>
 
-                    <div class="mt-1 text-sm text-gray-500">
+                    <div class="mt-1 text-sm text-medium-emphasis">
                         Выберите экзамен, на который необходимо записать иностранного гражданина.
                     </div>
                 </v-card-text>
@@ -132,21 +132,21 @@ const cancel = async () => {
 
             <v-card>
                 <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-gray-900">
+                    <div class="text-xl font-semibold text-high-emphasis">
                         Документы
                     </div>
 
-                    <div class="mt-1 text-sm text-gray-500">
+                    <div class="mt-1 text-sm text-medium-emphasis">
                         Загрузите необходимые документы.
                     </div>
                 </v-card-text>
 
                 <v-card-text class="px-6">
-                    <div class="rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-500">
+                    <div class="rounded-lg bg-gray-50 px-4 py-3 text-sm text-medium-emphasis">
                         Допустимы файлы формата
-                        <span class="font-medium text-gray-700">{{ documentConstraints.mimes.join().toUpperCase() }}</span>.
+                        <span class="font-medium text-medium-emphasis">{{ documentConstraints.mimes.join().toUpperCase() }}</span>.
                         Максимальный размер —
-                        <span class="font-medium text-gray-700">{{ documentConstraints.maxSizeMb }} MB</span>.
+                        <span class="font-medium text-medium-emphasis">{{ documentConstraints.maxSizeMb }} MB</span>.
                     </div>
                 </v-card-text>
 

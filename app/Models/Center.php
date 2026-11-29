@@ -11,6 +11,7 @@ class Center extends Model
 {
     use HasFactory;
     use LogsActivity;
+
     public const string  CACHE_KEY = 'center.data';
 
     protected $fillable = [

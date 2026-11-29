@@ -9,33 +9,32 @@ use App\Models\Exam;
 class ExamViewBuilder
 {
     public function execute(
-        Exam $exam, 
+        Exam $exam,
         Employee $employee,
-    ): Exam
-    {
+    ): Exam {
         $exam->load([
             'examiners',
             'address',
-            'type'
+            'type',
         ]);
 
-        if($employee->can('viewAny', Enrollment::class)){
+        if ($employee->can('viewAny', Enrollment::class)) {
             $exam->load(['enrollments' => [
-                    'foreignNational', 
-                    'attempt'
-                ]
+                'foreignNational',
+                'attempt',
+            ],
             ]);
 
             $exam->enrollments = $exam->enrollments
                 ->sortBy('foreignNational.surname_normalized');
 
-            $exam->enrollments->each(function(Enrollment $enrollment) use (
+            $exam->enrollments->each(function (Enrollment $enrollment) use (
                 $exam
-            ){
+            ) {
                 $enrollment->setRelation('exam', $exam);
             });
         }
-        
+
         return $exam;
     }
 }

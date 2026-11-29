@@ -10,5 +10,5 @@ class MinistryEducationDto
         Carbon $dateFrom,
         Carbon $dateTo,
         bool $lastWeek
-    ){}
+    ) {}
 }

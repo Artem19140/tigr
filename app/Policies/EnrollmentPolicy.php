@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-use App\Enums\EmployeeRole;
 use App\Enums\Permission;
 use App\Models\Employee;
 use App\Models\Enrollment;
@@ -19,13 +18,11 @@ class EnrollmentPolicy
     }
 
     public function examSession(
-        ForeignNational $foreignNational, 
+        ForeignNational $foreignNational,
         Enrollment $enrollment
-    ): bool 
-    {   
+    ): bool {
         return $enrollment->foreign_national_id === $foreignNational->id;
     }
-    
 
     public function create(Employee $employee): bool
     {
@@ -54,16 +51,15 @@ class EnrollmentPolicy
     }
 
     public function statement(
-        Employee $employee, 
+        Employee $employee,
         Enrollment $enrollment
-    ): bool
-    {
+    ): bool {
         return $employee->hasPermission(
             Permission::EnrollmentsChangePayment
         );
     }
 
-     public function statementAny(Employee $employee): bool
+    public function statementAny(Employee $employee): bool
     {
         return $employee->hasPermission(
             Permission::EnrollmentsStatements

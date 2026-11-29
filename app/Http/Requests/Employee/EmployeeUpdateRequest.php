@@ -29,10 +29,10 @@ class EmployeeUpdateRequest extends FormRequest
             'name' => ['required', 'string'],
             'patronymic' => ['required', 'string'],
             'email' => [
-                'required', 
+                'required',
                 'email',
                 Rule::unique('employees')->ignore($this->route('employee')),
-            ]
+            ],
         ];
     }
 

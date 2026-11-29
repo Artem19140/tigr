@@ -21,7 +21,7 @@ class RateAttemptAnswer
         $task = $attemptAnswer->taskVariant->task;
         $attempt = $attemptAnswer->attempt;
 
-        if ( $task->type !== TaskType::Speaking ) {
+        if ($task->type !== TaskType::Speaking) {
             $this->ensureAttemptFinished($attempt);
         }
 
@@ -40,7 +40,7 @@ class RateAttemptAnswer
     ): void {
         $attemptAnswer->mark = $mark;
         $attemptAnswer->update([
-            'reviewed_at' => Carbon::now()
+            'reviewed_at' => Carbon::now(),
         ]);
     }
 
@@ -50,19 +50,20 @@ class RateAttemptAnswer
             $this->log([
                 'reason' => 'trying to rate answer with not finished attempt',
                 'attempt_status' => $attempt->status,
-                'attempt_id' => $attempt->id
+                'attempt_id' => $attempt->id,
             ]);
             throw ValidationException::withMessages([
                 'mark' => 'Задание возможно оценить только при завершенной попытке',
             ]);
         }
     }
+
     protected function ensureAttemptNotChecked(Attempt $attempt): void
     {
         if ($attempt->isReviewed()) {
             $this->log([
                 'reason' => 'trying to manual review answer, where attempt is already reviewed',
-                'attempt_id' => $attempt->id
+                'attempt_id' => $attempt->id,
             ]);
             throw ValidationException::withMessages([
                 'mark' => 'Попытка уже проверена, оценка недоступна',
@@ -73,17 +74,16 @@ class RateAttemptAnswer
     protected function ensureTaskIsNotAutoReview(
         Task $task,
         Attempt $attempt
-    ): void
-    {
+    ): void {
         if ($task->autoReview()) {
             $this->log([
                 'reason' => 'trying to manual check answer, where task with auto checking type',
                 'task_id' => $task->id,
-                'attempt_id' => $attempt->id
+                'attempt_id' => $attempt->id,
             ]);
             throw ValidationException::withMessages([
                 'mark' => 'Задание проверяется автоматически',
-                
+
             ]);
         }
     }
@@ -96,7 +96,7 @@ class RateAttemptAnswer
                 'reason' => 'recieved mark more than max mark',
                 'mark' => $mark,
                 'max_mark' => $task->mark,
-                'task_id' => $task->id
+                'task_id' => $task->id,
             ]);
             throw ValidationException::withMessages([
                 'mark' => 'Выставленный балл больше чем максимально возможный',

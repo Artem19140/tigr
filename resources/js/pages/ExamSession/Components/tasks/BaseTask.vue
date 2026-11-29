@@ -30,7 +30,7 @@ const {errors} = useAttempt()
     <div>
 
         <div class="px-5 pt-4">
-            <div class="text-base font-semibold leading-relaxed text-gray-900">
+            <div class="text-base font-semibold leading-relaxed text-high-emphasis">
                 {{
                     task?.description?.trim()
                         ? task.description

@@ -27,7 +27,7 @@ class ExamResultsController
         $exam->loadExists([
             'enrollments',
             'attempts',
-            'enrollments as enrollments_with_no_attempts_exists' => function($query){
+            'enrollments as enrollments_with_no_attempts_exists' => function ($query) {
                 return $query->whereDoesntHave('attempt');
             },
             'attempts as active_attempts_exists' => function ($query) {
@@ -35,7 +35,7 @@ class ExamResultsController
             },
             'attempts as unreviewed_attempts_exists' => function ($query) {
                 return $query->unreviewed();
-            }
+            },
         ]);
 
         $result = $rules->results($exam);
@@ -43,7 +43,7 @@ class ExamResultsController
         $headers = [];
         $rows = [];
 
-        if($result->available){
+        if ($result->available) {
             $dto = $builder->build($exam);
 
             $headers = $dto['headers'];
@@ -52,7 +52,7 @@ class ExamResultsController
             $headers = array_values(
                 array_filter($headers, fn ($header) => $header['shortVersion'] ?? false)
             );
-            
+
             $rows = array_values(
                 array_map(
                     fn ($row) => array_values(
@@ -68,13 +68,12 @@ class ExamResultsController
             'headers' => $headers,
             'rows' => $rows,
             'backUrl' => route('exams.show', [
-                'exam' => $exam
+                'exam' => $exam,
             ], false),
             'availability' => [
                 'available' => $result->available,
-                'reason' => $result->message()
-            ]
+                'reason' => $result->message(),
+            ],
         ]);
     }
-    
 }

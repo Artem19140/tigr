@@ -42,11 +42,11 @@ const cancel = async () => {
         <div class="mx-auto max-w-2xl">
             <v-card class="overflow-hidden rounded-xl">
                 <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-gray-900">
+                    <div class="text-xl font-semibold text-high-emphasis">
                         Редактирование сотрудника
                     </div>
 
-                    <div class="mt-1 text-sm text-gray-500">
+                    <div class="mt-1 text-sm text-medium-emphasis">
                         Измените нужные поля и сохраните изменения.
                     </div>
                 </v-card-text>

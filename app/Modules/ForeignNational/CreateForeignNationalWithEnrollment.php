@@ -3,9 +3,9 @@
 namespace App\Modules\ForeignNational;
 
 use App\Http\Dto\ForeignNationalStoreDto;
-use App\Modules\Enrollment\CreateEnrollment;
 use App\Models\Employee;
 use App\Models\Enrollment;
+use App\Modules\Enrollment\CreateEnrollment;
 use Illuminate\Support\Facades\DB;
 
 class CreateForeignNationalWithEnrollment
@@ -23,18 +23,18 @@ class CreateForeignNationalWithEnrollment
     ): Enrollment {
 
         $enrollent = DB::transaction(function () use (
-            $employee, 
-            $examId, 
+            $employee,
+            $examId,
             $dto,
             $hasPayment
         ) {
             $foreignNational = $this->storeForeignNational
-                ->execute( $dto, $employee,);
+                ->execute($dto, $employee);
 
             return $this->createEnrollment->execute(
-                $examId, 
-                $foreignNational->id, 
-                $employee, 
+                $examId,
+                $foreignNational->id,
+                $employee,
                 $hasPayment
             );
         });

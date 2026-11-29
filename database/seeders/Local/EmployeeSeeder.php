@@ -11,19 +11,19 @@ class EmployeeSeeder extends Seeder
     public function run(): void
     {
         $password = Hash::make('12345678');
-        for($i = 0; $i < 6; $i++){
+        for ($i = 0; $i < 6; $i++) {
             Employee::firstOrCreate(
                 [
-                    'email' =>"$i@udsu.ru"
-                ],    
+                    'email' => "$i@udsu.ru",
+                ],
                 [
                     'surname' => 'f',
                     'name' => 'Татьяна',
-                    'patronymic'=> 'o',
+                    'patronymic' => 'o',
                     'email' => "$i@udsu.ru",
                     'password' => $password,
                 ]
             );
-        }        
+        }
     }
 }

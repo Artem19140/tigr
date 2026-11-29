@@ -15,9 +15,10 @@ class ExamScoresDataBuilder
     ) {
         $this->loadRelations($exam);
         event(new ExamDocumentGenerated($exam, ExamDocument::Scores));
+
         return [
             'headers' => $this->getHeaders($exam),
-            'rows' => $this->getRows($exam)
+            'rows' => $this->getRows($exam),
         ];
     }
 
@@ -42,9 +43,9 @@ class ExamScoresDataBuilder
     {
         $headers = [
             'fullName' => 'ФИО',
-            'totalMark' => 'Общий балл'
+            'totalMark' => 'Общий балл',
         ];
-        for($i = 1; $i <= $exam->tasksCount(); $i++){
+        for ($i = 1; $i <= $exam->tasksCount(); $i++) {
             $headers[] = $i;
         }
 
@@ -53,35 +54,36 @@ class ExamScoresDataBuilder
 
     protected function getRows(Exam $exam): Collection
     {
-        return $exam->enrollments->map(function ($enrollment) use($exam) {
+        return $exam->enrollments->map(function ($enrollment) use ($exam) {
             $row = [
                 'fullName' => $enrollment->foreignNational->full_name,
-                $enrollment->attempt?->total_mark ?? ''
+                $enrollment->attempt?->total_mark ?? '',
             ];
 
             $marks = $enrollment->attempt?->attemptAnswers
                 ->sortBy(function ($answer) {
                     return $answer->taskVariant?->task?->order ?? 0;
                 })
-                ->map(fn ($answer) =>  $answer->mark ?? 0);
+                ->map(fn ($answer) => $answer->mark ?? 0);
 
-            if($marks === null){
-                
+            if ($marks === null) {
+
                 $empty = [];
-                for($i=1; $i <= $exam->tasksCount(); $i++){
+                for ($i = 1; $i <= $exam->tasksCount(); $i++) {
                     $empty[] = '';
                 }
 
                 return [
                     ...$row,
-                    ...$empty
+                    ...$empty,
                 ];
             }
+
             return [
                 ...$row,
-                ...$marks
+                ...$marks,
             ];
-            
+
         });
     }
 }

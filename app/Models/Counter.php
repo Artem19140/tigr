@@ -16,7 +16,7 @@ class Counter extends Model
     protected $fillable = [
         'key',
         'value',
-        'last_increment_at'
+        'last_increment_at',
     ];
 
     public function getActivitylogOptions(): LogOptions
@@ -24,7 +24,7 @@ class Counter extends Model
         return LogOptions::defaults()
             ->logOnly([
                 'value',
-                'last_increment_at'
+                'last_increment_at',
             ])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
@@ -32,7 +32,7 @@ class Counter extends Model
 
     protected $casts = [
         'key' => CounterKey::class,
-        'last_increment_at' => 'datetime'
+        'last_increment_at' => 'datetime',
     ];
 
     public static function findLockedOrFail(CounterKey $key): self
@@ -42,21 +42,21 @@ class Counter extends Model
             ->where('key', $key)
             ->first();
 
-        if(! $counter){
+        if (! $counter) {
             throw new CounterNotFoundException($key);
         }
-        
+
         return $counter;
     }
 
-    public function reset():void
+    public function reset(): void
     {
         $this->value = $this->key->defaultValue();
         $this->last_increment_at = Carbon::now();
     }
 
     public function incrementValue()
-    { 
+    {
         $this->last_increment_at = Carbon::now();
         $this->value += 1;
     }
@@ -71,13 +71,13 @@ class Counter extends Model
         $this->last_increment_at = Carbon::now();
     }
 
-    public function regexValidaton():string
+    public function regexValidaton(): string
     {
         return match ($this->key) {
-            CounterKey::RegNum  => '/^' . Carbon::now()->format('y') . '\d{4}$/',
-            CounterKey::Group   => '/^[1-9]\d*$/',
+            CounterKey::RegNum => '/^'.Carbon::now()->format('y').'\d{4}$/',
+            CounterKey::Group => '/^[1-9]\d*$/',
             CounterKey::Session => '/^[1-9]\d*$/',
-            default       => throw new CounterNotFoundException($this->key),
+            default => throw new CounterNotFoundException($this->key),
         };
     }
 }

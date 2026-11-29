@@ -2,9 +2,9 @@
 
 namespace App\Modules\ExamConduct;
 
-use App\Modules\Shared\RuleResult;
 use App\Enums\BusinessCode;
 use App\Models\Attempt;
+use App\Modules\Shared\RuleResult;
 
 class AttemptSpeakingRules
 {
@@ -12,70 +12,73 @@ class AttemptSpeakingRules
     {
         $failed = $this->baseCheck($attempt);
 
-        if($failed){
+        if ($failed) {
             return $failed;
         }
 
-        if($this->speakingStarted($attempt)){
+        if ($this->speakingStarted($attempt)) {
             return RuleResult::fail(
                 BusinessCode::SpeakingAlreadyStarted
             );
         }
+
         return RuleResult::success();
     }
 
-    public function finish(Attempt $attempt):RuleResult
+    public function finish(Attempt $attempt): RuleResult
     {
         $failed = $this->baseCheck($attempt);
 
-        if($failed){
+        if ($failed) {
             return $failed;
         }
 
-        if(! $this->speakingStarted($attempt)){
-            return  RuleResult::fail(
+        if (! $this->speakingStarted($attempt)) {
+            return RuleResult::fail(
                 BusinessCode::SpeakingNotStarted
             );
         }
 
-        if($this->speakingFinished($attempt)){
-            return  RuleResult::fail(
+        if ($this->speakingFinished($attempt)) {
+            return RuleResult::fail(
                 BusinessCode::SpeakingAlreadyFinished
             );
         }
-        return  RuleResult::success();
+
+        return RuleResult::success();
     }
 
-    public function get(Attempt $attempt):RuleResult
+    public function get(Attempt $attempt): RuleResult
     {
         $failed = $this->baseCheck($attempt);
-        
-        if($failed){
+
+        if ($failed) {
             return $failed;
         }
 
         return RuleResult::success();
     }
 
-    protected function baseCheck(Attempt $attempt): RuleResult | null
+    protected function baseCheck(Attempt $attempt): ?RuleResult
     {
-        if($this->hasNoSpeaking($attempt)){
-            return  RuleResult::fail(
+        if ($this->hasNoSpeaking($attempt)) {
+            return RuleResult::fail(
                 BusinessCode::AttemptHasNoSpeaking
             );
         }
 
-        if($this->isNotToday($attempt)){
-            return  RuleResult::fail(
+        if ($this->isNotToday($attempt)) {
+            return RuleResult::fail(
                 BusinessCode::SpeakingUnavailable
             );
         }
 
-        if($attempt->isAnnulled()){
-            return  RuleResult::fail(
+        if ($attempt->isAnnulled()) {
+            return RuleResult::fail(
                 BusinessCode::AttemptAnnulled
             );
         }
+
         return null;
     }
 

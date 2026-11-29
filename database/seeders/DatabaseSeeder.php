@@ -20,14 +20,14 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             RolesSeeder::class,
-            ExamTypeSeeder::class
+            ExamTypeSeeder::class,
         ]);
 
         Center::firstOrCreate(
             [
                 'ogrn' => '1021801503382',
                 'inn' => '1833010750',
-            ], 
+            ],
             [
                 'name' => 'Федеральное государственное бюджетное образовательное учреждение высшего образования «Удмуртский государственный университет»',
                 'time_zone' => 'Europe/Samara',
@@ -40,32 +40,32 @@ class DatabaseSeeder extends Seeder
                 'name_genitive' => 'федеральному государственному бюджетному образовательному учреждению высшего образования «Удмуртский государственный университет»',
                 'commission_chairman' => 'Метлякова Елена Владимировна',
             ]);
-        
+
         $counters = CounterKey::cases();
 
-        foreach($counters as $counter){
+        foreach ($counters as $counter) {
             Counter::firstOrCreate(
-            [
-                'key' => $counter
-            ],
-            [
-                'key' => $counter,
-                'value' => $counter->defaultValue()
-            ]);
+                [
+                    'key' => $counter,
+                ],
+                [
+                    'key' => $counter,
+                    'value' => $counter->defaultValue(),
+                ]);
         }
 
         $email = config('app.platform_admin.email');
         $password = config('app.platform_admin.password');
-        
+
         if (blank($email) || blank($password)) {
             throw new \RuntimeException(
                 'Platform admin credentials are not configured.'
             );
         }
-       
+
         $platformAdmin = Employee::updateOrCreate(
             [
-                'email' => $email
+                'email' => $email,
             ],
             [
                 'surname' => 'Петров',
@@ -73,9 +73,9 @@ class DatabaseSeeder extends Seeder
                 'patronymic' => 'Дмитрович',
                 'email' => $email,
                 'password' => Hash::make($password),
-                'email_verified_at' => now()
+                'email_verified_at' => now(),
             ]);
-        
+
         $platformAdminRole = Role::findByEnum(EmployeeRole::PlatformAdmin);
 
         $platformAdmin->roles()->syncWithoutDetaching([$platformAdminRole->id]);

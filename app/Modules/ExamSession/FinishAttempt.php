@@ -39,7 +39,7 @@ class FinishAttempt
                 BusinessCode::AttemptAlreadyFinished
             );
         }
-        
+
         $minTimeMinutes = ExamSettings::attemptMinDurationMinutes();
         $now = Carbon::now();
 
@@ -50,8 +50,8 @@ class FinishAttempt
 
         if ($tooEarlyToFinish) {
             throw new BusinessException(
-                BusinessCode::AttemptEarlyFinish,[
-                    'min' => $minTimeMinutes
+                BusinessCode::AttemptEarlyFinish, [
+                    'min' => $minTimeMinutes,
                 ]
             );
         }

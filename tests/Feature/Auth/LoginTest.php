@@ -35,7 +35,7 @@ class LoginTest extends TestCase
         $employee = Employee::factory()
             ->operator()
             ->create([
-                'password' => Hash::make($this->password)
+                'password' => Hash::make($this->password),
             ]);
         $response = $this->post('/login', [
             'email' => $employee->email,

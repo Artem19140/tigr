@@ -21,7 +21,10 @@ class LogSuccessfullLogout
     {
         activity()
             ->causedBy($event->user)
-            ->event('security')
-            ->log("$event->guard:logout");
+            ->event('auth')
+            ->withProperties([
+                'guard' => $event->guard,
+            ])
+            ->log('logout');
     }
 }

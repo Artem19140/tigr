@@ -54,7 +54,7 @@ const back = useForm()
                     />
 
                     <div class="flex flex-col items-center gap-3 border-t border-gray-200 pt-5">
-                        <div class="text-center text-sm text-gray-500">
+                        <div class="text-center text-sm text-medium-emphasis">
                             Выставить баллы возможно будет позднее.
                         </div>
 

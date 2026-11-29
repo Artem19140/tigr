@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Attempt;
 
-use App\Modules\Scheduler\CloseAbandonedAttempts;
 use App\Models\Attempt;
 use App\Models\Exam;
 use App\Models\ExamType;
+use App\Modules\Scheduler\CloseAbandonedAttempts;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;

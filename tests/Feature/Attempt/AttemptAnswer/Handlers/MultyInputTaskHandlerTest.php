@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Attempt\AttemptAnswer\Handlers;
 
-use App\Modules\AttemptAnswer\Handlers\MultyInputTaskHandler;
 use App\Exceptions\AttemptAnswerValidationException;
 use App\Models\Answer;
 use App\Models\AttemptAnswer;
 use App\Models\Task;
 use App\Models\TaskVariant;
+use App\Modules\AttemptAnswer\Handlers\MultyInputTaskHandler;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
@@ -38,14 +38,14 @@ class MultyInputTaskHandlerTest extends TestCase
 
         $this->taskVariant = new TaskVariant([
             'id' => 1,
-            'content' => $this->content()
+            'content' => $this->content(),
         ]);
 
         $this->taskVariant->setRelation('task', $task);
 
         $this->answer = new Answer([
             'task_variant_id' => $this->taskVariant->id,
-            'id' => 1
+            'id' => 1,
         ]);
 
         $this->answer->setRelation(
@@ -79,7 +79,7 @@ class MultyInputTaskHandlerTest extends TestCase
             $this->content(),
             $this->attemptAnswer
         );
-        
+
         $this->assertTrue(true);
     }
 

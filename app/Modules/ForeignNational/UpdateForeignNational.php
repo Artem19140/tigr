@@ -19,7 +19,7 @@ final class UpdateForeignNational
         $this->validator->validate(
             $dto->dateBirth,
             $dto->passportSeries,
-            $dto->passportNumber, 
+            $dto->passportNumber,
             $foreignNational->id
         );
 
@@ -29,5 +29,4 @@ final class UpdateForeignNational
 
         return $foreignNational;
     }
-    
 }

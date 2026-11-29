@@ -14,19 +14,19 @@ final class EnrollmentCancelledRules
         Exam $exam
     ): RuleResult {
 
-        if($exam->isCancelled()){
+        if ($exam->isCancelled()) {
             return RuleResult::fail(
                 BusinessCode::ExamCancelled
             );
         }
 
-        if(! $exam->isPending()){
+        if (! $exam->isPending()) {
             return RuleResult::fail(
                 BusinessCode::ExamAlreadyStarted
             );
         }
 
-        if($enrollment->isCancelled()){
+        if ($enrollment->isCancelled()) {
             return RuleResult::fail(
                 BusinessCode::EnrollmentCancelled
             );
@@ -34,5 +34,4 @@ final class EnrollmentCancelledRules
 
         return RuleResult::success();
     }
-    
 }

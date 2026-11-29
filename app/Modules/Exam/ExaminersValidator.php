@@ -96,9 +96,9 @@ class ExaminersValidator
         throw new BusinessException(
             BusinessCode::ExaminersBusy,
             [
-                'names' => $names
+                'names' => $names,
             ]
-        ); 
+        );
     }
 
     protected function ensureAllExaminersActive(Collection $examiners): void
@@ -112,10 +112,10 @@ class ExaminersValidator
                 'ids' => $notActive->pluck('id')->toArray(),
             ]);
             $names = $notActive->implode('full_name', ', ');
-            
+
             throw new BusinessException(
                 BusinessCode::ExaminersNotWork, [
-                    'names' => $names
+                    'names' => $names,
                 ]
             );
         }
@@ -131,12 +131,12 @@ class ExaminersValidator
             Log::warning(BusinessCode::HasNoRoleExaminer->value, [
                 'ids' => $noRoleExaminer->pluck('id')->toArray(),
             ]);
-            
+
             $names = $noRoleExaminer->implode('full_name', ', ');
             throw new BusinessException(
                 BusinessCode::HasNoRoleExaminer,
                 [
-                    'names' => $names
+                    'names' => $names,
                 ]
             );
         }

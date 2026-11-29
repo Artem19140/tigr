@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Exam;
 
-use App\Modules\Scheduler\ClearExpiredExamCodes;
 use App\Models\Enrollment;
+use App\Modules\Scheduler\ClearExpiredExamCodes;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;

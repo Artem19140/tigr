@@ -11,20 +11,20 @@ use Inertia\Inertia;
 
 class PersonConfirmationController
 {
-    public function confirmationView() 
+    public function confirmationView()
     {
         $enrollmentId = session('enrollment_id');
 
-        if(! $enrollmentId){
+        if (! $enrollmentId) {
             return to_route('login');
         }
 
         $enrollment = Enrollment::find($enrollmentId);
 
-        if(! $enrollment){
+        if (! $enrollment) {
             Log::warning('no_enrollment_found', [
-                'enrollment_id' => session('enrollment_id')
-                
+                'enrollment_id' => session('enrollment_id'),
+
             ]);
 
             return to_route('login');
@@ -34,25 +34,25 @@ class PersonConfirmationController
             'fullName' => $enrollment->foreignNational->full_name,
             'dateBirth' => $enrollment->foreignNational->formattedDateBirth(),
             'confirmUrl' => route('exams-sessions.confirmation', [], false),
-            'rejectUrl' => route('exams-sessions.confirmation-rejection', [], false)
+            'rejectUrl' => route('exams-sessions.confirmation-rejection', [], false),
         ]);
     }
-    
+
     public function confirmation(
         Request $request
     ) {
         $enrollmentId = session('enrollment_id');
 
-        if(! $enrollmentId){
+        if (! $enrollmentId) {
             return to_route('login');
         }
 
         $enrollment = Enrollment::find($enrollmentId);
 
-        if(! $enrollment){
+        if (! $enrollment) {
             Log::warning('No enrollment found', [
-                'enrollment_id' => session('enrollment_id')
-                
+                'enrollment_id' => session('enrollment_id'),
+
             ]);
 
             return to_route('login');
@@ -68,28 +68,29 @@ class PersonConfirmationController
         activity('person_confirmation')
             ->performedOn($enrollment)
             ->withProperties([
-                'code' => $enrollment->exam_code
+                'code' => $enrollment->exam_code,
             ]);
 
         return to_route('exams-sessions.sound-setting', [
-            'enrollment' => $enrollment
+            'enrollment' => $enrollment,
         ]);
     }
 
-    public function rejection(): RedirectResponse{
+    public function rejection(): RedirectResponse
+    {
         $enrollmentId = session('enrollment_id');
 
-        if(! $enrollmentId){
+        if (! $enrollmentId) {
             return to_route('login');
         }
 
         activity('person_confirmation_rejection')
             ->withProperties([
-                'code' => $enrollmentId
+                'code' => $enrollmentId,
             ]);
 
         session()->forget('enrollment_id');
 
         return to_route('login');
-    }    
+    }
 }

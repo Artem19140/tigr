@@ -19,13 +19,13 @@ const minutes = computed(() => {
         class="flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2"
         :class="minutes <= 5 ? 'bg-red-50' : ''"
     >
-        <span class="text-xs font-medium text-gray-500">
+        <span class="text-xs font-medium text-medium-emphasis">
             Время 
         </span>
 
         <span
             class="text-sm font-semibold tabular-nums ml-1"
-            :class="minutes <= 5 ? 'text-red-600' : 'text-gray-900'"
+            :class="minutes <= 5 ? 'text-red-600' : 'text-high-emphasis'"
         >
            {{ formattedTime }}
         </span>

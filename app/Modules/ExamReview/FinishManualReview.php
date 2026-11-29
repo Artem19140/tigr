@@ -3,7 +3,6 @@
 namespace App\Modules\ExamReview;
 
 use App\Enums\BusinessCode;
-use App\Modules\ExamReview\FinilizeAttemptReview;
 use App\Exceptions\BusinessException;
 use App\Models\Attempt;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,6 +20,7 @@ class FinishManualReview
         $this->ensureAllManualReviewTasksChecked($attempt);
         $attempt = $this->finilizeAttemptReview
             ->execute($attempt);
+
         return $attempt;
     }
 
@@ -30,7 +30,7 @@ class FinishManualReview
             Log::warning(BusinessCode::AttemptAlreadyReviwed->value, [
                 'attempt_id' => $attempt->id,
             ]);
-            
+
             throw new BusinessException(
                 BusinessCode::AttemptAlreadyReviwed
             );

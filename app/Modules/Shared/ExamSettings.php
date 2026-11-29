@@ -33,5 +33,4 @@ final class ExamSettings
     {
         return app()->isProduction() ? config('exam.min_time_before_exam_creating') : 0;
     }
-
 }

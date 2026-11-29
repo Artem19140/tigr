@@ -10,6 +10,7 @@ use Spatie\Activitylog\Support\LogOptions;
 class AttemptAnswer extends Model
 {
     use LogsActivity;
+
     protected $table = 'attempt_answers';
 
     protected $fillable = [
@@ -36,10 +37,10 @@ class AttemptAnswer extends Model
     {
         return LogOptions::defaults()
             ->logOnly([
-                'answer', 
-                'answer_id', 
-                'reviewed_at', 
-                'audio_played_at'
+                'answer',
+                'answer_id',
+                'reviewed_at',
+                'audio_played_at',
             ])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();

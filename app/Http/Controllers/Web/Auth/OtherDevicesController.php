@@ -10,6 +10,7 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Delete;
 use Spatie\RouteAttributes\Attributes\Get;
 
@@ -17,22 +18,23 @@ use Spatie\RouteAttributes\Attributes\Get;
 class OtherDevicesController
 {
     #[Get('auth/sessions', 'auth.sessions')]
-    public function index(Request $request): \Inertia\Response
+    public function index(Request $request): Response
     {
         $sessions = DB::table('sessions')
             ->select([
                 'id',
                 'ip_address',
                 'user_agent',
-                'last_activity'
+                'last_activity',
             ])
-            ->where('user_id',$request->user()->id)
+            ->where('user_id', $request->user()->id)
             ->orderByDesc('last_activity')
             ->get()
-            ->map(function ($session){
+            ->map(function ($session) {
                 $lastActivity = Carbon::parse($session->last_activity)
                     ->setTimezone(CenterData::timeZone());
                 $isCurrent = $this->isCurrentSession($session->id);
+
                 return [
                     'id' => $session->id,
                     'ipAddress' => $session->ip_address,
@@ -40,16 +42,16 @@ class OtherDevicesController
                     'isCurrent' => $isCurrent,
                     'lastActivity' => $lastActivity->format('H:i d.m.Y'),
                     'deleteUrl' => $isCurrent
-                        ? null 
+                        ? null
                         : route('auth.sessions.destroy', [
-                            'id' => $session->id
-                        ], false)
+                            'id' => $session->id,
+                        ], false),
                 ];
             });
 
         return Inertia::render('Auth/OtherDevices', [
             'sessions' => $sessions,
-            'logoutOtherDevicesUrl' => route('logout-all')
+            'logoutOtherDevicesUrl' => route('logout-all'),
         ]);
     }
 
@@ -60,7 +62,7 @@ class OtherDevicesController
         $session = DB::table('sessions')
             ->find($id);
 
-        if(! $session){
+        if (! $session) {
             abort(404);
         }
 
@@ -69,7 +71,7 @@ class OtherDevicesController
         Gate::allowIf($isOwner, '', 404);
         Gate::allowIf(! $this->isCurrentSession($id), '', 404);
 
-        DB::transaction(function() use($id, $actor){
+        DB::transaction(function () use ($id, $actor) {
             DB::table('sessions')
                 ->delete($id);
 
@@ -79,7 +81,7 @@ class OtherDevicesController
 
         return back();
     }
-    
+
     protected function isCurrentSession(string $id): bool
     {
         return $id === session()->getId();

@@ -13,11 +13,11 @@ const {isOpen, message, confirmOk, confirmClose} = useConfirm()
     >
         <v-card class="overflow-hidden rounded-xl">
             <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-gray-900">
+                <div class="text-xl font-semibold text-high-emphasis">
                     Подтвердите действие
                 </div>
 
-                <div class="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-500">
+                <div class="mt-2 whitespace-pre-line text-sm leading-relaxed text-medium-emphasis">
                     {{ message }}
                 </div>
             </v-card-text>

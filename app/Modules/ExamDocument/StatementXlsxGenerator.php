@@ -5,22 +5,24 @@ namespace App\Modules\ExamDocument;
 use App\Models\Exam;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use PhpOffice\PhpSpreadsheet\IOFactory;
-use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
-use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class StatementXlsxGenerator{
+class StatementXlsxGenerator
+{
     public function __construct(
         private ExamStatementDataBuilder $builder
-    ){}
+    ) {}
+
     public function generate(
-        Exam $exam 
-    ){
+        Exam $exam
+    ) {
         $build = $this->builder->build($exam);
 
         $templatePath = $this->resolveTemplatePath($exam);
-        
+
         $spreadsheet = IOFactory::load($templatePath);
         $sheet = $spreadsheet->getActiveSheet();
 
@@ -44,28 +46,27 @@ class StatementXlsxGenerator{
 
     protected function resolveTemplatePath(
         Exam $exam
-    ){
-        $path =  match ($exam->level()) {
+    ) {
+        $path = match ($exam->level()) {
             1 => 'documents_templates/statement_patent_v1.xlsx'
         };
 
-        if(! Storage::disk('local')->exists($path)){
+        if (! Storage::disk('local')->exists($path)) {
             Log::warning('Template xlsx for exam not found', [
-                'exam' => $exam->id
+                'exam' => $exam->id,
             ]);
-            
+
             abort(400, 'Ошибка при генерации документа');
 
-            
         }
 
-        return Storage::disk('local')->path($path) ;
+        return Storage::disk('local')->path($path);
     }
 
     protected function replaceVariables(
         Worksheet $sheet,
         array $variables
-    ):  Worksheet {
+    ): Worksheet {
         foreach ($sheet->getRowIterator() as $row) {
             foreach ($row->getCellIterator() as $cell) {
                 $value = $cell->getValue();
@@ -81,6 +82,7 @@ class StatementXlsxGenerator{
                 }
             }
         }
+
         return $sheet;
     }
 
@@ -91,7 +93,7 @@ class StatementXlsxGenerator{
             '{{address}}' => $exam->addressName(),
             '{{session}}' => $exam->session,
             '{{group}}' => $exam->group,
-            '{{date}}' => $exam->beginTimeLocal()->format('d.m.Y')
+            '{{date}}' => $exam->beginTimeLocal()->format('d.m.Y'),
         ];
     }
 
@@ -101,41 +103,40 @@ class StatementXlsxGenerator{
     ): Worksheet {
         $lineNumber = 6;
         $sequenceNumber = 1;
-        
-        foreach($rows as $row){
+
+        foreach ($rows as $row) {
             if ($sequenceNumber > 1) {
                 $this->setRowStyles($sheet, $lineNumber);
             }
 
-            $columnNumber = 1; 
+            $columnNumber = 1;
 
             $sheet->setCellValue([
-                $columnNumber, $lineNumber
+                $columnNumber, $lineNumber,
             ], $sequenceNumber);
 
             $columnNumber++;
 
-            foreach($row as $data){
+            foreach ($row as $data) {
 
                 $sheet->setCellValue([
-                    $columnNumber, $lineNumber
+                    $columnNumber, $lineNumber,
                 ], $data['value']);
 
-                $columnNumber ++;
+                $columnNumber++;
             }
-            
-            $sequenceNumber ++;
-            $lineNumber ++;
+
+            $sequenceNumber++;
+            $lineNumber++;
         }
-        
+
         return $sheet;
     }
 
     protected function setRowStyles(
         Worksheet $sheet,
         int $lineNumber
-    )
-    {
+    ) {
         $lastColumn = $sheet->getHighestDataColumn();
         $previousRow = $lineNumber - 1;
 
@@ -155,11 +156,11 @@ class StatementXlsxGenerator{
     protected function fillTesters(
         Worksheet $sheet,
         array $names
-    ){
+    ) {
         $lastRow = $sheet->getHighestRow();
 
         $sheet->setCellValue(
-            [ 2, $lastRow + 2], 
+            [2, $lastRow + 2],
             'Ответственные по проведению экзамена (тесторы):'
         );
 
@@ -168,15 +169,14 @@ class StatementXlsxGenerator{
         foreach ($names as $name) {
             $row = $lastRow + 2 + $i;
 
-            $sheet->setCellValue([2, $row], $name );
-            
+            $sheet->setCellValue([2, $row], $name);
+
             $sheet->getStyle([3, $row])
                 ->getBorders()
                 ->getBottom()
                 ->setBorderStyle(Border::BORDER_THIN);
             $i++;
         }
-        
 
         return $sheet;
     }

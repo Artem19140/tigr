@@ -1,8 +1,13 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\AuthorizationServiceProvider;
+use App\Providers\LogServiceProvider;
+use App\Providers\ObservabilityServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\AuthorizationServiceProvider::class,
-    App\Providers\LogServiceProvider::class,
-    App\Providers\ObservabilityServiceProvider::class,
+    AppServiceProvider::class,
+    AuthorizationServiceProvider::class,
+    LogServiceProvider::class,
+    ObservabilityServiceProvider::class,
 ];

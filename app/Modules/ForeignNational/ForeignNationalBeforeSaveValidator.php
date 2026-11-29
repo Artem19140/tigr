@@ -15,8 +15,7 @@ class ForeignNationalBeforeSaveValidator
         ?string $passportSeries,
         ?string $passportNumber,
         ?int $ignoreId = null
-    ): void
-    {
+    ): void {
         $this->ensureAge($dateBirth);
         $this->ensureUniquePassport(
             $passportSeries,
@@ -24,6 +23,7 @@ class ForeignNationalBeforeSaveValidator
             $ignoreId
         );
     }
+
     public function ensureAge(Carbon $dateBirth): void
     {
         $age = $dateBirth->age;
@@ -41,10 +41,10 @@ class ForeignNationalBeforeSaveValidator
         ?int $ignoreId = null
     ): void {
         $notUniquePassportData = ForeignNational::query()
-            ->when($passportSeries, function(Builder $query) use( $passportSeries ){
+            ->when($passportSeries, function (Builder $query) use ($passportSeries) {
                 $query->where('passport_series', $passportSeries);
             })
-            ->when($passportNumber, function(Builder $query) use( $passportNumber ){
+            ->when($passportNumber, function (Builder $query) use ($passportNumber) {
                 $query->where('passport_number', $passportNumber);
             })
             ->when($ignoreId, function (Builder $query) use ($ignoreId) {

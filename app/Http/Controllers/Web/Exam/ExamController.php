@@ -5,23 +5,23 @@ namespace App\Http\Controllers\Web\Exam;
 use App\Enums\BusinessCode;
 use App\Enums\ExamDateOption;
 use App\Exceptions\BusinessException;
-use App\Http\Resources\Exam\ExamEditResource;
-use App\Http\Resources\Exam\ExamResource;
-use App\Modules\Exam\CancelExam;
-use App\Modules\Exam\CreateExam;
-use App\Modules\Exam\ExamCancellRules;
-use App\Modules\Exam\ExamEditRules;
-use App\Modules\Exam\ExamViewBuilder;
-use App\Modules\Exam\UpdateExam;
-use App\Modules\Exam\ExamCreateData;
-use App\Modules\Exam\GetExams;
 use App\Http\Requests\Exam\ExamIndexRequest;
 use App\Http\Requests\Exam\ExamPostRequest;
 use App\Http\Resources\Address\AddressResource;
 use App\Http\Resources\Employee\EmployeeResource;
+use App\Http\Resources\Exam\ExamEditResource;
 use App\Http\Resources\Exam\ExamIndexResource;
+use App\Http\Resources\Exam\ExamResource;
 use App\Http\Resources\ExamType\ExamTypeResource;
 use App\Models\Exam;
+use App\Modules\Exam\CancelExam;
+use App\Modules\Exam\CreateExam;
+use App\Modules\Exam\ExamCancellRules;
+use App\Modules\Exam\ExamCreateData;
+use App\Modules\Exam\ExamEditRules;
+use App\Modules\Exam\ExamViewBuilder;
+use App\Modules\Exam\GetExams;
+use App\Modules\Exam\UpdateExam;
 use App\Modules\ExamDocument\ExamDocumentBuilder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -29,12 +29,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Delete;
 use Spatie\RouteAttributes\Attributes\Get;
 use Spatie\RouteAttributes\Attributes\Post;
 use Spatie\RouteAttributes\Attributes\Put;
 use Spatie\RouteAttributes\Attributes\Where;
-
 
 #[Middleware('auth:web')]
 #[Where('exam', '[0-9]+')]
@@ -46,7 +46,7 @@ class ExamController
     public function index(
         ExamIndexRequest $request,
         GetExams $getExams
-    ): \Inertia\Response {
+    ): Response {
         $employee = $request->user();
         $dto = $request->toDto();
 
@@ -54,21 +54,21 @@ class ExamController
             $dto,
             $employee
         );
-        
+
         Inertia::flash([
             'filters' => $dto->toFilters(),
-            'dateOptions' => array_map(fn(ExamDateOption $item) => [
+            'dateOptions' => array_map(fn (ExamDateOption $item) => [
                 'value' => $item->value,
-                'label' => $item->label()
-            ], ExamDateOption::cases())
+                'label' => $item->label(),
+            ], ExamDateOption::cases()),
         ]);
-        
+
         return Inertia::render('Exam/Index', [
             'createUrl' => $employee->can('create', Exam::class)
                 ? route('exams.create', [], false)
                 : null,
             'exams' => ExamIndexResource::collection($exams),
-            'indexUrl' => route('exams.index', [], false)
+            'indexUrl' => route('exams.index', [], false),
         ]);
     }
 
@@ -78,41 +78,41 @@ class ExamController
         Request $request,
         Exam $exam,
         ExamViewBuilder $builder
-    ): \Inertia\Response {
+    ): Response {
 
         $employee = $request->user();
 
         $exam = $builder->execute($exam, $employee);
 
-        return Inertia::render('Exam/View',[
+        return Inertia::render('Exam/View', [
             'exam' => new ExamResource($exam),
             'actions' => [
                 'edit' => [
                     'url' => $employee->can('update', $exam)
                         ? route('exams.edit', [
-                            'exam' => $exam
+                            'exam' => $exam,
                         ], false)
                         : null,
-                    'disabled' => ! app(ExamEditRules::class)->check($exam)->available
+                    'disabled' => ! app(ExamEditRules::class)->check($exam)->available,
                 ],
                 'destroy' => [
                     'url' => $employee->can('delete', $exam)
                         ? route('exams.destroy', [
-                            'exam' => $exam
+                            'exam' => $exam,
                         ], false)
                         : null,
-                    'disabled' => ! app(ExamCancellRules::class)->check($exam)->available
-                ]
+                    'disabled' => ! app(ExamCancellRules::class)->check($exam)->available,
+                ],
             ],
             'documents' => app(ExamDocumentBuilder::class)->build($exam, $request->user()),
             'reviewStatus' => BusinessCode::ExamOnReview->value,
-            'updateCountersUrl' => $exam->session && $exam->group 
-                ? route('exams.update.counters',[
-                    'exam' => $exam
+            'updateCountersUrl' => $exam->session && $exam->group
+                ? route('exams.update.counters', [
+                    'exam' => $exam,
                 ], false)
-                : null
+                : null,
         ]);
-        
+
     }
 
     #[Authorize('create', Exam::class)]
@@ -121,9 +121,9 @@ class ExamController
         ExamPostRequest $request,
         CreateExam $createExam
     ): JsonResponse {
-        
+
         $createExam->execute(
-            $request->toDto(), 
+            $request->toDto(),
             $request->user()
         );
 
@@ -131,18 +131,19 @@ class ExamController
     }
 
     #[Get('exams/create', 'exams.create')]
-    #[Authorize('create', Exam::class)]    
+    #[Authorize('create', Exam::class)]
     public function create(
         ExamCreateData $builder
-    ): \Inertia\Response {
+    ): Response {
 
         $createData = $builder->execute();
+
         return Inertia::render('Exam/Create', [
             'addresses' => AddressResource::collection($createData['addresses']),
             'examTypes' => ExamTypeResource::collection($createData['examTypes']),
             'examiners' => EmployeeResource::collection($createData['examiners']),
             'backUrl' => url()->previous(route('exams.index', [], false)),
-            'storeUrl' => route('exams.store', [], false)
+            'storeUrl' => route('exams.store', [], false),
         ]);
     }
 
@@ -151,7 +152,7 @@ class ExamController
     public function edit(
         Exam $exam,
         ExamCreateData $builder
-    ): \Inertia\Response {
+    ): Response {
 
         $createData = $builder->execute();
         $exam->load('examiners');
@@ -162,11 +163,11 @@ class ExamController
             'examTypes' => ExamTypeResource::collection($createData['examTypes']),
             'examiners' => EmployeeResource::collection($createData['examiners']),
             'backUrl' => route('exams.show', [
-                'exam' => $exam
+                'exam' => $exam,
             ], false),
             'updateUrl' => route('exams.update', [
-                'exam' => $exam
-            ], false)
+                'exam' => $exam,
+            ], false),
         ]);
     }
 
@@ -176,12 +177,12 @@ class ExamController
         ExamPostRequest $request,
         Exam $exam,
         UpdateExam $updateExam
-    ):RedirectResponse {
+    ): RedirectResponse {
 
         $updateExam->execute($exam, $request->toDto());
 
         return redirect()->route('exams.show', [
-            'exam' => $exam
+            'exam' => $exam,
         ]);
     }
 
@@ -198,12 +199,12 @@ class ExamController
         ]);
 
         $cancelExam->execute(
-            $exam, 
+            $exam,
             $request->string('reason')
         );
 
         return redirect()->route('exams.show', [
-            'exam' => $exam
+            'exam' => $exam,
         ]);
     }
 
@@ -212,13 +213,13 @@ class ExamController
     public function updateCounters(
         Request $request,
         Exam $exam,
-    ){
+    ) {
         $request->validate([
             'session' => ['required', 'integer', 'min:1'],
-            'group' => ['required', 'integer', 'min:1']
+            'group' => ['required', 'integer', 'min:1'],
         ]);
 
-        if(!$exam->session || !$exam->group){
+        if (! $exam->session || ! $exam->group) {
             throw new BusinessException(
                 BusinessCode::ExamPending
             );
@@ -226,8 +227,9 @@ class ExamController
 
         $exam->update([
             'session' => $request->input('session'),
-            'group' => $request->input('group')
+            'group' => $request->input('group'),
         ]);
+
         return response()->noContent();
     }
 }

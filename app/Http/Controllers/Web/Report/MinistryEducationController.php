@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Get;
 use Spatie\RouteAttributes\Attributes\Prefix;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -22,7 +23,7 @@ class MinistryEducationController
 {
     public function __construct(
         protected EnsureMinistryEducationAvailable $ensureGenerationAvailable
-    ){}
+    ) {}
 
     #[Get('ministry-education/download', 'reports.ministry-education.download')]
     #[Authorize('reports.ministry-education')]
@@ -96,9 +97,10 @@ class MinistryEducationController
 
     #[Get('ministry-education', 'reports.ministry-education')]
     #[Authorize('reports.ministry-education')]
-    public function view() :\Inertia\Response{
-        return  Inertia::render('Report/MinistryEducation', [
-            'availabilityUrl' => route('reports.ministry-education.availability')
+    public function view(): Response
+    {
+        return Inertia::render('Report/MinistryEducation', [
+            'availabilityUrl' => route('reports.ministry-education.availability'),
         ]);
     }
 }

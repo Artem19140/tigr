@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Exam;
 
-use App\Modules\Exam\CancelExam;
 use App\Exceptions\BusinessException;
 use App\Models\Employee;
 use App\Models\Exam;
+use App\Modules\Exam\CancelExam;
 use Carbon\Carbon;
 use Database\Seeders\RolesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -16,7 +16,6 @@ class ExamCancelTest extends TestCase
     use RefreshDatabase;
 
     protected Exam $exam;
-
 
     protected function setUp(): void
     {
@@ -50,7 +49,7 @@ class ExamCancelTest extends TestCase
             );
 
         $response->assertRedirectToRoute('exams.show', [
-            'exam' => $exam
+            'exam' => $exam,
         ]);
     }
 

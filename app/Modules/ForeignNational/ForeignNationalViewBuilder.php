@@ -12,39 +12,39 @@ class ForeignNationalViewBuilder
 {
     public function __construct(
         protected EnrollmentPaymentRules $enrollmentPaymentRules
-    ){}
+    ) {}
+
     public function build(
         ForeignNational $foreignNational,
         Employee $employee
-    ): ForeignNational
-    {
+    ): ForeignNational {
         $this->loadAllowedRelations(
-            $foreignNational, 
+            $foreignNational,
             $employee
         );
 
         $foreignNational->enrollments = $foreignNational
             ->enrollments
             ->sortByDesc('exam.begin_time');
-            
+
         return $foreignNational;
     }
 
     protected function loadAllowedRelations(
         ForeignNational $foreignNational,
         Employee $employee
-    ):void {
+    ): void {
         $relations = [];
 
-        if($employee->can('viewAny', ForeignNationalDocument::class)){
-            $relations = [...$relations, 
-                ...$this->documentsRelations()
+        if ($employee->can('viewAny', ForeignNationalDocument::class)) {
+            $relations = [...$relations,
+                ...$this->documentsRelations(),
             ];
         }
 
-        if($employee->can('viewAny', Enrollment::class)){
+        if ($employee->can('viewAny', Enrollment::class)) {
             $relations = [...$relations,
-                ...$this->enrollmentsRelations($employee)
+                ...$this->enrollmentsRelations($employee),
             ];
         }
 
@@ -54,10 +54,10 @@ class ForeignNationalViewBuilder
     protected function documentsRelations(): array
     {
         return [
-            'documents' => function( $query){
-                    return $query->whereNull('deleted_at');
-                },
-            'documents.creator'
+            'documents' => function ($query) {
+                return $query->whereNull('deleted_at');
+            },
+            'documents.creator',
         ];
     }
 
@@ -65,12 +65,12 @@ class ForeignNationalViewBuilder
     {
         return [
             'enrollments' => function ($query) use ($employee) {
-                    $query->visibleFor($employee)
-                        ->with([
-                            'exam' => ['type'],
-                            'attempt',
-                        ]);
-                }
+                $query->visibleFor($employee)
+                    ->with([
+                        'exam' => ['type'],
+                        'attempt',
+                    ]);
+            },
         ];
     }
 }

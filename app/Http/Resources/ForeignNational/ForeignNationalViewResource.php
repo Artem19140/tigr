@@ -27,7 +27,7 @@ class ForeignNationalViewResource extends JsonResource
             'fullNameLatin' => $this->full_name_latin,
             'fullPassport' => $this->full_passport,
             'creatorFullName' => $this->whenLoaded('creator', fn () => $this->creator->full_name),
-            'documents' =>  ForeignNationalDocumentResource::collection($this->whenLoaded('documents'))
+            'documents' => ForeignNationalDocumentResource::collection($this->whenLoaded('documents')),
         ];
     }
 }

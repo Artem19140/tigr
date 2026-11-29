@@ -17,9 +17,10 @@ class ExamStatementDataBuilder
     ): array {
         $this->loadRelations($exam);
         event(new ExamDocumentGenerated($exam, ExamDocument::Statement));
+
         return [
             'headers' => $this->getHeaders($exam),
-            'rows' => $this->getRows($exam)
+            'rows' => $this->getRows($exam),
         ];
     }
 
@@ -39,19 +40,19 @@ class ExamStatementDataBuilder
         $exam->enrollments = $exam->enrollments
             ->sortBy('foreignNational.surname_normalized');
     }
+
     protected function getAttemptResultStatus(?Attempt $attempt): string
     {
         if (! $attempt) {
             return 'н/я';
         }
 
-        if($attempt->isAnnulled()){
+        if ($attempt->isAnnulled()) {
             return 'Справка';
         }
 
         return $attempt->isPassed() ? 'Сертификат' : 'Справка';
     }
-
 
     protected function getHeaders(Exam $exam): array
     {
@@ -59,51 +60,51 @@ class ExamStatementDataBuilder
             [
                 'label' => 'ФИО',
                 'rowspan' => 2,
-                'shortVersion' => true
+                'shortVersion' => true,
             ],
             [
                 'label' => 'ФИО латиница',
-                'rowspan' => 2
+                'rowspan' => 2,
             ],
             [
                 'label' => 'Паспортные данные',
                 'rowspan' => 2,
-                'shortVersion' => true
+                'shortVersion' => true,
             ],
             [
                 'label' => 'Гражданство',
-                'rowspan' => 2
+                'rowspan' => 2,
             ],
             [
                 'label' => 'Время экзамена',
                 'colspan' => 2,
                 'childrens' => [
                     [
-                        'label' => 'Начала'
+                        'label' => 'Начала',
                     ],
                     [
-                        'label' => 'Конца'
-                    ]
-                ]
-            ]
+                        'label' => 'Конца',
+                    ],
+                ],
+            ],
         ];
 
-        if($exam->hasSpeaking()){
+        if ($exam->hasSpeaking()) {
             $headers[] = [
                 'label' => 'Время устной части',
                 'colspan' => 2,
                 'childrens' => [
                     [
-                        'label' => 'Начала'
+                        'label' => 'Начала',
                     ],
                     [
-                        'label' => 'Конца'
-                    ]
-                ]
+                        'label' => 'Конца',
+                    ],
+                ],
             ];
         }
-        
-        $blocksHeaders = $exam->type->blocks->map(function (Block $block)  {
+
+        $blocksHeaders = $exam->type->blocks->map(function (Block $block) {
             $reportableSubblocks = $block->subblocks
                 ->whereNotNull('min_mark')
                 ->map(function ($subblock) {
@@ -113,46 +114,44 @@ class ExamStatementDataBuilder
                 });
 
             $hasMultipleSubblocks = $block->subblocks->count() > 1;
-            
-            if( $hasMultipleSubblocks ){
+
+            if ($hasMultipleSubblocks) {
                 $reportableSubblocks->push(['label' => 'Общий балл']);
             }
 
             return [
                 'label' => $block->name,
-                'childrens' => $hasMultipleSubblocks  
-                    ? $reportableSubblocks->values()->all() 
+                'childrens' => $hasMultipleSubblocks
+                    ? $reportableSubblocks->values()->all()
                     : [],
-                'colspan' => $hasMultipleSubblocks  
-                    ?  $reportableSubblocks->count()
+                'colspan' => $hasMultipleSubblocks
+                    ? $reportableSubblocks->count()
                     : 1,
-                'rowspan' => $hasMultipleSubblocks  ? 1 : 2,
-                'shortVersion' => true
+                'rowspan' => $hasMultipleSubblocks ? 1 : 2,
+                'shortVersion' => true,
             ];
 
-            
         })->toArray();
 
         $resultsHeaders = [
             [
                 'label' => 'Общий балл',
                 'rowspan' => 2,
-                'shortVersion' => true
+                'shortVersion' => true,
             ],
             [
                 'label' => 'Результат (документ)',
                 'rowspan' => 2,
-                'shortVersion' => true
-            ]
+                'shortVersion' => true,
+            ],
         ];
-        
+
         return array_merge($headers, $blocksHeaders, $resultsHeaders);
     }
 
     protected function getRows(Exam $exam): array
-    {        
+    {
         $rows = [];
-
 
         $rows = $exam->enrollments
             ->map(function ($enrollment) use ($exam) {
@@ -166,31 +165,31 @@ class ExamStatementDataBuilder
 
                 $row = [
                     'fullName' => [
-                        'value' => $enrollment->foreignNational->full_name, 
+                        'value' => $enrollment->foreignNational->full_name,
                         'shortVersion' => true,
                     ],
                     'fullNameLatin' => [
                         'value' => $enrollment->foreignNational->full_name_latin,
-                        'key' => 'fullNameLatin'
+                        'key' => 'fullNameLatin',
                     ],
                     'fullPassport' => [
-                        'value' => $enrollment->foreignNational->full_passport, 
-                        'shortVersion' => true
+                        'value' => $enrollment->foreignNational->full_passport,
+                        'shortVersion' => true,
                     ],
                     'citizenship' => [
-                        'value' => $enrollment->foreignNational->citizenship
+                        'value' => $enrollment->foreignNational->citizenship,
                     ],
                     'startedAt' => [
-                        'value' => $attempt?->started_at_local?->format('H:i')
+                        'value' => $attempt?->started_at_local?->format('H:i'),
                     ],
-                    'finishedAt' =>[
-                        'value' => $attempt?->finished_at_local?->format('H:i')
+                    'finishedAt' => [
+                        'value' => $attempt?->finished_at_local?->format('H:i'),
                     ],
                 ];
 
                 if ($exam->hasSpeaking()) {
                     $row[] = [
-                        'value' => $attempt?->speaking_started_at_local?->format('H:i')
+                        'value' => $attempt?->speaking_started_at_local?->format('H:i'),
                     ];
 
                     $row[] = [
@@ -205,7 +204,7 @@ class ExamStatementDataBuilder
                         $subblocksMarks = $block->subblocks
                             ->map(function (Subblock $subblock) use ($answersBySubblock, $attempt) {
                                 return [
-                                    'total' =>  $attempt 
+                                    'total' => $attempt
                                         ? $answersBySubblock
                                             ->get($subblock->id, collect())
                                             ->sum('mark')
@@ -223,7 +222,6 @@ class ExamStatementDataBuilder
                             ->whereNotNull('min_mark')
                             ->values();
 
-    
                         return $result;
                     });
 
@@ -251,13 +249,13 @@ class ExamStatementDataBuilder
                     ],
                     'result' => [
                         'value' => $this->getAttemptResultStatus($attempt),
-                        'shortVersion' => true
+                        'shortVersion' => true,
                     ],
                 ];
-                
+
                 return $row;
             });
-        
+
         return $rows->toArray();
-    }    
+    }
 }

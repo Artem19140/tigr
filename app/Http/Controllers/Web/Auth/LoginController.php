@@ -10,6 +10,7 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Get;
 use Spatie\RouteAttributes\Attributes\Post;
 
@@ -28,30 +29,33 @@ class LoginController
         );
 
         $employee = Auth::user();
-        
+
         $this->ensureHasAccess($employee);
-    
+
         $request->session()->regenerate();
 
         return redirect()->intended($employee->resolveRedirect());
     }
-    
+
     #[Get('login', 'login')]
-    public function view(): \Inertia\Response {
+    public function view(): Response
+    {
         return Inertia::render('Auth/Login', [
             'loginUrl' => route('employees.login', [], false),
             'codesVerificationUrl' => route('exams-codes.verification', [], false),
-            'codesLength' => ExamSettings::codesLength()
+            'codesLength' => ExamSettings::codesLength(),
+            'forgotPassword' => [
+                'url' => route('password.forgot'),
+                'method' => 'get',
+            ],
         ]);
     }
-    
 
     protected function verifyCredentials(
         string $email,
         string $password,
         bool $rememberMe
-    ): void
-    {
+    ): void {
         $wrongCredentials = ! Auth::attempt([
             'email' => $email,
             'password' => $password,
@@ -65,7 +69,8 @@ class LoginController
         }
     }
 
-    protected function ensureHasAccess(Employee $employee):void{
+    protected function ensureHasAccess(Employee $employee): void
+    {
         if ($this->hasNoAccess($employee)) {
             Auth::logout();
             throw ValidationException::withMessages([
@@ -75,11 +80,12 @@ class LoginController
         }
     }
 
-    protected function hasNoAccess(Employee $employee):bool
+    protected function hasNoAccess(Employee $employee): bool
     {
-        if($employee->isPlatformAdmin()){
+        if ($employee->isPlatformAdmin()) {
             return false;
         }
+
         return ! $employee->isActive();
     }
 }

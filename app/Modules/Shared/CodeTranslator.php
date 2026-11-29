@@ -4,26 +4,27 @@ namespace App\Modules\Shared;
 
 use App\Enums\BusinessCode;
 
-class CodeTranslator{
+class CodeTranslator
+{
     public function translate(
-        BusinessCode | null $code,
+        ?BusinessCode $code,
         array $params = []
-    ):?string {
-        if(!$code){
+    ): ?string {
+        if (! $code) {
             return null;
         }
 
-        if($code instanceof BusinessCode){
+        if ($code instanceof BusinessCode) {
             return $this->translationKey($code->value, $params);
         }
 
-        return $this->translationKey($code, $params); 
+        return $this->translationKey($code, $params);
     }
 
     protected function translationKey(
-        string $key , 
+        string $key,
         array $params = []
-    ):string {
+    ): string {
         return __("business_codes.{$key}", $params);
     }
 }

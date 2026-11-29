@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Inertia\Inertia;
+use Inertia\Response;
 use Livewire\Attributes\Authorize;
 use Spatie\RouteAttributes\Attributes\Get;
 use Spatie\RouteAttributes\Attributes\Prefix;
@@ -21,7 +22,7 @@ class FlatTableController
 {
     public function __construct(
         protected EnsureFlatTableAvailable $ensureGenerationAvailable
-    ){}
+    ) {}
 
     #[Get('flat-table/download', 'reports.flat-table.download')]
     public function download(
@@ -32,10 +33,10 @@ class FlatTableController
         $dateTo = Carbon::parse($request->validated('dateTo'));
 
         $this->ensureGenerationAvailable->execute(
-            $dateFrom, 
+            $dateFrom,
             $dateTo
         );
-        
+
         $fileName = "Плоская_таблица_{$dateFrom->format('d.m.Y')}_{$dateTo->format('d.m.Y')}.csv";
 
         return response()->streamDownload(function () use (
@@ -59,7 +60,7 @@ class FlatTableController
         FlatTableRequest $request
     ): JsonResponse {
         $this->ensureGenerationAvailable->execute(
-            Carbon::parse($request->input('dateFrom')), 
+            Carbon::parse($request->input('dateFrom')),
             Carbon::parse($request->input('dateTo'))
         );
 
@@ -72,10 +73,10 @@ class FlatTableController
     }
 
     #[Get('flat-table', 'reports.flat-table')]
-    public function view(): \Inertia\Response {
-        return  Inertia::render('Report/FlatTable', [
-            'availabilityUrl' => route('reports.flat-table.availability')
+    public function view(): Response
+    {
+        return Inertia::render('Report/FlatTable', [
+            'availabilityUrl' => route('reports.flat-table.availability'),
         ]);
     }
-    
 }

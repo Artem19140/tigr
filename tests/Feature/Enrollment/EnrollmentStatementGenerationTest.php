@@ -13,7 +13,9 @@ use Tests\TestCase;
 class EnrollmentStatementGenerationTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -40,7 +42,7 @@ class EnrollmentStatementGenerationTest extends TestCase
 
         $response = $this->actingAs($this->actor)
             ->getJson(route('enrollments.full-documents', [
-                'enrollment' => $enrollment
+                'enrollment' => $enrollment,
             ]));
 
         $response->assertOk();

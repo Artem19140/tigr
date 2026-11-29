@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Counter;
 
-use App\Models\Center;
-use App\Modules\Counter\GroupNumberGenerator;
 use App\Enums\CounterKey;
+use App\Models\Center;
 use App\Models\Counter;
+use App\Modules\Counter\GroupNumberGenerator;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -15,6 +15,7 @@ class GroupNumberGeneratorTest extends TestCase
     use RefreshDatabase;
 
     protected GroupNumberGenerator $generator;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -25,7 +26,7 @@ class GroupNumberGeneratorTest extends TestCase
 
         Counter::create([
             'key' => CounterKey::Group,
-            'value' => CounterKey::Group->defaultValue()
+            'value' => CounterKey::Group->defaultValue(),
         ]);
     }
 
@@ -49,7 +50,6 @@ class GroupNumberGeneratorTest extends TestCase
 
         $this->assertEquals($thirdNumber, CounterKey::Group->defaultValue() + 2);
     }
-
 
     public function test_group_number_generation_change_day(): void
     {

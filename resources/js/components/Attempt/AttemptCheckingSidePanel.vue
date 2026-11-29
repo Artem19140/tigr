@@ -53,7 +53,7 @@ onMounted(() => {
 <template>
     <aside class="sticky top-6 w-[120px] shrink-0">
         <div class="rounded-xl border border-gray-200 bg-white p-3">
-            <div class="mb-3 text-center text-xs font-medium text-gray-500">
+            <div class="mb-3 text-center text-xs font-medium text-medium-emphasis">
                 Задания
             </div>
 
@@ -66,7 +66,7 @@ onMounted(() => {
                     :class="
                         currentTaskId === task.id
                             ? 'border-primary bg-primary text-white'
-                            : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+                            : 'border-gray-200 bg-white text-medium-emphasis hover:bg-gray-50'
                     "
                     @click="scrollToTask(task.id)"
                 >

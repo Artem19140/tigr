@@ -16,9 +16,9 @@ class ForeignNationalIndexResource extends JsonResource
     {
         return [
             'id' => $this->resource->id,
-            'fullName' => $this->resource->surname . ' ' . $this->resource->name,
+            'fullName' => $this->resource->surname.' '.$this->resource->name,
             'showUrl' => route('foreign-nationals.show', [
-                'foreign_national' => $this->resource
+                'foreign_national' => $this->resource,
             ], false),
             'dateBirth' => $this->resource->formattedDateBirth(),
         ];

@@ -8,21 +8,21 @@ class ExamListDataBuilder
 {
     public function build(
         Exam $exam
-    ): array{
+    ): array {
         return [
             'headers' => $this->headers(),
-            'rows' => $this->rows($exam)
+            'rows' => $this->rows($exam),
         ];
     }
 
-    protected function headers():array
+    protected function headers(): array
     {
         return [
             'fullName' => 'ФИО',
             'fullNameLatin' => 'ФИО (лат.)',
             'fullPassport' => 'Паспорт',
             'Дата рождения',
-            'Гражданство'
+            'Гражданство',
         ];
     }
 
@@ -31,19 +31,17 @@ class ExamListDataBuilder
     ): array {
         $rows = [];
 
-        foreach($exam->enrollments as $enrollment){
-            $rows[] = [ 
+        foreach ($exam->enrollments as $enrollment) {
+            $rows[] = [
                 'fullName' => $enrollment->foreignNational->full_name,
                 'fullNameLatin' => $enrollment->foreignNational->full_name_latin,
-                'fullPassport' =>  $enrollment->foreignNational->full_passport,
+                'fullPassport' => $enrollment->foreignNational->full_passport,
                 'dateBirth' => $enrollment->foreignNational->formattedDateBirth(),
-                'citizenship' => $enrollment->foreignNational->citizenship
+                'citizenship' => $enrollment->foreignNational->citizenship,
             ];
 
         }
 
         return $rows;
     }
-    
-    
 }

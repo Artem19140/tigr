@@ -2,8 +2,6 @@
 
 namespace App\Modules\Exam;
 
-use App\Modules\Exam\ExamEditRules;
-use App\Modules\Exam\ExamBeforeSaveValidator;
 use App\Exceptions\BusinessException;
 use App\Http\Dto\ExamDto;
 use App\Models\Exam;
@@ -25,8 +23,8 @@ final class UpdateExam
         ExamDto $examDto,
     ): void {
         $result = $this->examEditRules->check($exam);
-        
-        if($result->isNotAvailable()){
+
+        if ($result->isNotAvailable()) {
             throw new BusinessException(
                 $result->code()
             );
@@ -35,7 +33,7 @@ final class UpdateExam
         $this->examBeforeSaveValidator->execute($examDto, $exam->id);
 
         $exam = DB::transaction(function () use ($examDto, $exam) {
-            
+
             $exam->update(
                 $this->getAttributes($exam, $examDto)
             );
@@ -43,15 +41,15 @@ final class UpdateExam
             $examinersChanges = $exam->examiners()
                 ->sync($examDto->examiners);
 
-            $onlyDirty = array_filter($examinersChanges, 
-                fn(array $item) => ! empty($item)
+            $onlyDirty = array_filter($examinersChanges,
+                fn (array $item) => ! empty($item)
             );
 
             activity()
                 ->setEvent(ActivityEvent::Updated)
                 ->performedOn($exam)
                 ->withProperties([
-                    'examiners' => $onlyDirty
+                    'examiners' => $onlyDirty,
                 ])
                 ->withChanges($this->changesBuilder->build($exam))
                 ->log('updated');
@@ -59,6 +57,7 @@ final class UpdateExam
             return $exam;
         });
     }
+
     protected function getAttributes(Exam $exam, ExamDto $examDto): array
     {
         $attributes = [];

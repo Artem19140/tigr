@@ -35,12 +35,12 @@ class ListController
         $exam->loadExists('enrollments');
 
         $this->ensureGenerationAvailable($exam);
-        
+
         $exam->load([
-            'enrollments.foreignNational' => function($query){
+            'enrollments.foreignNational' => function ($query) {
                 $query->orderBy('foreign_nationals.surname_normalized');
-            }, 
-            'type'
+            },
+            'type',
         ]);
 
         $build = $this->builder->build($exam);
@@ -52,9 +52,9 @@ class ListController
         ])->setPaper('a4', 'landscape');
 
         event(new ExamDocumentGenerated($exam, ExamDocument::List, [
-            'enrollments_ids' => $exam->enrollments->pluck('id')->toArray()
+            'enrollments_ids' => $exam->enrollments->pluck('id')->toArray(),
         ]));
-        
+
         return $pdf->stream(ExamDocument::List->fileName(
             $exam->shortName(),
             $exam->beginTimeLocal()
@@ -77,10 +77,10 @@ class ListController
 
     protected function ensureGenerationAvailable(
         Exam $exam
-    ):void {
+    ): void {
         $result = $this->examDocumentRules->list($exam);
-        
-        if($result->isNotAvailable()){
+
+        if ($result->isNotAvailable()) {
             throw new BusinessException($result->code());
         }
     }

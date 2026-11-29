@@ -12,19 +12,19 @@ class ExamResultResolver
         Exam $exam,
     ): ?string {
 
-        if($exam->isCancelled()){
+        if ($exam->isCancelled()) {
             return null;
         }
 
-        if($exam->isPending()){
+        if ($exam->isPending()) {
             return null;
         }
 
-        if (! $exam->codesTtlExpired()  && ! $attempt) {
+        if (! $exam->codesTtlExpired() && ! $attempt) {
             return null;
         }
 
-        if ($exam->codesTtlExpired()  && ! $attempt) {
+        if ($exam->codesTtlExpired() && ! $attempt) {
             return 'absent';
         }
 

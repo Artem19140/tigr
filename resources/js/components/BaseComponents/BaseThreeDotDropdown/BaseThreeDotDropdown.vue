@@ -19,7 +19,6 @@ import { mdiDotsVertical } from '@mdi/js'
         <v-card
             min-width="220"
             rounded="lg"
-            elevation="8"
         >
             <v-list density="compact" nav>
                 <slot />

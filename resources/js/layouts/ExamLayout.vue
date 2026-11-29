@@ -21,7 +21,7 @@ const activeItem = ref(page.url ?? '')
                 <div class="flex items-start justify-between gap-6 py-4 max-sm:flex-col">
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                            <h1 class="truncate text-xl font-semibold tracking-tight text-gray-900">
+                            <h1 class="truncate text-xl font-semibold tracking-tight">
                                 {{ exam.shortName }}
                             </h1>
 
@@ -35,7 +35,7 @@ const activeItem = ref(page.url ?? '')
                             </v-chip>
                         </div>
 
-                        <div class="mt-1 text-sm text-gray-500">
+                        <div class="mt-1 text-sm ">
                             {{ new DateFormatter(exam.beginTime ?? '').format('H:i · d.m.Y') }}
                         </div>
                     </div>

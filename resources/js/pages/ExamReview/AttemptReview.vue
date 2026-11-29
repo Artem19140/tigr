@@ -59,7 +59,7 @@ const finishChecking = async () => {
                         v-if="attempt.data.reviewedAt === null"
                         class="flex flex-col items-center gap-3 border-t border-gray-200 pt-5"
                     >
-                        <div class="text-center text-sm text-gray-500">
+                        <div class="text-center text-sm text-medium-emphasis">
                             После завершения изменения будут недоступны.
                         </div>
 

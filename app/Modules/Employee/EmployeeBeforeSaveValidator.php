@@ -12,28 +12,27 @@ use Illuminate\Support\Facades\Log;
 class EmployeeBeforeSaveValidator
 {
     public function validate(
-        EmployeeDto $dto, 
+        EmployeeDto $dto,
         Employee $actor
-    ):void
-    {
+    ): void {
         $this->ensureHasNoRolePlatformAdmin($dto->rolesIds);
         $this->ensureCenterAdminValidCreation($dto->rolesIds, $actor);
     }
 
     protected function ensureHasNoRolePlatformAdmin(
         array $rolesIds
-    ): void{
+    ): void {
         $platformAdminRole = Role::findByEnum(
             EmployeeRole::PlatformAdmin
         );
 
         $hasPlatformAdminRole = \in_array($platformAdminRole->id, $rolesIds);
-        
-        if ( $hasPlatformAdminRole ) {
+
+        if ($hasPlatformAdminRole) {
             Log::critical(
-                'ANUTHORIZED: employee_validation - roles has platform admin role', 
+                'ANUTHORIZED: employee_validation - roles has platform admin role',
                 [
-                    'rolesIds' => $rolesIds
+                    'rolesIds' => $rolesIds,
                 ]
             );
             abort(404);
@@ -41,7 +40,7 @@ class EmployeeBeforeSaveValidator
     }
 
     protected function ensureCenterAdminValidCreation(
-        array $rolesIds, 
+        array $rolesIds,
         Employee $actor
     ): void {
         $centerAdminRole = Role::findByEnum(EmployeeRole::CenterAdmin);
@@ -49,11 +48,11 @@ class EmployeeBeforeSaveValidator
         $centerAdminCreating = \in_array($centerAdminRole->id, $rolesIds);
         $creatorIsNotPlatformAdmin = ! $actor->isPlatformAdmin();
 
-        if($centerAdminCreating && $creatorIsNotPlatformAdmin){
+        if ($centerAdminCreating && $creatorIsNotPlatformAdmin) {
             throw new EmployeeValidationExcepion(
-                'ANUTHORIZED: employee_validation - center admin creating with no role platform admin', 
+                'ANUTHORIZED: employee_validation - center admin creating with no role platform admin',
                 [
-                    'rolesIds' => $rolesIds
+                    'rolesIds' => $rolesIds,
                 ]
             );
         }

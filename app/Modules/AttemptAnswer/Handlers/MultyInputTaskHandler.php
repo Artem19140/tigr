@@ -12,12 +12,12 @@ class MultyInputTaskHandler implements AnswerHandlerInterface
         mixed $foreignNationalAnswer,
         AttemptAnswer $attemptAnswer
     ): array {
-        if(! \is_array($foreignNationalAnswer)){
+        if (! \is_array($foreignNationalAnswer)) {
             throw new AttemptAnswerValidationException([
                 'type' => TaskType::MultyInput->value,
                 'message' => 'answer not array',
                 'foreign_national_answer' => $foreignNationalAnswer,
-                'attempt_answer_id' => $attemptAnswer->id
+                'attempt_answer_id' => $attemptAnswer->id,
             ]);
         }
         $etalonAnswers = $this->getEtalonAnswers($attemptAnswer);
@@ -39,7 +39,7 @@ class MultyInputTaskHandler implements AnswerHandlerInterface
         $content = $attemptAnswer->taskVariant->content;
         $keys = [];
         $this->recurse($content, $keys);
-    
+
         return $keys;
     }
 
@@ -77,7 +77,7 @@ class MultyInputTaskHandler implements AnswerHandlerInterface
                 'message' => 'errorValidation',
                 'normalized_foreign_keys' => $normalizedForeignKeys,
                 'normalized_etalon_keys' => $normalizedEtalonKeys,
-                'attempt_answer_id' => $attemptAnswer->id
+                'attempt_answer_id' => $attemptAnswer->id,
             ]);
         }
     }
@@ -92,7 +92,7 @@ class MultyInputTaskHandler implements AnswerHandlerInterface
         );
 
         $attemptAnswer->update([
-            'answer' => $answer
+            'answer' => $answer,
         ]);
     }
 }

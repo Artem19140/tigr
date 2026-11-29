@@ -26,14 +26,14 @@ class EnrollmentConductResource extends JsonResource
             'attempt' => new AttemptConductResource($this->whenLoaded('attempt')),
             'actions' => [
                 'recoveryCode' => [
-                    'url' => $hasActiveAttempt 
-                        ? route('enrollments.show.recovery-codes',[
+                    'url' => $hasActiveAttempt
+                        ? route('enrollments.show.recovery-codes', [
                             'enrollment' => $this->resource,
-                            'exam' => $this->resource->exam_id
+                            'exam' => $this->resource->exam_id,
                         ])
-                        : null
-                ]
-            ]
+                        : null,
+                ],
+            ],
         ];
     }
 }

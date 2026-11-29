@@ -63,11 +63,11 @@ const close  = async () => {
     >
         <v-card>
             <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-gray-900">
+                <div class="text-xl font-semibold text-high-emphasis">
                     Запись на экзамен
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Выберите экзамен и укажите информацию об оплате.
                 </div>
             </v-card-text>

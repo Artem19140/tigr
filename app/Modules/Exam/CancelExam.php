@@ -2,7 +2,6 @@
 
 namespace App\Modules\Exam;
 
-use App\Modules\Exam\ExamCancellRules;
 use App\Exceptions\BusinessException;
 use App\Models\Exam;
 use Carbon\Carbon;
@@ -20,7 +19,7 @@ class CancelExam
 
         $result = $this->examCancellRules->check($exam);
 
-        if($result->isNotAvailable()){
+        if ($result->isNotAvailable()) {
             throw new BusinessException(
                 $result->code()
             );
@@ -28,7 +27,7 @@ class CancelExam
 
         $exam->update([
             'cancelled_reason' => $reason,
-            'cancelled_at' => Carbon::now()
+            'cancelled_at' => Carbon::now(),
         ]);
     }
 }

@@ -24,7 +24,7 @@ class RolesMatrixController
 
         $roles = Role::where('name', '<>', EmployeeRole::PlatformAdmin)
             ->get();
-        
+
         return Inertia::render('PlatformAdmin/RolesMatrix', [
             'roles' => $roles->pluck('name'),
             'permissions' => $permissions->map(fn ($permission) => [
@@ -34,8 +34,8 @@ class RolesMatrixController
                     ->filter(fn (Role $role) => \in_array(
                         $permission->value,
                         $matrix[$role->name->value]
-                    ))->pluck('name')
-                    
+                    ))->pluck('name'),
+
             ])->values(),
         ]);
     }

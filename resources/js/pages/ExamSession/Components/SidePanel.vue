@@ -33,11 +33,11 @@ const solved = computed(
         <div class="my-4 border-t border-gray-200" />
 
         <div>
-            <div class="text-sm font-semibold leading-snug text-gray-900">
+            <div class="text-sm font-semibold leading-snug text-high-emphasis">
                 {{ attempt.examName }}
             </div>
 
-            <div class="mt-1 text-xs leading-relaxed text-gray-500">
+            <div class="mt-1 text-xs leading-relaxed text-medium-emphasis">
                 {{ attempt.foreignNational.fullName }}
             </div>
         </div>
@@ -45,11 +45,11 @@ const solved = computed(
         <div class="my-4 border-t border-gray-200" />
 
         <div class="mb-2 flex items-center justify-between">
-            <div class="text-xs font-medium text-gray-700">
+            <div class="text-xs font-medium text-medium-emphasis">
                 Задания
             </div>
 
-            <div class="text-xs font-medium text-gray-500">
+            <div class="text-xs font-medium text-medium-emphasis">
                 {{ solved }} / {{ attempt.tasks.length }}
             </div>
         </div>

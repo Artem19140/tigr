@@ -10,6 +10,7 @@ use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Get;
 use Spatie\RouteAttributes\Attributes\Put;
 
@@ -19,37 +20,39 @@ class CenterController
 {
     #[Get('center-manage', 'centers.show')]
     #[Authorize('view', Center::class)]
-    public function show(): \Inertia\Response
+    public function show(): Response
     {
         $center = Center::firstOrFail();
+
         return Inertia::render('CenterManage/CenterShow', [
             'center' => new CenterResource($center),
-            'editUrl' => route('centers.edit', [], false)
+            'editUrl' => route('centers.edit', [], false),
         ]);
     }
 
     #[Get('center-manage/edit', 'centers.edit')]
     #[Authorize('edit', Center::class)]
-    public function edit(): \Inertia\Response
+    public function edit(): Response
     {
         $center = Center::firstOrFail();
+
         return Inertia::render('CenterManage/CenterEdit', [
             'center' => new CenterResource($center),
             'backUrl' => route('centers.show', [], false),
             'updateUrl' => route('centers.update', [
-                'center' => $center
+                'center' => $center,
             ], false),
             'timeZones' => [
                 'Europe/Moscow',
-                'Europe/Samara'
-            ]
+                'Europe/Samara',
+            ],
         ]);
     }
 
     #[Put('centers/{center}', 'centers.update')]
     #[Authorize('edit', Center::class)]
     public function update(
-        Request $request, 
+        Request $request,
         Center $center
     ): RedirectResponse {
         $request->validate([
@@ -62,9 +65,9 @@ class CenterController
             'directorFio' => ['required', 'string'],
             'commissionChairman' => ['required', 'string'],
             'nameGenitive' => ['required', 'string'],
-            'timeZone' => ['required', 'string', 'in:Europe/Moscow,Europe/Samara']
+            'timeZone' => ['required', 'string', 'in:Europe/Moscow,Europe/Samara'],
         ]);
-    
+
         $center->update([
             'name' => $request->input('name'),
             'short_name' => $request->input('shortName'),
@@ -75,9 +78,9 @@ class CenterController
             'director_fio' => $request->input('directorFio'),
             'commission_chairman' => $request->input('commissionChairman'),
             'name_genitive' => $request->input('nameGenitive'),
-            'time_zone' => $request->input('timeZone')
+            'time_zone' => $request->input('timeZone'),
         ]);
-        
+
         Cache::forget(Center::CACHE_KEY);
 
         return redirect()->route('centers.show');

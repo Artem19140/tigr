@@ -73,7 +73,7 @@ const marks = computed(() =>
                     color="primary"
                 />
 
-                <span class="text-xs text-gray-500">
+                <span class="text-xs text-medium-emphasis">
                     Сохраняем...
                 </span>
             </template>

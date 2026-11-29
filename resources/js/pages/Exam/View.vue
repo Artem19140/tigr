@@ -34,8 +34,6 @@ const props = defineProps<{
   updateCountersUrl: string | null
 }>()
 
-
-
 defineOptions({
   layout: [EmployeeLayout ]
 })

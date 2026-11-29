@@ -28,17 +28,17 @@ class CounterResource extends JsonResource
             'lastIncrementAt' => $this->last_increment_at->setTimeZone(CenterData::timeZone())->format('H:i • d.m.Y'),
             'updateUrl' => $request->user()->can('update', $this->resource)
                 ? route('counters.update', ['counter' => $this->resource], false)
-                : null
+                : null,
         ];
     }
 
     protected function nextValue(CounterKey $key): int
     {
-        return match($key){
+        return match ($key) {
             CounterKey::RegNum => new RegNumberGenerator()->execute(true),
             CounterKey::Group => new GroupNumberGenerator()->execute(true),
             CounterKey::Session => new SessionNumberGenerator()->execute(true),
             default => throw new CounterNotFoundException($key)
-        }; 
+        };
     }
 }

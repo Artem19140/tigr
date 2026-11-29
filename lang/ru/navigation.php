@@ -8,7 +8,7 @@ return [
         'reports' => 'Отчеты',
         'center' => 'Центр',
         'admin' => 'Админ панель',
-        'examTypes' => 'Виды экзаменов'
+        'examTypes' => 'Виды экзаменов',
     ],
 
     'reports' => [
@@ -22,13 +22,13 @@ return [
         'employees' => 'Сотрудники',
         'addresses' => 'Адреса',
         'counters' => 'Счетчики',
-        'statistics' => 'Статистика'
+        'statistics' => 'Статистика',
     ],
 
     'exams' => [
         'view' => 'Основное',
         'conduct' => 'Проведение',
         'review' => 'Проверка',
-        'results' => 'Результаты'
-    ]
+        'results' => 'Результаты',
+    ],
 ];

@@ -17,7 +17,7 @@ class ForeignNationalResource extends JsonResource
     {
         return [
             'id' => $this->resource->id,
-            'fullName' => $this->resource->surname . ' ' . $this->resource->name,
+            'fullName' => $this->resource->surname.' '.$this->resource->name,
             'dateBirth' => $this->resource->formattedDateBirth(),
             'enrollments' => EnrollmentResource::collection($this->whenLoaded('enrollments')),
         ];

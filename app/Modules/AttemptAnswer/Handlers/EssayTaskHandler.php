@@ -8,7 +8,6 @@ use App\Models\AttemptAnswer;
 
 class EssayTaskHandler implements AnswerHandlerInterface
 {
-
     public function handle(
         mixed $foreignNationalAnswer,
         AttemptAnswer $attemptAnswer
@@ -19,7 +18,7 @@ class EssayTaskHandler implements AnswerHandlerInterface
         );
 
         $attemptAnswer->update([
-            'answer' => $answer
+            'answer' => $answer,
         ]);
     }
 
@@ -27,7 +26,7 @@ class EssayTaskHandler implements AnswerHandlerInterface
         mixed $foreignNationalAnswer,
         AttemptAnswer $attemptAnswer
     ): string {
-        if(! $foreignNationalAnswer){
+        if (! $foreignNationalAnswer) {
             return '';
         }
         if (! \is_string($foreignNationalAnswer)) {

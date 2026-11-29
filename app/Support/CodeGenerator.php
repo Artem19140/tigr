@@ -6,7 +6,8 @@ use App\Modules\Shared\ExamSettings;
 
 class CodeGenerator
 {
-    public function generate(): string {
+    public function generate(): string
+    {
         $length = ExamSettings::codesLength();
         $max = (10 ** $length) - 1;
         $rnd = random_int(0, $max);
@@ -14,5 +15,4 @@ class CodeGenerator
 
         return $code;
     }
-    
 }

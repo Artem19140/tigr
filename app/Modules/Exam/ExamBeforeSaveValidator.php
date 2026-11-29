@@ -144,11 +144,10 @@ class ExamBeforeSaveValidator
             $examConflictName = $conflictExam->shortName();
             $time = $conflictExam->beginTimeLocal()->format('H:i');
             throw new BusinessException(
-                
                 BusinessCode::ExamsConflict,
                 [
                     'name' => $examConflictName,
-                    'time' => $time
+                    'time' => $time,
                 ]
             );
         }

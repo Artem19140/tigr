@@ -46,21 +46,21 @@ const back = () => {
             <v-card-text>
                 <div class="mt-4 rounded-lg bg-gray-50 px-4 py-3">
                     <div class="flex items-center justify-between gap-4">
-                        <span class="text-sm text-gray-500">
+                        <span class="text-sm text-medium-emphasis">
                             Экзамен
                         </span>
 
-                        <span class="text-sm font-medium text-gray-900">
+                        <span class="text-sm font-medium text-high-emphasis">
                             {{ name }}
                         </span>
                     </div>
 
                     <div class="mt-2 flex items-center justify-between gap-4">
-                        <span class="text-sm text-gray-500">
+                        <span class="text-sm text-medium-emphasis">
                             Дата
                         </span>
 
-                        <span class="text-sm font-medium text-gray-900">
+                        <span class="text-sm font-medium text-high-emphasis">
                             {{ new DateFormatter(date).format('H:i d.m.Y') }}
                         </span>
                     </div>

@@ -23,16 +23,17 @@ class EnsureEmployeeActive
             return $next($request);
         }
 
-        if($actor instanceof ForeignNational){
+        if ($actor instanceof ForeignNational) {
             return $next($request);
         }
-        
-        if($actor->isPlatformAdmin()){
+
+        if ($actor->isPlatformAdmin()) {
             return $next($request);
         }
 
         if (! $actor->isActive()) {
             Auth::guard('web')->logout();
+
             return to_route('login');
         }
 

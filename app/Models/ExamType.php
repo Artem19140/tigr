@@ -20,7 +20,7 @@ class ExamType extends Model
         'need_human_review',
         'min_mark',
         'protocol_name',
-        'amount_in_words'
+        'amount_in_words',
     ];
 
     protected $casts = [

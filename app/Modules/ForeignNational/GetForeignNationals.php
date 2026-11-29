@@ -11,23 +11,23 @@ class GetForeignNationals
     public function execute(ForeignNationalIndexDto $dto)
     {
         $surname = $dto->surname ?? false;
-        $name = $dto->name  ?? false;
+        $name = $dto->name ?? false;
         $patronymic = $dto->patronymic ?? false;
-        $passportSeries = $dto->passportSeries  ?? false;
-        $passportNumber = $dto->passportNumber  ?? false;
-        $id = $dto->id  ?? false;
-        
+        $passportSeries = $dto->passportSeries ?? false;
+        $passportNumber = $dto->passportNumber ?? false;
+        $id = $dto->id ?? false;
+
         return ForeignNational::query()
             ->select([
                 'id',
                 'surname',
                 'name',
                 'patronymic',
-                'date_birth'
+                'date_birth',
             ])
             ->when($surname, function (Builder $query) use ($surname) {
                 $surname = mb_strtolower(trim($surname), 'UTF-8');
-                $query->where('surname_normalized' , $surname);
+                $query->where('surname_normalized', $surname);
             })
             ->when($name, function (Builder $query) use ($name) {
                 $name = mb_strtolower(trim($name), 'UTF-8');

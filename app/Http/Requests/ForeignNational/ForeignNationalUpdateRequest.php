@@ -70,42 +70,42 @@ class ForeignNationalUpdateRequest extends FormRequest
             'surname' => [
                 'required',
                 'string',
-                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u'
+                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u',
             ],
             'name' => [
                 'required',
                 'string',
-                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u'
+                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u',
             ],
             'patronymic' => [
                 'prohibited_if_accepted:noPatronymic',
                 'required_if_declined:noPatronymic',
                 'nullable',
                 'string',
-                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u'
+                'regex:/^[А-Яа-яЁё]+(?:[ -\'][А-Яа-яЁё]+)*$/u',
             ],
             'patronymicLatin' => [
                 'prohibited_if_accepted:noPatronymicLatin',
                 'required_if_declined:noPatronymicLatin',
                 'nullable',
                 'string',
-                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/'
+                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/',
             ],
             'dateBirth' => [
                 'required',
                 'date',
                 Rule::date()->format('Y-m-d'),
-                'before_or_equal:today'
+                'before_or_equal:today',
             ],
             'surnameLatin' => [
                 'required',
                 'string',
-                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/'
+                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/',
             ],
             'nameLatin' => [
                 'required',
                 'string',
-                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/'
+                'regex:/^[A-Za-z]+(?:[ -\'][A-Za-z]+)*$/',
             ],
             'passportNumber' => [
                 'prohibited_if_accepted:noPassportNumber',
@@ -127,7 +127,7 @@ class ForeignNationalUpdateRequest extends FormRequest
                 'required',
                 'date',
                 Rule::date()->format('Y-m-d'),
-                'before_or_equal:today'
+                'before_or_equal:today',
             ],
 
             'citizenship' => [
@@ -139,14 +139,14 @@ class ForeignNationalUpdateRequest extends FormRequest
             ],
             'noPhone' => [
                 'required',
-                'boolean'  
+                'boolean',
             ],
             'phone' => [
                 'prohibited_if_accepted:noPhone',
                 'required_if_declined:noPhone',
                 'string',
-                'regex:/^\d+$/',  
-                'digits:10',   
+                'regex:/^\d+$/',
+                'digits:10',
             ],
             'gender' => [
                 'required',
@@ -161,7 +161,7 @@ class ForeignNationalUpdateRequest extends FormRequest
             'addressReg' => [
                 'required',
                 'string',
-            ]
+            ],
         ];
     }
 
@@ -171,7 +171,7 @@ class ForeignNationalUpdateRequest extends FormRequest
             surname: $this->surname,
             name: $this->name,
             patronymic: $this->patronymic,
-            dateBirth:  Carbon::parse($this->dateBirth),
+            dateBirth: Carbon::parse($this->dateBirth),
 
             surnameLatin: $this->surnameLatin,
             nameLatin: $this->nameLatin,
