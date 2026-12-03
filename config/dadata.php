@@ -4,20 +4,20 @@ return [
     /*
         Define if app uses the dadata api
     */
-    'enabled' => true,
+    'enabled' => false,
 
     /*
-        visit https://dadata.ru/ to get token
+        Visit https://dadata.ru/ to get token
     */
     'token' => env('DADATA_TOKEN'),
 
     /*
-        visit https://dadata.ru/ to get secret
+        Visit https://dadata.ru/ to get secret
     */
     'secret' => env('DADATE_SECRET'),
 
     /*
-        visit https://dadata.ru/ to get actual url from api docs
+        Visit https://dadata.ru/ to get actual url from api docs
     */
     'suggest_url' => env('DADATA_SUGGEST_URL'),
 

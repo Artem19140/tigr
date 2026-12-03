@@ -16,7 +16,7 @@ const props = defineProps<{
         maxSizeMb: number
     },
     findMatchesUrl: string,
-    addressesSuggestionsUrl: string
+    addressesSuggestionsUrl: string | null
 }>()
 
 defineOptions({
@@ -131,7 +131,7 @@ const cancel = async () => {
                 :loading="form.processing"
                 :errors="form.errors"
                 :findMatchesUrl="findMatchesUrl"
-                :addressesSuggestionsUrl="addressesSuggestionsUrl"
+                :addressesSuggestionsUrl="addressesSuggestionsUrl ?? ''"
             />
 
             <v-card>

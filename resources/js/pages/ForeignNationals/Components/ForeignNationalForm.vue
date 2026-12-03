@@ -10,7 +10,7 @@ import { debounce } from 'vuetify/lib/util/helpers.mjs';
 const props = defineProps<{
     errors:any,
     loading:boolean,
-    addressesSuggestionsUrl?:string
+    addressesSuggestionsUrl?:string | null
 }>()
 
 const form = defineModel<ForeignNationalEditForm| ForeignNationalCreate>('form',{

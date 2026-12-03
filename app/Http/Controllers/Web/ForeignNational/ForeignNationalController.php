@@ -71,7 +71,9 @@ class ForeignNationalController
                 'maxSizeMb' => ForeignNationalDocument::MAX_SIZE_MB,
             ],
             'findMatchesUrl' => route('foreign-nationals.matches', [], false),
-            'addressesSuggestionsUrl' => route('addresses.suggestions', [], false)
+            'addressesSuggestionsUrl' => config('dadata.enabled') 
+                ?   route('addresses.suggestions', [], false)
+                :   null
         ]);
     }
 
