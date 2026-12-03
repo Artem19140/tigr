@@ -10,7 +10,7 @@ const props = defineProps<{
 <template>
     <div
         v-if="!attempt.reviewedAt"
-        class="sticky top-0 z-10 border-b border-gray-200 bg-background px-4 py-2 text-center text-xs text-gray-500 backdrop-blur"
+        class="sticky top-0 z-10 border-b border-gray-200 bg-background px-4 py-2 text-center text-xs text-medium-emphasis backdrop-blur"
     >
         Баллы сохраняются автоматически
     </div>

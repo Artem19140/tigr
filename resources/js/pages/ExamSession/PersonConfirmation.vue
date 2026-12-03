@@ -21,16 +21,10 @@ const reject = useForm()
 
 <template>
     <Head title="Подтверждение" />
-    <v-container
-        fluid
-        class="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-8"
-    >
+    <v-container>
         <div class="mx-auto w-full max-w-xl">
-            <v-card
-                elevation="0"
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60"
-            >
-                <v-card-text class="px-5 py-8 sm:px-10 sm:py-10">
+            <v-card>
+                <v-card-text>
                     <div class="mb-8 text-center">
                         <div
                             class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600"
@@ -38,18 +32,16 @@ const reject = useForm()
                             <v-icon 
                                 :icon="mdiAccountCheckOutline"
                                 size="36"
-                            >
-                                
-                            </v-icon>
+                            />
                         </div>
 
                         <h1
-                            class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+                            class="text-2xl font-bold tracking-tight text-high-emphasis sm:text-3xl"
                         >
                             Проверьте данные
                         </h1>
 
-                        <p class="mt-3 text-base leading-7 text-slate-600 sm:text-lg">
+                        <p class="mt-3 text-base leading-7 text-medium-emphasis sm:text-lg">
                             Убедитесь, что найдены правильные данные
                         </p>
                     </div>
@@ -59,19 +51,17 @@ const reject = useForm()
                     >
                         <div>
                             <div
-                                class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-500"
+                                class="mb-2 flex items-center gap-2 text-sm font-medium text-muted"
                             >
                                 <v-icon 
                                     :icon="mdiAccountOutline"
                                     size="20"
-                                >
-                                    
-                                </v-icon>
+                                />
                                 ФИО
                             </div>
 
                             <p
-                                class="break-words text-lg font-semibold leading-7 text-slate-900 sm:text-xl"
+                                class="break-words text-lg font-semibold leading-7 text-medium-emphasis sm:text-xl"
                             >
                                 {{ fullName }}
                             </p>
@@ -81,7 +71,7 @@ const reject = useForm()
 
                         <div>
                             <div
-                                class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-500"
+                                class="mb-2 flex items-center gap-2 text-sm font-medium text-muted"
                             >
                                 <v-icon 
                                     :icon="mdiCalendarOutline"
@@ -91,7 +81,7 @@ const reject = useForm()
                             </div>
 
                             <p
-                                class="break-words text-lg font-semibold leading-7 text-slate-900 sm:text-xl"
+                                class="break-words text-lg font-semibold leading-7 text-medium-emphasis sm:text-xl"
                             >
                                 {{ dateBirth }}
                             </p>
@@ -104,41 +94,31 @@ const reject = useForm()
                             size="x-large"
                             color="primary"
                             variant="flat"
-                            class="!h-14 !rounded-xl !text-base !font-semibold sm:!text-lg"
+                            rounded="lg"
+                            class="!text-base !font-semibold sm:!text-lg"
                             @click="confirm.post(confirmUrl)"
                             :loading="confirm.processing"
                             :disabled="confirm.processing || reject.processing"
-                        >
-                            <v-icon 
-                                start 
-                                :icon="mdiCheckCircleOutline"
-                                size="22"
-                            />
-
-                            Да, всё верно
-                        </v-btn>
+                            :prepend-icon="mdiCheckCircleOutline"
+                            text="Да, всё верно"
+                        />
 
                         <v-btn
                             block
                             size="x-large"
                             variant="outlined"
-                            class="!h-14 !rounded-xl !border-slate-300 !text-base !font-semibold !text-slate-700 sm:!text-lg"
+                            rounded="lg"
+                            class=" !border-slate-300 !text-base !font-semibold !text-medium-emphasis sm:!text-lg"
                             @click="reject.post(rejectUrl)"
                             :loading="reject.processing"
                             :disabled="confirm.processing || reject.processing"
-                        >
-                            <v-icon 
-                                start 
-                                size="22"
-                                :icon="mdiCloseCircleOutline"
-                            />
-
-                            Нет, не верно
-                        </v-btn>
+                            :prepend-icon="mdiCloseCircleOutline"
+                            text="Нет, не верно"
+                        />
                     </div>
 
                     <p
-                        class="mt-6 text-center text-sm leading-6 text-slate-500"
+                        class="mt-6 text-center text-sm leading-6  text-disabled"
                     >
                         Если данные неверны, не начинайте экзамен.
                         Обратитесь к экзаменатору в аудитории.

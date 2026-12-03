@@ -29,21 +29,21 @@ const back = useForm()
                         />
                     </div>
 
-                    <h1 class="mt-4 text-2xl font-semibold text-gray-900">
+                    <h1 class="mt-4 text-2xl font-semibold text-high-emphasis">
                         Говорение
                     </h1>
 
-                    <div class="mt-2 text-lg font-medium text-gray-700">
+                    <div class="mt-2 text-lg font-medium text-medium-emphasis">
                         {{ foreignNationalName }}
                     </div>
                 </div>
 
                 <div class="mx-auto mt-8 max-w-md rounded-xl bg-gray-50 px-6 py-5 text-center">
-                    <div class="text-base font-semibold text-gray-900">
+                    <div class="text-base font-semibold text-high-emphasis">
                         Говорение ещё не начато
                     </div>
 
-                    <div class="mt-1 text-sm text-gray-500">
+                    <div class="mt-1 text-sm text-medium-emphasis">
                         Нажмите кнопку ниже, чтобы начать попытку
                     </div>
                 </div>

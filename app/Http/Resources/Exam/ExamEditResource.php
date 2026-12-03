@@ -20,11 +20,11 @@ class ExamEditResource extends JsonResource
             'beginTime' => $this->beginTimeLocal()->toIso8601String(),
             'capacity' => $this->capacity,
             'comment' => $this->comment,
-            'examTypeId' =>  $this->type->id,
+            'examTypeId' => $this->type->id,
             'addressId' => $this->address->id,
             'examiners' => EmployeeResource::collection($this->whenLoaded('examiners')),
             'shortName' => $this->shortName(),
-            'hasEnrollment' => $this->resource->enrollments()->exists()
+            'hasEnrollment' => $this->resource->enrollments()->exists(),
         ];
     }
 }

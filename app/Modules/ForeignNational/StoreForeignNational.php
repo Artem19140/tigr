@@ -6,7 +6,6 @@ use App\Http\Dto\ForeignNationalStoreDto;
 use App\Models\Employee;
 use App\Models\ForeignNational;
 
-
 final class StoreForeignNational
 {
     public function __construct(
@@ -17,16 +16,16 @@ final class StoreForeignNational
         ForeignNationalStoreDto $dto,
         Employee $employee,
     ): ForeignNational {
-        
+
         $this->validator->validate(
             $dto->dateBirth,
             $dto->passportSeries,
             $dto->passportNumber
         );
-        
+
         $foreignNational = ForeignNational::create([
             ...$dto->toArray(),
-            'creator_id' => $employee->id
+            'creator_id' => $employee->id,
         ]);
 
         $passportTranslate = $dto->passportTranslate;
@@ -36,24 +35,25 @@ final class StoreForeignNational
             [
                 [
                     'path' => $passportTranslate->store('documents'),
-                    'mime_type' =>  $passportTranslate->getMimeType(),
+                    'mime_type' => $passportTranslate->getMimeType(),
                     'size_bytes' => $passportTranslate->getSize(),
                     'document_type' => 'passport_translate',
                     'disk' => config('filesystems.default'),
                     'creator_id' => auth()->user()->id,
-                    'original_name' => $passportTranslate->getClientOriginalName()
+                    'original_name' => $passportTranslate->getClientOriginalName(),
                 ],
                 [
                     'path' => $passport->store('documents'),
-                    'mime_type' =>  $passport->getMimeType(),
+                    'mime_type' => $passport->getMimeType(),
                     'size_bytes' => $passport->getSize(),
                     'document_type' => 'passport',
                     'disk' => config('filesystems.default'),
                     'creator_id' => auth()->user()->id,
-                    'original_name' => $passport->getClientOriginalName()
-                ]
+                    'original_name' => $passport->getClientOriginalName(),
+                ],
             ]
         );
+
         return $foreignNational;
     }
 }

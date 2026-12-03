@@ -11,9 +11,9 @@ use Spatie\Activitylog\Support\LogOptions;
 
 class Address extends Model
 {
-
     /** @use HasFactory<AddressFactory> */
     use HasFactory;
+
     use LogsActivity;
 
     protected $fillable = [
@@ -25,7 +25,7 @@ class Address extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
-        'capacity' => 'integer'
+        'capacity' => 'integer',
     ];
 
     public function getActivitylogOptions(): LogOptions
@@ -40,5 +40,4 @@ class Address extends Model
     {
         return $this->hasMany(Exam::class, 'address_id');
     }
-
 }

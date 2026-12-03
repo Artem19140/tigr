@@ -26,33 +26,33 @@ class LogServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('viewLogViewer', function (Employee $actor) {
-            return $actor->isPlatformAdmin() 
-                ?   true
-                :   Response::denyAsNotFound();
+            return $actor->isPlatformAdmin()
+                ? true
+                : Response::denyAsNotFound();
         });
 
         Gate::define('downloadLogFolder', function (Employee $actor, LogFolder $folder) {
-            return $actor->isPlatformAdmin() 
-                ?   true
-                :   Response::denyAsNotFound();
+            return $actor->isPlatformAdmin()
+                ? true
+                : Response::denyAsNotFound();
         });
 
         Gate::define('downloadLogFile', function (Employee $actor, LogFile $file) {
-            return $actor->isPlatformAdmin() 
-                ?   true
-                :   Response::denyAsNotFound();
+            return $actor->isPlatformAdmin()
+                ? true
+                : Response::denyAsNotFound();
         });
 
         Gate::define('deleteLogFile', function (Employee $actor, LogFile $file) {
-            return $actor->isPlatformAdmin() 
-                ?   true
-                :   Response::denyAsNotFound();
+            return $actor->isPlatformAdmin()
+                ? true
+                : Response::denyAsNotFound();
         });
 
         Gate::define('deleteLogFolder', function (Employee $actor, LogFolder $folder) {
-            return $actor->isPlatformAdmin() 
-                ?   true
-                :   Response::denyAsNotFound();
+            return $actor->isPlatformAdmin()
+                ? true
+                : Response::denyAsNotFound();
         });
 
         Activity::beforeLogging(function ($activity) {

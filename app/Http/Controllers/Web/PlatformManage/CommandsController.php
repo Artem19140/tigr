@@ -11,21 +11,21 @@ class CommandsController
     public function execute(Request $request)
     {
         $request->validate([
-            'command' => ['required', 'integer']
+            'command' => ['required', 'integer'],
         ]);
 
         $commandNumber = $request->input('command');
-        
-        app()->terminating(fn() => match($commandNumber){
+
+        app()->terminating(fn () => match ($commandNumber) {
             1 => Artisan::call('migrate --force'),
             2 => Artisan::call('optimize:clear'),
             3 => Artisan::call('optimize'),
             5 => Artisan::call('deploy'),
-            
+
             default => Log::critical('command not found', [
-                'command' => $commandNumber
+                'command' => $commandNumber,
             ])
-            
+
         });
 
         return response()->noContent();

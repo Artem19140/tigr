@@ -11,16 +11,16 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Writer\IWriter;
-use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 
 class FRDOReportsGenerator
 {
     public function __construct(
-        protected CenterData $center 
+        protected CenterData $center
     ) {}
 
     public function execute(
@@ -30,15 +30,15 @@ class FRDOReportsGenerator
         $date = Carbon::parse($date)->setTimezone(
             CenterData::timeZone()
         );
-    
+
         $spreadsheet = $this->generateReport(
-            $date, 
+            $date,
             $type
         );
-        
+
         event(new ReportGenerated(ReportType::Frdo, [
             'date' => $date->copy()->format('d.m.Y'),
-            'type' => $type
+            'type' => $type,
         ]));
 
         return IOFactory::createWriter($spreadsheet, 'Xlsx');
@@ -49,7 +49,7 @@ class FRDOReportsGenerator
         string $type
     ): Spreadsheet {
         $attempts = $this->attemptsForReport($date, $type);
-        
+
         $templatePath = $this->getTemplatePath($type);
         $spreadsheet = IOFactory::load($templatePath);
         $sheet = $spreadsheet->getActiveSheet();
@@ -57,7 +57,7 @@ class FRDOReportsGenerator
 
         foreach ($attempts as $attempt) {
 
-            if($row > 3){
+            if ($row > 3) {
                 $sheet = $this->setRowStyles(
                     $sheet,
                     $row
@@ -81,18 +81,18 @@ class FRDOReportsGenerator
     ): Collection {
         $attempts = Attempt::query()
             ->with([
-                'exam.type', 
-                'foreignNational', 
-                'exam.address'
+                'exam.type',
+                'foreignNational',
+                'exam.address',
             ])
             ->whereBetween('created_at', [
                 $date->copy()->startOfDay()->utc(),
                 $date->copy()->endOfDay()->utc(),
             ])
-            ->when($type === 'certificates', function(Builder $query){
+            ->when($type === 'certificates', function (Builder $query) {
                 $query->passed();
             })
-            ->when($type === 'references', function(Builder $query){
+            ->when($type === 'references', function (Builder $query) {
                 $query->failed();
             })
             ->whereNotNull('reviewed_at')
@@ -100,6 +100,7 @@ class FRDOReportsGenerator
 
         return $attempts;
     }
+
     protected function certificateText(string $certificateName): string
     {
         return "Сертификат о владении русским языком, знании истории России и основ законодательства Российской Федерации на уровне, соответствующем цели получения $certificateName";
@@ -110,15 +111,16 @@ class FRDOReportsGenerator
     ): string {
         $path = "templates/{$type}_frdo.xlsx";
 
-        if(! Storage::disk('public')->exists($path)){
+        if (! Storage::disk('public')->exists($path)) {
             Log::warning("Template for {$type} does not exist");
             abort(500, 'Ошибка при генерации отчета');
         }
 
-        return Storage::disk('public')->path($path);        
+        return Storage::disk('public')->path($path);
     }
 
-    protected function upperCase(string | null $string){
+    protected function upperCase(?string $string)
+    {
         return mb_strtoupper($string ?? '', 'UTF-8');
     }
 
@@ -138,7 +140,7 @@ class FRDOReportsGenerator
             $this->upperCase($attempt->foreignNational->patronymic_latin),
         ];
 
-        if($type === 'references'){
+        if ($type === 'references') {
             $values[] = 'СПРАВКА';
         }
 
@@ -147,16 +149,16 @@ class FRDOReportsGenerator
             $this->upperCase($attempt->foreignNational->full_passport),
             $this->upperCase($attempt->foreignNational->citizenship),
             '',
-            $this->center->certificatesIssueAddress()
+            $this->center->certificatesIssueAddress(),
         ];
 
-        if($type === 'references'){
+        if ($type === 'references') {
             $values = [
                 ...$values,
                 $attempt->exam->begin_time->format('d.m.Y'),
                 'Неуспешно',
             ];
-        }else{
+        } else {
             $values[] = $this->center->certificatesIssueAddress();
         }
 
@@ -169,7 +171,7 @@ class FRDOReportsGenerator
     protected function setRowStyles(
         Worksheet $sheet,
         int $lineNumber
-    ): Worksheet{
+    ): Worksheet {
         $lastColumn = $sheet->getHighestDataColumn();
         $previousRow = $lineNumber - 1;
 
@@ -184,6 +186,7 @@ class FRDOReportsGenerator
                 $target
             );
         }
+
         return $sheet;
     }
 }

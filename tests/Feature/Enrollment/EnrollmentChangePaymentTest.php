@@ -14,7 +14,9 @@ use Tests\TestCase;
 class EnrollmentChangePaymentTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $employee;
+
     protected string $model;
 
     protected function setUp(): void
@@ -36,12 +38,11 @@ class EnrollmentChangePaymentTest extends TestCase
     protected function putPayment(
         int $enrollmentId,
         bool $status
-    )
-    {
+    ) {
         return $this->actingAs($employee ?? $this->employee)
             ->putJson(route('enrollments.payment-change', [
                 'enrollment' => $enrollmentId,
-                'status' => $status
+                'status' => $status,
             ]));
     }
 
@@ -56,12 +57,11 @@ class EnrollmentChangePaymentTest extends TestCase
 
         $enrollment = Enrollment::factory()->create([
             'exam_id' => $exam->id,
-            'has_payment' => $paymentStatus
+            'has_payment' => $paymentStatus,
         ]);
 
-
         $response = $this->putPayment(
-            $enrollment->id, 
+            $enrollment->id,
             $expectedPaymentStatus
         );
 
@@ -75,11 +75,11 @@ class EnrollmentChangePaymentTest extends TestCase
     public function test_fail_has_attempt(): void
     {
         $paymentStatus = true;
-        
+
         $enrollment = Enrollment::factory()
             ->has(Attempt::factory())
             ->create([
-                'has_payment' => $paymentStatus
+                'has_payment' => $paymentStatus,
             ]);
 
         $response = $this->putPayment($enrollment->id, ! $paymentStatus);
@@ -98,10 +98,10 @@ class EnrollmentChangePaymentTest extends TestCase
 
         $enrollment = Enrollment::factory()->create([
             'exam_id' => $exam->id,
-            'has_payment' => $paymentStatus
+            'has_payment' => $paymentStatus,
         ]);
 
-        $response = $this->putPayment($enrollment->id, !  $paymentStatus);
+        $response = $this->putPayment($enrollment->id, ! $paymentStatus);
 
         $response->assertBadRequest();
 

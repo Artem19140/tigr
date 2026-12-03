@@ -21,12 +21,12 @@ class ForeignNationalDocumentResource extends JsonResource
                 'downloadUrl' => $request->user()->can('view', $this->resource)
                     ? route('foreign-nationals.documents.show', [
                         'foreign_national_document' => $this->resource,
-                    ]) 
+                    ])
                     : null,
                 'updateUrl' => $request->user()->can('update', $this->resource)
                     ? route('foreign-nationals.documents.update', [
                         'foreign_national_document' => $this->resource,
-                    ]) 
+                    ])
                     : null,
             ],
             'type' => $this->document_type,

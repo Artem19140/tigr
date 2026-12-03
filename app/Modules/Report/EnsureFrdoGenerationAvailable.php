@@ -14,10 +14,10 @@ use Illuminate\Database\Eloquent\Builder;
 class EnsureFrdoGenerationAvailable
 {
     public function execute(
-        string $date, 
+        string $date,
         string $type
     ): void {
-        
+
         $date = Carbon::parse($date)->setTimezone(
             CenterData::timeZone()
         );
@@ -45,24 +45,24 @@ class EnsureFrdoGenerationAvailable
             ->notCancelled()
             ->whereBetween('begin_time', [
                 $start,
-                $end
+                $end,
             ])
             ->exists();
-        
+
         $enrollmentsWithNotExpiredCodeExists = Enrollment::query()
             ->whereNotNull('exam_code')
             ->whereBetween('exam_code_expired_at', [
                 $start,
-                $end
+                $end,
             ])->exists();
 
         $notAllExamsConducted = $pendingExamsExists || $enrollmentsWithNotExpiredCodeExists;
 
-        if($notAllExamsConducted){
+        if ($notAllExamsConducted) {
             throw new BusinessException(
                 BusinessCode::PendingExamsExists,
                 [
-                    'date' => $date->copy()->format('d.m.Y')
+                    'date' => $date->copy()->format('d.m.Y'),
                 ]
             );
         }
@@ -118,10 +118,10 @@ class EnsureFrdoGenerationAvailable
     ): void {
         $attemptsForReportExists = $this->query($date)
             ->whereNotNull('reviewed_at')
-            ->when($type === 'certificates', function(Builder $query) {
+            ->when($type === 'certificates', function (Builder $query) {
                 $query->passed();
             })
-            ->when($type === 'references', function(Builder $query) {
+            ->when($type === 'references', function (Builder $query) {
                 $query->failed();
             })->exists();
 
@@ -132,7 +132,7 @@ class EnsureFrdoGenerationAvailable
             throw new BusinessException(
                 BusinessCode::NoDataForReport,
                 [
-                    'report' => $reportName
+                    'report' => $reportName,
                 ]
             );
         }

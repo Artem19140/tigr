@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { useHttp } from '@inertiajs/vue3';
-import { useSnackbarQueue } from '@/composables/useSnackbarQueue';
+import { router, useHttp } from '@inertiajs/vue3';
 import AppPasswordInput from '@/components/UI/AppPasswordInput/AppPasswordInput.vue';
 
 const props = defineProps<{
     url: string
 }>()
+
 const isOpen = defineModel<boolean>({default:false})
 
 const http = useHttp<{password :string| null}>({
@@ -16,9 +16,8 @@ const logout = () => {
     http.post(props.url, {
         onSuccess(response, httpResponse) {
             isOpen.value = false
-            const {add} = useSnackbarQueue()
-            add('Успешный выход с других устройств', 'green')
             http.resetAndClearErrors()
+            router.reload()
         },
     })
 }
@@ -30,19 +29,11 @@ const logout = () => {
         max-width="500"
         persistent
     >
-        <v-card class="overflow-hidden rounded-xl">
-            <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-gray-900">
-                    Выход с других устройств
-                </div>
-
-                <div class="mt-1 text-sm leading-relaxed text-gray-500">
-                    Чтобы завершить все остальные сеансы, введите пароль
-                    от вашей учётной записи.
-                </div>
-            </v-card-text>
-
-            <v-card-text class="px-6">
+        <v-card
+            title="Выход с других устройств"
+            subtitle="Чтобы завершить все остальные сеансы, введите пароль от вашей учётной записи."
+        >
+            <v-card-text>
                 <AppPasswordInput
                     v-model="http.password"
                     label="Пароль"
@@ -50,7 +41,7 @@ const logout = () => {
                 />
             </v-card-text>
 
-            <v-card-text class="px-6 pb-6">
+            <v-card-text>
                 <div class="flex justify-end gap-2">
                     <v-btn
                         variant="text"

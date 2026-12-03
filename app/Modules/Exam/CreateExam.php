@@ -2,7 +2,6 @@
 
 namespace App\Modules\Exam;
 
-use App\Modules\Exam\ExamBeforeSaveValidator;
 use App\Http\Dto\ExamDto;
 use App\Models\Employee;
 use App\Models\Exam;
@@ -23,7 +22,7 @@ final class CreateExam
         return DB::transaction(function () use ($examDto, $employee, $duration) {
             $exam = Exam::create($this->getAttributes($examDto, $employee, $duration));
             $exam->examiners()->attach($examDto->examiners);
-            
+
             return $exam;
         });
     }
@@ -40,7 +39,7 @@ final class CreateExam
             'exam_type_id' => $examDto->examTypeId,
             'comment' => $examDto->comment,
             'creator_id' => $employee->id,
-            'end_time' => $examDto->beginTime->copy()->addMinutes($duration)
+            'end_time' => $examDto->beginTime->copy()->addMinutes($duration),
         ];
     }
 }

@@ -6,14 +6,14 @@ return [
     | Code length
     |-------------------------------------------------------------------------
     | The system generates exam codes with fixed length
-    | Codes consist only of digits 
+    | Codes consist only of digits
     | Here you can change it
     | *@var int*
     */
 
     'codes_length' => 6,
 
-     /*
+    /*
     |--------------------------------------------------------------------------
     | Exam Codes TTL
     |--------------------------------------------------------------------------
@@ -41,7 +41,7 @@ return [
     |--------------------------------------------------------------------------
     | Exam Creation Time Constraint
     |--------------------------------------------------------------------------
-    | The system allows creating an exam no later than N minutes before 
+    | The system allows creating an exam no later than N minutes before
     | its start time.
     | This restriction ensures that unexpected errors or last-minute changes
     | in exam settings do not disrupt the testing process.
@@ -54,7 +54,7 @@ return [
     |--------------------------------------------------------------------------
     | Attempt Finish Time Constraint
     |--------------------------------------------------------------------------
-    | The system allows finish an attempt no earlier than N minutes after 
+    | The system allows finish an attempt no earlier than N minutes after
     | its start time.
     | This restriction need due to law.
     |
@@ -66,7 +66,7 @@ return [
     |--------------------------------------------------------------------------
     | Data storage TTL
     |--------------------------------------------------------------------------
-    | Foreign National personal data, exam results etc must be storage only 
+    | Foreign National personal data, exam results etc must be storage only
     | fixed period due to law
     | Period specifies in years
     | This restriction need due to law.

@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum BusinessCode: string 
+enum BusinessCode: string
 {
     case ExamCancelled = 'exam_cancelled';
     case ExamAlreadyStarted = 'exam_already_started';
@@ -17,19 +17,18 @@ enum BusinessCode: string
     case ExaminersNotWork = 'examiners_not_work';
     case HasNoRoleExaminer = 'has_no_role_examier';
 
-
     case EnrollmentNotExists = 'enrollment_not_exists';
     case EnrollmentAlreadyExists = 'enrollment_already_exists';
     case EnrollmentWindowClosed = 'enrollment_window_closed';
     case EnrollmentsConflict = 'enrollments_conflict';
     case EnrollmentFull = 'enrollment_full';
     case EnrollmentCancelled = 'enrollment_cancelled';
-    
-    
+
     case AttemptExists = 'attempt_exists';
     case AttemptExpired = 'attempt_expired';
     case AttemptsNotExists = 'attempts_not_exists';
     case ActiveAttemptsExists = 'active_attemtps_exists';
+    case ActiveAttemptsNotExists = 'active_attemtps_not_exists';
     case AttemptAnnulled = 'attempt_annulled';
     case UnreviewedAttemptsExists = 'unreviewed_attempts_exists';
     case AttemptAnnulmentUnavailable = 'attempt_annulment_unavailable';
@@ -39,13 +38,10 @@ enum BusinessCode: string
     case AttemptNotStarted = 'attempt_not_started';
     case AttemptEarlyFinish = 'attempt_early_finish';
 
-
     case ExamCodesValid = 'exam_codes_valid';
-    
 
     case CodesUnavailable = 'codes_unavailable';
     case CodesTtlExpired = 'codes_ttl_expired';
-
 
     case NoData = 'no_data';
     case NoDataForReport = 'no_data_for_report';

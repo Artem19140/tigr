@@ -11,8 +11,10 @@ class RvpSeeder extends Seeder
 {
     public function __construct(
         protected ExamTypeSeeder $seeder
-    ){}
+    ) {}
+
     protected string $path = 'resources/data/RVP/';
+
     public function run(): void
     {
         $examType = ExamType::updateOrCreate(
@@ -30,7 +32,7 @@ class RvpSeeder extends Seeder
                 'has_speaking_tasks' => true,
                 'certificate_name' => 'разрешения на временное проживание в РФ',
             ]);
-            
+
         $this->seeder->run(
             $examType,
             $this->examBlocks()
@@ -186,7 +188,7 @@ class RvpSeeder extends Seeder
                     'description' => 'Прочитайте объявление и напишите заявление.',
                     'mark' => 2,
                     'variants' => json_decode(file_get_contents(base_path($this->path.'task15.json')), true),
-                    'review_mode' => 'manual'
+                    'review_mode' => 'manual',
                 ],
                 [
                     'type' => TaskType::Essay,

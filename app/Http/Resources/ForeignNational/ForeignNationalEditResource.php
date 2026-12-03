@@ -27,7 +27,7 @@ class ForeignNationalEditResource extends JsonResource
 
             'dateBirth' => $this->resource->date_birth,
             'citizenship' => $this->resource->citizenship,
-            
+
             'passportSeries' => $this->resource->passport_series,
             'passportNumber' => $this->resource->passport_number,
             'issuedBy' => $this->resource->issued_by,
@@ -35,7 +35,7 @@ class ForeignNationalEditResource extends JsonResource
 
             'phone' => $this->resource->phone ? $this->resource->phone : null,
             'addressReg' => $this->address_reg,
-            'comment' =>  $this->comment,
+            'comment' => $this->comment,
             'gender' => $this->gender,
 
             'fullName' => $this->full_name,

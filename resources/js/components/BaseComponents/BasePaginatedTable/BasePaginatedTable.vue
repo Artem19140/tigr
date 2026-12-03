@@ -14,9 +14,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-    <v-card
-        class="base-table"
-    >
+    <v-card>
         <div class="table-header">
             <div class="d-flex align-center justify-space-between flex-wrap ga-3">
                 <div class="d-flex align-center ga-3 min-w-0">
@@ -36,7 +34,6 @@ const emit = defineEmits<{
         <v-divider />
 
         <v-data-table
-            class="modern-table"
             :items="elements?.data"
             :headers="headers"
             :loading="loading"
@@ -65,11 +62,6 @@ const emit = defineEmits<{
 </template>
 
 <style lang="css" scoped>
-.base-table {
-    overflow: hidden;
-    background: rgba(var(--v-theme-surface), 0.9);
-    backdrop-filter: blur(6px);
-}
 
 .table-header {
     padding: 14px 16px;
@@ -77,15 +69,6 @@ const emit = defineEmits<{
     top: 0;
     z-index: 2;
     backdrop-filter: blur(10px);
-}
-
-.modern-table {
-    background: transparent;
-}
-
-.modern-table :deep(tbody tr:hover) {
-    cursor: pointer;
-    background: rgba(var(--v-theme-on-surface), 0.04);
 }
 
 .table-footer {

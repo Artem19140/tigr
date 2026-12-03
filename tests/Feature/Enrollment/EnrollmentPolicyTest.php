@@ -12,6 +12,7 @@ use Tests\TestCase;
 class EnrollmentPolicyTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Enrollment $enrollment;
 
     protected function setUp(): void

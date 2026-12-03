@@ -34,11 +34,11 @@ const centerData = [
     <v-container max-width="700">
         <v-card class="overflow-hidden rounded-xl">
             <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-gray-900">
+                <div class="text-xl font-semibold text-high-emphasis">
                     Данные центра
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Основная информация об экзаменационном центре.
                 </div>
             </v-card-text>
@@ -53,11 +53,11 @@ const centerData = [
                             'border-b border-gray-200': index !== centerData.length - 1
                         }"
                     >
-                        <div class="text-sm font-medium text-gray-500">
+                        <div class="text-sm font-medium text-medium-emphasis">
                             {{ data.label }}
                         </div>
 
-                        <div class="whitespace-pre-wrap break-words text-sm font-medium text-gray-900">
+                        <div class="whitespace-pre-wrap break-words text-sm font-medium text-high-emphasis">
                             {{ data.value || '—' }}
                         </div>
                     </div>

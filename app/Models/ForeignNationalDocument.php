@@ -2,18 +2,23 @@
 
 namespace App\Models;
 
+use Database\Factories\ForeignNationalDocumentsFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class ForeignNationalDocument extends Model
-{ 
-    /** @use HasFactory<\Database\Factories\ForeignNationalDocumentsFactory> */
+{
+    /** @use HasFactory<ForeignNationalDocumentsFactory> */
     use HasFactory;
+
+    use LogsActivity;
 
     public const int MAX_SIZE_MB = 20;
 
-    public static function allowedMimes():array
+    public static function allowedMimes(): array
     {
         return ['pdf'];
     }
@@ -27,8 +32,20 @@ class ForeignNationalDocument extends Model
         'mime_type',
         'document_type',
         'disk',
-        'deleted_at'
+        'deleted_at',
     ];
+
+    protected static $doNotRecordEvents = ['created'];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly([
+                'deleted_at',
+            ])
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges();
+    }
 
     public function creator(): BelongsTo
     {
@@ -39,5 +56,4 @@ class ForeignNationalDocument extends Model
     {
         return $this->belongsTo(ForeignNational::class);
     }
-
 }

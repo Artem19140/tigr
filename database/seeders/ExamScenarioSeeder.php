@@ -8,7 +8,6 @@ use App\Models\Employee;
 use App\Models\Enrollment;
 use App\Models\Exam;
 use App\Models\ExamType;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ExamScenarioSeeder extends Seeder
@@ -26,7 +25,7 @@ class ExamScenarioSeeder extends Seeder
             'end_time' => now()->addMinutes(95),
             'capacity' => $capacity,
             'exam_type_id' => ExamType::firstWhere('level', 1),
-            'address_id' => $address ? $address->id : Address::factory()
+            'address_id' => $address ? $address->id : Address::factory(),
         ]);
 
         Enrollment::factory($capacity)
@@ -35,10 +34,9 @@ class ExamScenarioSeeder extends Seeder
             ->has(
                 Attempt::factory()
                     ->for($exam, 'exam')
-                    
+
             )
             ->create();
 
-       
     }
 }

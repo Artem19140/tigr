@@ -19,7 +19,7 @@ class RedirectResolver
 
         $foreignNationalGuard = Auth::guard('foreignNationals');
 
-        if(!$foreignNationalGuard->check()){
+        if (! $foreignNationalGuard->check()) {
             Log::critical('No authenticated user in supported guards');
             abort(500);
         }
@@ -28,7 +28,7 @@ class RedirectResolver
 
         $enrollment = $foreignNational->latestEnrollment;
 
-        if(! $enrollment){
+        if (! $enrollment) {
             Log::critical('Foreign national has no enrollment', [
                 'foreign_national_id' => $foreignNational->id,
             ]);
@@ -40,20 +40,20 @@ class RedirectResolver
 
         $attempt = $enrollment->attempt;
 
-        if(! $attempt){
+        if (! $attempt) {
             Log::info('Redirecting to exam session setup...', [
-                'enrollment_id' => $enrollment->id
+                'enrollment_id' => $enrollment->id,
             ]);
 
-            return  route('exams-sessions.sound-setting', [
-                'enrollment' => $enrollment
+            return route('exams-sessions.sound-setting', [
+                'enrollment' => $enrollment,
             ]);
         }
 
         Log::info('Redirect to attempt', [
             'attempt_id' => $attempt->id,
             'attempt_status' => $attempt->status,
-            'enrollment' => $enrollment->id
+            'enrollment' => $enrollment->id,
         ]);
 
         return route('attempts.show', ['attempt' => $attempt]);

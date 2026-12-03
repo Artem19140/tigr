@@ -19,7 +19,7 @@ class ForeignNationalSeeder extends Seeder
         ForeignNational::factory(10)
             ->withRandomCreator()
             ->create();
-            
+
         Address::factory()->create();
     }
 }

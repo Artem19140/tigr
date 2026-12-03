@@ -12,7 +12,6 @@ use Inertia\Inertia;
 
 class ExamSessionController
 {
-
     public function info(
         Enrollment $enrollment
     ) {
@@ -20,11 +19,11 @@ class ExamSessionController
             'type',
         ])->find($enrollment->exam_id);
 
-        if($enrollment->attempt()->exists()){
+        if ($enrollment->attempt()->exists()) {
             Log::info('Redirecting to attempt from start info exam session', [
                 'enrollment_id' => $enrollment->id,
                 'attempt_id' => $enrollment->attempt->id,
-                'attempt_status' => $enrollment->attempt->status
+                'attempt_status' => $enrollment->attempt->status,
             ]);
 
             return redirect()->route('attempts.show', [
@@ -32,12 +31,12 @@ class ExamSessionController
             ]);
         }
 
-        if(!$exam){
-            Log::warning('exam_not_found',[
-                'enrollment_id' => $enrollment->id
+        if (! $exam) {
+            Log::warning('exam_not_found', [
+                'enrollment_id' => $enrollment->id,
             ]);
 
-            throw new ModelNotFoundException();
+            throw new ModelNotFoundException;
         }
 
         return Inertia::render('ExamSession/Info', [
@@ -46,27 +45,29 @@ class ExamSessionController
                 'minMark' => $exam->type->min_mark,
                 'tasksCount' => $exam->tasksCount(),
                 'minTimeFromStartToFinish' => ExamSettings::attemptMinDurationMinutes(),
-                'name' => $exam->fullName()
+                'name' => $exam->fullName(),
             ],
             'fullName' => $enrollment->foreignNational->full_name_short,
             'startUrl' => route('exams-sessions.start', [
-                'enrollment' => $enrollment
+                'enrollment' => $enrollment,
             ], false),
-            'soundSettingUrl' => route('exams-sessions.sound-setting',[
-                'enrollment' => $enrollment
-            ], false)
+            'soundSettingUrl' => route('exams-sessions.sound-setting', [
+                'enrollment' => $enrollment,
+            ], false),
         ]);
     }
+
     public function start(
         Enrollment $enrollment,
         StartExamSession $startExamSession
     ) {
-        if($enrollment->attempt()->exists()){
+        if ($enrollment->attempt()->exists()) {
             Log::info('Redirecting to attempt from starting exam session', [
                 'enrollment_id' => $enrollment->id,
                 'attempt_id' => $enrollment->attempt->id,
-                'attempt_status' => $enrollment->attempt->status
+                'attempt_status' => $enrollment->attempt->status,
             ]);
+
             return redirect()->route('attempts.show', [
                 'attempt' => $enrollment->attempt?->id,
             ]);
@@ -83,13 +84,12 @@ class ExamSessionController
 
     public function soundSetting(
         Enrollment $enrollment
-    ){
+    ) {
         return Inertia::render('ExamSession/SoundSetting', [
             'fullName' => $enrollment->foreignNational->full_name_short,
             'infoUrl' => route('exams-sessions.info', [
-                'enrollment' => $enrollment
-            ], false)
+                'enrollment' => $enrollment,
+            ], false),
         ]);
     }
-    
 }

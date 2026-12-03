@@ -2,11 +2,11 @@
 
 namespace App\Http\Resources\Attempt;
 
-use App\Modules\ExamConduct\AttemptAnnullRules;
 use App\Http\Resources\ForeignNational\ForeignNationalResource;
+use App\Modules\ExamConduct\AttemptAnnullRules;
+use App\Modules\ExamConduct\AttemptSpeakingRules;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Modules\ExamConduct\AttemptSpeakingRules;
 
 class AttemptConductResource extends JsonResource
 {
@@ -31,26 +31,26 @@ class AttemptConductResource extends JsonResource
             'annulledAt' => $this->annulled_at,
 
             'availability' => [
-                'annul' =>  app(AttemptAnnullRules::class)->check($this->resource)->available,
-                'speaking' => app(AttemptSpeakingRules::class)->get($this->resource)->available
+                'annul' => app(AttemptAnnullRules::class)->check($this->resource)->available,
+                'speaking' => app(AttemptSpeakingRules::class)->get($this->resource)->available,
             ],
 
             'actions' => [
-                'destroy' =>  [
-                    'url' => route('attempts.destroy',[
-                        'attempt' => $this->resource
+                'destroy' => [
+                    'url' => route('attempts.destroy', [
+                        'attempt' => $this->resource,
                     ], false),
                     'disabled' => ! app(AttemptAnnullRules::class)
-                        ->check($this->resource)->available
+                        ->check($this->resource)->available,
                 ],
                 'speaking' => [
                     'url' => route('attempts.speaking.show', [
-                        'attempt' => $this->resource
+                        'attempt' => $this->resource,
                     ], false),
                     'disabled' => ! app(AttemptSpeakingRules::class)
-                        ->get($this->resource)->available
-                ]
-            ]
+                        ->get($this->resource)->available,
+                ],
+            ],
         ];
     }
 }

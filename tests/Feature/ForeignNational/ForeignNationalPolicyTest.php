@@ -11,6 +11,7 @@ use Tests\TestCase;
 class ForeignNationalPolicyTest extends TestCase
 {
     use RefreshDatabase;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -34,7 +35,7 @@ class ForeignNationalPolicyTest extends TestCase
     public function test_export_access_permissions(): void
     {
         $director = Employee::factory()->director()->create();
-        
+
         $this->assertTrue($director->can('export', ForeignNational::class),
             'opearator should viewAny FN');
 

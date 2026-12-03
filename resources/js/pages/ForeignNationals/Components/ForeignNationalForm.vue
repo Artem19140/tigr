@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue';
-import countries from '@data/countries.json'
+import { computed, onMounted, ref, watch } from 'vue';
 import AppOptionalInput from '@/components/UI/AppOptionalInput/AppOptionalInput.vue';
 import { ForeignNationalCreate, ForeignNationalEditForm } from '@/interfaces/ForeignNational';
-import Matches from './Matches.vue';
+import { useHttp } from '@inertiajs/vue3';
+import { useValidationRules } from '@/composables/useValidationRules.js';
+import { mdiRefresh } from '@mdi/js';
+import { debounce } from 'vuetify/lib/util/helpers.mjs';
 
 const props = defineProps<{
     errors:any,
     loading:boolean,
-    findMatchesUrl?: string
+    addressesSuggestionsUrl?:string
 }>()
 
 const form = defineModel<ForeignNationalEditForm| ForeignNationalCreate>('form',{
@@ -17,32 +19,81 @@ const form = defineModel<ForeignNationalEditForm| ForeignNationalCreate>('form',
 
 const readonly = computed(() => props.loading)
 
-function required (v:any) {
-    return !!v || 'Поле обязательно'
-}
-
 watch(() => form.value.noPhone, () => {
     if(!form.value.noPhone) return
     form.value.phone = null
 })
+
+const countries = ref<Array<Country | undefined>>([])
+
+const countriesApi = useHttp<{}, Array<Country>>()
+
+onMounted(() => {
+    loadCountries()
+})
+
+const loadCountries = () => {
+    countriesApi.get('/storage/countries.json', {
+        onSuccess(response, httpResponse) {
+            countries.value = response
+        },
+    })
+}
+
+interface Country{
+    text: string,
+    value: string
+}
+
+const rules = useValidationRules()
+
+const suggestions = ref<Array<string>>([])
+
+const addressesSuggestionsApi = useHttp<{suggestion: string | null}, {suggestions:Array<string>}>({
+    suggestion: null
+})
+
+watch(() => form.value.addressReg, () => {
+    debouncedSearch()
+})
+
+const search = () => {
+    if (!props.addressesSuggestionsUrl) return
+
+    if (!form.value.addressReg) {
+        suggestions.value = []
+        addressesSuggestionsApi.cancel()
+        return
+    }
+
+    addressesSuggestionsApi.cancel()
+    addressesSuggestionsApi.suggestion = form.value.addressReg
+
+    addressesSuggestionsApi.get(props.addressesSuggestionsUrl, {
+        onSuccess(response) {
+            suggestions.value = response.suggestions
+        },
+    })
+}
+
+const debouncedSearch = debounce(search, 1000)
 </script>
 
 <template>
     <div class="space-y-5">
-
-        <v-card class="overflow-hidden rounded-xl">
+        <v-card>
             <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-gray-900">
+                <div class="text-xl font-semibold text-high-emphasis">
                     Данные иностранного гражданина
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Укажите данные в соответствии с нотариальным переводом и паспортом.
                 </div>
             </v-card-text>
 
             <v-card-text class="px-6">
-                <div class="mb-4 text-sm font-semibold text-gray-700">
+                <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                     Нотариальный перевод
                 </div>
 
@@ -50,21 +101,17 @@ watch(() => form.value.noPhone, () => {
                     <v-text-field
                         v-model="form.surname"
                         label="Фамилия на кириллице"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.surname"
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <v-text-field
                         v-model="form.name"
                         label="Имя на кириллице"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.name"
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <AppOptionalInput
@@ -81,16 +128,10 @@ watch(() => form.value.noPhone, () => {
                         }"
                     />
                 </div>
-
-                <Matches
-                    v-if="findMatchesUrl" 
-                    :findMatchesUrl="findMatchesUrl"
-                    :form="form"
-                />
             </v-card-text>
 
             <v-card-text class="px-6">
-                <div class="mb-4 text-sm font-semibold text-gray-700">
+                <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                     Паспортные данные
                 </div>
 
@@ -98,21 +139,17 @@ watch(() => form.value.noPhone, () => {
                     <v-text-field
                         v-model="form.surnameLatin"
                         label="Фамилия на латинице"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.surnameLatin"
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <v-text-field
                         v-model="form.nameLatin"
                         label="Имя на латинице"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.nameLatin"
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <AppOptionalInput
@@ -132,26 +169,39 @@ watch(() => form.value.noPhone, () => {
                     <v-date-input
                         v-model="form.dateBirth"
                         label="Дата рождения"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.dateBirth"
                     />
+                    <div>
+                        <v-autocomplete
+                            v-model="form.citizenship"
+                            :items="countries"
+                            item-title="text"
+                            item-value="value"
+                            label="Гражданство"
+                            :rules="[...rules.required]"
+                            :readonly="readonly"
+                            :error-messages="errors.citizenship"
+                            :loading="countriesApi.processing"
+                            :persistent-hint="countriesApi.processing"
+                            :hint="countriesApi.processing ? 'Идет загрузка списка стран...' : ''"
+                            clearable
+                        />
 
-                    <v-autocomplete
-                        v-model="form.citizenship"
-                        :items="countries"
-                        item-title="text"
-                        item-value="value"
-                        label="Гражданство"
-                        :rules="[required]"
-                        :readonly="readonly"
-                        :error-messages="errors.citizenship"
-                        clearable
-                    />
+                        <v-btn
+                            v-if="! countriesApi.processing && ! countriesApi.wasSuccessful"
+                            variant="text"
+                            density="compact"
+                            :prepend-icon="mdiRefresh"
+                            @click="loadCountries"
+                            color="error"
+                        >Не удалось загрузить список стран</v-btn>
+                    </div>
 
                     <v-radio-group
                         v-model="form.gender"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         label="Пол"
                         inline
@@ -175,9 +225,10 @@ watch(() => form.value.noPhone, () => {
                         }"
                     />
 
+                    
                     <AppOptionalInput
                         :form="form"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         v-model:input="form.passportNumber"
                         v-model:checkbox="form.noPassportNumber"
                         :input-attr="{
@@ -193,44 +244,42 @@ watch(() => form.value.noPhone, () => {
                     <v-text-field
                         v-model="form.issuedBy"
                         label="Кем выдан"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.issuedBy"
                         clearable
-                        variant="outlined"
-                        density="comfortable"
                     />
 
                     <v-date-input
                         v-model="form.issuedDate"
                         label="Дата выдачи"
-                        :rules="[required]"
+                        :rules="[...rules.required]"
                         :readonly="readonly"
                         :error-messages="errors.issuedDate"
-                        variant="outlined"
-                        density="comfortable"
                     />
                 </div>
             </v-card-text>
 
             <v-card-text class="px-6">
-                <div class="mb-4 text-sm font-semibold text-gray-700">
+                <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                     Адрес регистрации
                 </div>
-
-                <v-text-field
+                
+                <v-combobox
                     v-model="form.addressReg"
                     label="Адрес"
-                    :rules="[required]"
+                    :rules="[...rules.required]"
                     :readonly="readonly"
                     :error-messages="errors.addressReg"
-                    variant="outlined"
-                    density="comfortable"
+                    :items="suggestions"
+                    :loading="addressesSuggestionsApi.processing"
+                    :no-filter="true"
+                    :hide-no-data="true"
                 />
             </v-card-text>
 
             <v-card-text class="px-6 pb-6">
-                <div class="mb-4 text-sm font-semibold text-gray-700">
+                <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                     Контакты
                 </div>
 
@@ -245,13 +294,13 @@ watch(() => form.value.noPhone, () => {
                         control-variant="hidden"
                         :disabled="form.noPhone"
                         :error-messages="errors.phone"
+                        :rules="[...rules.required, ...rules.phone]"
                     />
 
                     <v-checkbox
                         v-model="form.noPhone"
                         label="Нет номера"
                         :error-messages="errors.noPhone"
-                        density="comfortable"
                         hide-details="auto"
                     />
                 </div>
@@ -260,11 +309,11 @@ watch(() => form.value.noPhone, () => {
 
         <v-card class="overflow-hidden rounded-xl">
             <v-card-text class="px-6 pt-6">
-                <div class="text-lg font-semibold text-gray-900">
+                <div class="text-lg font-semibold text-high-emphasis">
                     Дополнительная информация
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Необязательный комментарий.
                 </div>
             </v-card-text>
@@ -279,6 +328,9 @@ watch(() => form.value.noPhone, () => {
                     :error-messages="errors.comment"
                 />
             </v-card-text>
+
+            
         </v-card>
+        
     </div>
 </template>

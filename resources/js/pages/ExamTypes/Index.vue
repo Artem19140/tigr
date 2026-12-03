@@ -20,10 +20,10 @@ defineOptions({
     <v-container class="py-10">
         <div class="mx-auto max-w-2xl">
             <div class="mb-8">
-                <h1 class="text-2xl font-semibold tracking-tight text-gray-900">
+                <h1 class="text-2xl font-semibold tracking-tight text-high-emphasis">
                     Типы экзаменов
                 </h1>
-                <p class="mt-2 text-sm text-gray-500">
+                <p class="mt-2 text-sm text-medium-emphasis">
                     Выберите экзамен, чтобы перейти к заданиям
                 </p>
             </div>
@@ -38,7 +38,7 @@ defineOptions({
                     <div class="flex items-center gap-4 p-5 sm:p-6">
                         <div class="min-w-0 flex-1">
                             <div class="flex flex-wrap items-center gap-3">
-                                <h2 class="text-base font-semibold text-gray-900">
+                                <h2 class="text-base font-semibold text-high-emphasis">
                                     {{ type.name }}
                                 </h2>
 
@@ -51,31 +51,31 @@ defineOptions({
 
                             <div class="mt-5 flex gap-x-8">
                                 <div>
-                                    <p class="text-xs text-gray-500">
+                                    <p class="text-xs text-medium-emphasis">
                                         Стоимость
                                     </p>
-                                    <p class="mt-1  tracking-tight text-gray-900">
+                                    <p class="mt-1  tracking-tight text-high-emphasis">
                                         {{ type.amount }}
-                                        <span class="text-sm  text-gray-500">
+                                        <span class="text-sm  text-medium-emphasis">
                                             ₽
                                         </span>
                                     </p>
                                 </div>
 
                                 <div>
-                                    <p class="text-xs text-gray-500">
+                                    <p class="text-xs text-medium-emphasis">
                                         Минимальный балл
                                     </p>
                                     <p class="mt-1  text-gray-800">
                                         {{ type.minMark }}
-                                        <span class="text-gray-500">баллов</span>
+                                        <span class="text-medium-emphasis">баллов</span>
                                     </p>
                                 </div>
                             </div>
                         </div>
 
                         <div
-                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-400 transition-all duration-200 group-hover:bg-gray-100 group-hover:text-gray-900"
+                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-400 transition-all duration-200 group-hover:bg-gray-100 group-hover:text-high-emphasis"
                         >
                             <v-icon
                                 :icon="mdiChevronRight"
@@ -90,10 +90,10 @@ defineOptions({
                 v-if="types.data.length === 0"
                 class="rounded-xl border border-dashed border-gray-300 px-6 py-12 text-center"
             >
-                <p class="text-sm font-medium text-gray-700">
+                <p class="text-sm font-medium text-medium-emphasis">
                     Пока нет доступных экзаменов
                 </p>
-                <p class="mt-1 text-sm text-gray-500">
+                <p class="mt-1 text-sm text-medium-emphasis">
                     Здесь появятся экзамены, когда они будут добавлены
                 </p>
             </div>

@@ -22,11 +22,10 @@ class CloseAbandonedAttempts
             ->where('expired_at', '<', $now)
             ->where('reviewed_at', null)
             ->with(['exam.type'])
-            ->whereHas('exam.type', function(Builder $query){
+            ->whereHas('exam.type', function (Builder $query) {
                 $query->where('need_human_review', false);
             })
-            
-            
+
             ->get()
             ->each(function (Attempt $attempt) {
                 $this->close($attempt);
@@ -35,16 +34,16 @@ class CloseAbandonedAttempts
 
     protected function close(Attempt $attempt): void
     {
-       
+
         if ($attempt->finished_at === null) {
             $attempt->finished_at = $attempt->last_activity_at;
         }
 
         if ($attempt->canBeAutomaticallyFinalized()) {
             $this->finilizeAttemptReview->execute($attempt);
-        }else{
+        } else {
             Log::warning('Tries to close automatically by cron attempt with human review', [
-                'attempt_id' => $attempt->id
+                'attempt_id' => $attempt->id,
             ]);
         }
 

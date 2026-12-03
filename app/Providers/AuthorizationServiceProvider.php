@@ -10,9 +10,9 @@ use App\Models\Center;
 use App\Models\Counter;
 use App\Models\Employee;
 use App\Models\ForeignNational;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Auth\Access\Response;
 
 class AuthorizationServiceProvider extends ServiceProvider
 {
@@ -24,19 +24,20 @@ class AuthorizationServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('attempts.foreign-national-access', function (
-            ForeignNational $foreignNational, 
+            ForeignNational $foreignNational,
             Attempt $attempt
         ) {
             return $foreignNational->id === $attempt->foreign_national_id;
         });
 
-        Gate::define('viewPulse', function (Employee | ForeignNational $user) {
-            if($user instanceof ForeignNational){
+        Gate::define('viewPulse', function (Employee|ForeignNational $user) {
+            if ($user instanceof ForeignNational) {
                 return false;
             }
+
             return $user->isPlatformAdmin()
-                ?   Response::allow()
-                :   Response::denyAsNotFound();
+                ? Response::allow()
+                : Response::denyAsNotFound();
         });
 
         Gate::define('reports.frdo', function (Employee $employee) {
@@ -58,11 +59,10 @@ class AuthorizationServiceProvider extends ServiceProvider
         });
 
         Gate::define('reports.viewAny', function (Employee $employee) {
-            return 
+            return
                 $employee->can('reports.ministry-education') ||
                 $employee->can('reports.flat-table') ||
-                $employee->can('reports.frdo')
-            ;
+                $employee->can('reports.frdo');
         });
 
         Gate::define('platform-manage', function (Employee $employee) {
@@ -76,16 +76,15 @@ class AuthorizationServiceProvider extends ServiceProvider
         });
 
         Gate::define('center-manage', function (Employee $employee) {
-            return 
+            return
                 $employee->can('view', Center::class) ||
                 $employee->can('viewAny', Address::class) ||
                 $employee->can('viewAny', Employee::class) ||
-                $employee->can('viewAny', Counter::class)
-            ;
+                $employee->can('viewAny', Counter::class);
         });
 
         Gate::define('attempts.employee-access', function (Employee $employee, Attempt $attempt) {
-            if(! $employee->hasAnyRole(EmployeeRole::Examiner)){
+            if (! $employee->hasAnyRole(EmployeeRole::Examiner)) {
                 return false;
             }
 
@@ -98,7 +97,7 @@ class AuthorizationServiceProvider extends ServiceProvider
             if ($user instanceof ForeignNational) {
                 return null;
             }
-            
+
             if ($user->isPlatformAdmin()) {
                 return true;
             }

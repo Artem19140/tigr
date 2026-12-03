@@ -20,6 +20,7 @@ class Exam extends Model
 {
     use HasFactory, Notifiable;
     use LogsActivity;
+
     public const int PROTOCOL_COMMENT_EDIT_TTL_DAYS = 7;
 
     protected $fillable = [
@@ -52,7 +53,7 @@ class Exam extends Model
                 'cancelled_at',
                 'cancelled_reason',
                 'session',
-                'group'
+                'group',
             ])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
@@ -71,18 +72,19 @@ class Exam extends Model
     public function examiners(): BelongsToMany
     {
         return $this->belongsToMany(
-            Employee::class, 
-            'exam_examiner', 
-            'exam_id', 
+            Employee::class,
+            'exam_examiner',
+            'exam_id',
             'examiner_id'
         );
     }
 
     public function scopeExaminer(Builder $query, Employee $employee): Builder
     {
-        if($employee->isPlatformAdmin()){
+        if ($employee->isPlatformAdmin()) {
             return $query;
         }
+
         return $query->whereHas('examiners', function (Builder $q) use ($employee) {
             $q->where('examiner_id', $employee->id);
         });
@@ -110,11 +112,13 @@ class Exam extends Model
         return $this->belongsTo(Address::class, 'address_id');
     }
 
-    public function duration(): int{
+    public function duration(): int
+    {
         return $this->type->duration;
     }
 
-    public function tasksCount(): int{
+    public function tasksCount(): int
+    {
         return $this->type->tasks_count;
     }
 
@@ -133,28 +137,33 @@ class Exam extends Model
         return $this->type->has_speaking_tasks;
     }
 
-    public function needHumanReview(): bool 
+    public function needHumanReview(): bool
     {
-        return  $this->type->need_human_review;
+        return $this->type->need_human_review;
     }
 
-    public function addressName(): string{
+    public function addressName(): string
+    {
         return $this->address->address;
     }
 
-    public function certificateName(): string{
+    public function certificateName(): string
+    {
         return $this->type->certificate_name;
     }
 
-    public function level(): int{
+    public function level(): int
+    {
         return $this->type->level;
     }
 
-    public function shortName(): string{
+    public function shortName(): string
+    {
         return $this->type->short_name;
     }
 
-    public function fullName(): string{
+    public function fullName(): string
+    {
         return $this->type->name;
     }
 
@@ -166,7 +175,7 @@ class Exam extends Model
     public function timeZone(): string
     {
         return CenterData::timeZone();
- 
+
     }
 
     public function beginTimeLocal(): Carbon
@@ -192,11 +201,11 @@ class Exam extends Model
         Builder $query,
         Employee $employee
     ): Builder {
-        if($employee->hasAnyRole(
+        if ($employee->hasAnyRole(
             EmployeeRole::Operator,
             EmployeeRole::Director,
             EmployeeRole::PlatformAdmin
-        )){
+        )) {
             return $query;
         }
 
@@ -205,36 +214,36 @@ class Exam extends Model
         });
     }
 
-    public function needPolling():bool
+    public function needPolling(): bool
     {
-        if($this->isCancelled()){
+        if ($this->isCancelled()) {
             return false;
         }
 
-        if($this->begin_time->isFuture()){
+        if ($this->begin_time->isFuture()) {
             return false;
         }
-        
-        if(! $this->enrollments_exists){
+
+        if (! $this->enrollments_exists) {
             return false;
         }
-    
-        if(
+
+        if (
             $this->enrollments_with_no_attempts_exists
                 &&
             ! $this->codesTtlExpired()
-        ){
+        ) {
             return true;
         }
-        
-        if(! $this->attempts_exists){
+
+        if (! $this->attempts_exists) {
             return false;
         }
 
         return $this->active_attempts_exists;
     }
 
-    public function codesTtlExpired():bool
+    public function codesTtlExpired(): bool
     {
         return $this->begin_time->copy()->addMinutes(
             ExamSettings::codesTtlMinutes()

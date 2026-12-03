@@ -9,87 +9,87 @@ use App\Support\AppMiddleware;
 use Inertia\Inertia;
 
 Route::middleware([
-        'guest:web,foreignNationals'
-    ])->group(function () {
-        
-        Route::get('attempts/finish', function(){
-            return Inertia::render('ExamSession/AfterTest', [
-                'redirectUrl' => route('login', [], false)
-            ]);
-        })->name('attempts.finish.after');
+    'guest:web,foreignNationals',
+])->group(function () {
 
-        Route::post('exams-codes/verification', [VerifyCodeController::class, 'verify'])
-            ->name('exams-codes.verification')
-            ->middleware(['throttle:10']); 
-    });
-    
+    Route::get('attempts/finish', function () {
+        return Inertia::render('ExamSession/AfterTest', [
+            'redirectUrl' => route('login', [], false),
+        ]);
+    })->name('attempts.finish.after');
+
+    Route::post('exams-codes/verification', [VerifyCodeController::class, 'verify'])
+        ->name('exams-codes.verification')
+        ->middleware(['throttle:10']);
+});
+
 Route::prefix('attempts')
-    ->middleware([
-        'auth:foreignNationals',
-        'can:attempts.foreign-national-access,attempt',
-        AppMiddleware::ENSURE_ATTEMPT_VALID_STATUS,
-    ])
-    ->group(function () {
-        Route::post('{attempt}/finish', [AttemptTakingController::class, 'finish'])
-            ->name('attempts.finish');
+        ->middleware([
+            'auth:foreignNationals',
+            'can:attempts.foreign-national-access,attempt',
+            AppMiddleware::ENSURE_ATTEMPT_VALID_STATUS,
+        ])
+        ->group(function () {
+            Route::post('{attempt}/finish', [AttemptTakingController::class, 'finish'])
+                ->name('attempts.finish');
 
-        Route::get('{attempt}', [AttemptTakingController::class, 'show'])
-            ->name('attempts.show');
+            Route::get('{attempt}', [AttemptTakingController::class, 'show'])
+                ->name('attempts.show');
 
-        Route::put('{attempt}/answers/{attempt_answer}', [AnswerController::class, 'update'])
-            ->scopeBindings()
-            ->name('attempts.answers.update');
+            Route::put('{attempt}/answers/{attempt_answer}', [AnswerController::class, 'update'])
+                ->scopeBindings()
+                ->name('attempts.answers.update');
 
-        Route::put(
-            '{attempt}/answers/{attempt_answer}/audio', 
-            [AttemptTakingController::class, 'audioPlayed']
-        )
-            ->scopeBindings()
-            ->name('attempts.answers.audio.update');
+            Route::put(
+                '{attempt}/answers/{attempt_answer}/audio',
+                [AttemptTakingController::class, 'audioPlayed']
+            )
+                ->scopeBindings()
+                ->name('attempts.answers.audio.update');
 
-    });
+        });
 
 Route::prefix('exams-sessions')
     ->group(function () {
         Route::get(
-            'confirmation', 
+            'confirmation',
             [PersonConfirmationController::class, 'confirmationView']
         )
             ->name('exams-sessions.confirmation.show');
 
         Route::post(
-            'confirmation', 
+            'confirmation',
             [PersonConfirmationController::class, 'confirmation']
         )
             ->name('exams-sessions.confirmation');
-        
+
         Route::post(
-            'confirmation/rejection', 
+            'confirmation/rejection',
             [PersonConfirmationController::class, 'rejection']
         )
             ->name('exams-sessions.confirmation-rejection');
-        
+
     });
 
 Route::prefix('exams-sessions/enrollments/{enrollment}')
     ->middleware([
         'auth:foreignNationals',
-        'can:examSession,enrollment'
+        'can:examSession,enrollment',
     ])
 
-    ->group( function() {
+    ->group(function () {
         Route::get(
-            'info', 
+            'info',
             [ExamSessionController::class, 'info']
         )->name('exams-sessions.info');
 
-         Route::get(
-            'sound-setting', 
+        Route::get(
+            'sound-setting',
             [ExamSessionController::class, 'soundSetting']
         )->name('exams-sessions.sound-setting');
 
         Route::post(
-            'attempts', 
+            'attempts',
             [ExamSessionController::class, 'start']
         )->name('exams-sessions.start');
-}); 
+    });

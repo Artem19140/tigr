@@ -15,7 +15,6 @@ class AddressDeleteTest extends TestCase
 
     protected Employee $employee;
 
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -43,7 +42,7 @@ class AddressDeleteTest extends TestCase
         $response = $this
             ->actingAs($this->employee)
             ->delete(route('addresses.destroy', [
-                'address' => $address
+                'address' => $address,
             ]));
 
         $response->assertRedirectToRoute('addresses.index');

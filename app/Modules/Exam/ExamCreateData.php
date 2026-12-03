@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ExamCreateData
 {
-    public function execute():array
+    public function execute(): array
     {
         $examiners = Employee::query()
             ->whereHas('roles', function (Builder $query) {

@@ -123,7 +123,7 @@ const formatNumber = (value: number) =>
       </v-chip>
     </div>
 
-    <v-card variant="flat" class="mb-6">
+    <v-card class="mb-6">
       <v-card-text>
         <div class="d-flex align-center ga-2 mb-4">
           <v-icon :icon="mdiFilterOutline" color="primary" />
@@ -193,7 +193,7 @@ const formatNumber = (value: number) =>
           sm="6"
           lg="4"
         >
-          <v-card  variant="flat" class="h-100">
+          <v-card class="h-100">
             <v-card-text>
               <div class="d-flex align-start justify-space-between">
                 <div>
@@ -242,7 +242,7 @@ const formatNumber = (value: number) =>
         cols="12"
         md="6"
       >
-        <v-card rounded="lg" variant="flat" class="h-100">
+        <v-card>
           <v-card-text>
             <div class="text-subtitle-1 font-weight-medium">
               {{ item.title }}

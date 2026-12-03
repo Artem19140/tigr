@@ -75,100 +75,100 @@ onUnmounted(() => {
                 Подготовка к экзамену
             </div>
 
-            <h1 class="text-2xl font-semibold tracking-tight text-[#101828] sm:text-3xl">
+            <h1 class="text-2xl font-semibold tracking-tight text-high-emphasis sm:text-3xl">
                 Добро пожаловать, {{ fullName }}!
             </h1>
 
-            <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-[#667085]">
+            <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-disabled">
                 Перед началом экзамена убедитесь, что звук на вашем устройстве
                 работает корректно.
             </p>
         </div>
 
-        <div
+        <v-card
             class="rounded-2xl border p-5 transition-colors sm:p-6"
             :class="
                 soundConfirmation
                     ? 'border-green-200 bg-green-50/50'
                     : 'border-[#EAECF0] bg-white'
             "
-        >
-            <div class="flex items-start gap-3">
-                <div
-                    class="flex size-10 shrink-0 items-center justify-center rounded-xl"
-                    :class="
-                        soundConfirmation
-                            ? 'bg-green-100 text-green-700'
-                            : 'bg-blue-50 text-blue-600'
-                    "
-                >
-                    <v-icon
-                        :icon="soundConfirmation ? mdiCheckCircle : mdiVolumeHigh"
-                        size="22"
-                    />
+        >   
+            <v-card-text>
+                <div class="flex items-start gap-3">
+                    <div
+                        class="flex size-10 shrink-0 items-center justify-center rounded-xl"
+                        :class="
+                            soundConfirmation
+                                ? 'bg-green-100 text-green-700'
+                                : 'bg-blue-50 text-blue-600'
+                        "
+                    >
+                        <v-icon
+                            :icon="soundConfirmation ? mdiCheckCircle : mdiVolumeHigh"
+                            size="22"
+                        />
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                        <h2 class="text-base font-semibold text-[#101828]">
+                            Проверьте звук
+                        </h2>
+
+                        <p class="mt-1 text-sm leading-5 text-disabled">
+                            Наденьте наушники и включите тестовую запись.
+                            Убедитесь, что звук слышен чётко и громкость комфортная.
+                        </p>
+                    </div>
                 </div>
 
-                <div class="min-w-0 flex-1">
-                    <h2 class="text-base font-semibold text-[#101828]">
-                        Проверьте звук
-                    </h2>
+                <div class="mt-4 flex items-start gap-2.5 rounded-xl bg-blue-50 p-3">
+                    <v-icon
+                        :icon="mdiInformationOutline"
+                        size="20"
+                        class="mt-0.5 shrink-0 text-blue-600"
+                    />
 
-                    <p class="mt-1 text-sm leading-5 text-[#667085]">
-                        Наденьте наушники и включите тестовую запись.
-                        Убедитесь, что звук слышен чётко и громкость комфортная.
+                    <p class="text-sm leading-5 text-blue-800">
+                        Если звук слишком тихий или громкий, отрегулируйте его
+                        кнопками громкости на клавиатуре или самом устройстве.
                     </p>
                 </div>
-            </div>
 
-            <div class="mt-4 flex items-start gap-2.5 rounded-xl bg-blue-50 p-3">
-                <v-icon
-                    :icon="mdiInformationOutline"
-                    size="20"
-                    class="mt-0.5 shrink-0 text-blue-600"
+                <v-btn
+                    class="w-full mt-4 !p-6"
+                    variant="outlined"
+                    rounded="xl"
+                    :prepend-icon="isPlaying ? mdiPause : mdiPlay"
+                    @click="togglePlayPause"
+                    :text="isPlaying ? 'Остановить тестовый звук' : 'Воспроизвести тестовый звук'"
                 />
 
-                <p class="text-sm leading-5 text-blue-800">
-                    Если звук слишком тихий или громкий, отрегулируйте его
-                    кнопками громкости на клавиатуре или самом устройстве.
-                </p>
-            </div>
-
-            <button
-                type="button"
-                class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#D0D5DD] bg-white px-4 py-3 text-sm font-semibold text-[#344054] transition hover:bg-[#F9FAFB] active:scale-[0.99]"
-                @click="togglePlayPause"
-            >
-                <v-icon
-                    :icon="isPlaying ? mdiPause : mdiPlay"
-                    size="20"
-                />
-                {{ isPlaying ? 'Остановить тестовый звук' : 'Воспроизвести тестовый звук' }}
-            </button>
-
-            <p
-                v-if="audioError"
-                class="mt-2 text-sm text-red-600"
-            >
-                Не удалось воспроизвести звук. Проверьте подключение и попробуйте ещё раз.
-            </p>
-
-            <!-- Подтверждение -->
-            <div class="mt-4 border-t border-[#EAECF0] pt-3">
-                <v-checkbox
-                    v-model="soundConfirmation"
-                    color="success"
-                    hide-details
-                    density="comfortable"
-                    class="!mt-0"
+                <p
+                    v-if="audioError"
+                    class="mt-2 text-sm text-red-600"
                 >
-                    <template #label>
-                        <span class="text-sm text-[#344054]">
-                            Звук слышен чётко, громкость комфортная
-                        </span>
-                    </template>
-                </v-checkbox>
-            </div>
-        </div>
+                    Не удалось воспроизвести звук. Проверьте подключение и попробуйте ещё раз.
+                </p>
+
+                <v-divider class="my-4" />
+
+                <div >
+                    <v-checkbox
+                        v-model="soundConfirmation"
+                        color="success"
+                        hide-details
+                        density="comfortable"
+                        class="!mt-0"
+                    >
+                        <template #label>
+                            <span class="text-sm text-[#344054]">
+                                Звук слышен чётко, громкость комфортная
+                            </span>
+                        </template>
+                    </v-checkbox>
+                </div>
+            </v-card-text>
+        </v-card>
 
         <div class="mt-6">
             <v-btn
@@ -179,12 +179,11 @@ onUnmounted(() => {
                 rounded="lg"
                 :disabled="!soundConfirmation"
                 @click="continueToInfo"
-            >
-                Продолжить
-                <v-icon :icon="mdiArrowRight" end />
-            </v-btn>
+                :append-icon="mdiArrowRight"
+                text="Продолжить"
+            />
 
-            <p class="mt-3 text-center text-xs text-[#98A2B3]">
+            <p class="mt-3 text-center text-xs text-disabled">
                 Далее вы ознакомитесь с информацией и правилами экзамена
             </p>
         </div>

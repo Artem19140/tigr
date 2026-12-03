@@ -37,11 +37,11 @@ class StatementController
         Exam $exam,
         ExamStatementDataBuilder $builder,
         StatementXlsxGenerator $xlsxGenerator
-    ): Response | StreamedResponse {
+    ): Response|StreamedResponse {
         $request->validate([
-            'type' => ['required', 'string', 'in:pdf,xlsx']
+            'type' => ['required', 'string', 'in:pdf,xlsx'],
         ]);
-        
+
         $exam->loadExists(
             $this->relations()
         );
@@ -52,8 +52,8 @@ class StatementController
 
         $type = $request->input('type');
 
-        if($type === 'xlsx') {
-            
+        if ($type === 'xlsx') {
+
             $fileName = ExamDocument::Statement->fileName(
                 $exam->shortName(),
                 $exam->beginTimeLocal(),
@@ -65,11 +65,12 @@ class StatementController
                 $writer->save('php://output');
             }, 200, $this->getXlsxHeaders($fileName));
         }
+
         return Pdf::loadView(ExamDocument::Statement->templatePath(), [
             'rows' => $build['rows'],
             'headers' => $build['headers'],
             'exam' => $exam,
-            'center' => new CenterData(),
+            'center' => new CenterData,
         ])
             ->setPaper('a4', 'landscape')
             ->stream(ExamDocument::Statement->fileName(
@@ -84,7 +85,7 @@ class StatementController
         Exam $exam
     ): JsonResponse {
         $request->validate([
-            'type' => ['required', 'string', 'in:pdf,xlsx']
+            'type' => ['required', 'string', 'in:pdf,xlsx'],
         ]);
 
         $exam->loadExists(
@@ -96,7 +97,7 @@ class StatementController
         return response()->json([
             'redirectUrl' => route('exams.documents.statement', [
                 'exam' => $exam,
-                'type' => $request->input('type')
+                'type' => $request->input('type'),
             ]),
         ]);
     }
@@ -106,7 +107,7 @@ class StatementController
         return [
             'enrollments',
             'attempts',
-            'enrollments as enrollments_with_no_attempts_exists' => function($query){
+            'enrollments as enrollments_with_no_attempts_exists' => function ($query) {
                 return $query->whereDoesntHave('attempt');
             },
             'attempts as active_attempts_exists' => function ($query) {
@@ -114,21 +115,22 @@ class StatementController
             },
             'attempts as unreviewed_attempts_exists' => function ($query) {
                 return $query->unreviewed();
-            }
+            },
         ];
     }
 
     protected function ensureGenerationAvailable(
         Exam $exam
-    ):void {
+    ): void {
         $result = $this->examDocumentRules->results($exam);
-        
-        if($result->isNotAvailable()){
+
+        if ($result->isNotAvailable()) {
             throw new BusinessException($result->code());
         }
     }
 
-    protected function getXlsxHeaders(string $fileName):array{
+    protected function getXlsxHeaders(string $fileName): array
+    {
         return [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'Content-Disposition' => "attachment;filename=$fileName",

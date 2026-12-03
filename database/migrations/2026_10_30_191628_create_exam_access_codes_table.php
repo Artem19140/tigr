@@ -31,7 +31,7 @@ return new class extends Migration
             $table->timestamp('used_at')
                 ->nullable()
                 ->default(null);
-            
+
             $table->timestamps();
         });
     }

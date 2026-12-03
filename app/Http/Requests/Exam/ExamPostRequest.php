@@ -50,7 +50,7 @@ class ExamPostRequest extends FormRequest
                 'string',
                 'max:256',
             ],
-            
+
             'capacity' => [
                 'required',
                 'integer',

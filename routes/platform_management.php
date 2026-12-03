@@ -13,11 +13,11 @@ Route::prefix('/admin')
     ])
     ->group(function () {
 
-        Route::get('logs', function(){
+        Route::get('logs', function () {
             return Inertia::render('PlatformAdmin/Logs', [
                 'attemptMinDurationMin' => ExamSettings::attemptMinDurationMinutes(),
-                'examMinTimeBefore' =>  ExamSettings::minTimeBeforeCreateMinutes(),
-                'enrollmentMinTimeBefore' =>  ExamSettings::enrollmentCloseBeforeExamMinutes(),
+                'examMinTimeBefore' => ExamSettings::minTimeBeforeCreateMinutes(),
+                'enrollmentMinTimeBefore' => ExamSettings::enrollmentCloseBeforeExamMinutes(),
             ]);
         })
             ->name('platform-admin.logs');

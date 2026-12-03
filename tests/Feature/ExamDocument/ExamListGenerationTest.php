@@ -13,7 +13,9 @@ use Tests\TestCase;
 class ExamListGenerationTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -22,7 +24,7 @@ class ExamListGenerationTest extends TestCase
         $this->actor = Employee::factory()
             ->operator()
             ->create();
-        
+
         Carbon::setTestNow(
             Carbon::parse('2026-01-01 10:00:00')
         );
@@ -45,7 +47,7 @@ class ExamListGenerationTest extends TestCase
         $response = $this
             ->actingAs($this->actor)
             ->getJson(route('exams.documents.list', [
-                'exam' => $exam
+                'exam' => $exam,
             ]));
 
         $response->assertOk();

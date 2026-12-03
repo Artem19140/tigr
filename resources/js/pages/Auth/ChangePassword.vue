@@ -47,14 +47,12 @@ const change = () => {
             class="w-100 max-w-md mx-auto"
         >
             <v-card-text>
-
-            
                 <div class="text-center">
-                    <h1 class="text-xl font-semibold tracking-tight text-gray-900">
+                    <h1 class="text-xl font-semibold tracking-tight text-high-emphasis">
                         Смена пароля
                     </h1>
 
-                    <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-gray-500">
+                    <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-medium-emphasis">
                         Временный пароль необходимо заменить.
                         Новый пароль должен содержать не менее 8 символов.
                     </p>

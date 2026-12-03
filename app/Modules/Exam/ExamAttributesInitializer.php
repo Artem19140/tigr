@@ -12,6 +12,7 @@ class ExamAttributesInitializer
         protected GroupNumberGenerator $groupNumberGenerator,
         protected SessionNumberGenerator $sessionNumberGenerator
     ) {}
+
     public function execute(Exam $exam)
     {
         $needSave = false;
@@ -24,7 +25,7 @@ class ExamAttributesInitializer
             $needSave = true;
             $exam->session = $this->sessionNumberGenerator->execute();
         }
-        
+
         if ($needSave) {
             $exam->save();
         }

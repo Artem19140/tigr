@@ -14,20 +14,21 @@ final class ExamCodesGenerator
 {
     public function __construct(
         protected ExamCodeSaver $codeSaver
-    ){}
+    ) {}
+
     public function execute(Exam $exam)
     {
         $exam->load([
-            'enrollments.examCode'
+            'enrollments.examCode',
         ]);
-        
+
         $this->generateCodesForExam($exam);
-       
+
         $exam->load([
             'enrollments' => [
                 'foreignNational',
-                'examCode'
-            ]
+                'examCode',
+            ],
         ]);
 
         $exam->enrollments = $exam->enrollments

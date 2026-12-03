@@ -78,14 +78,14 @@ const visit = (url:string | null) => {
 			</v-btn>
 		</div>
 
-		<div class="flex items-center gap-4 text-sm text-grey-darken-1">
+		<div class="flex items-center gap-4 text-sm">
 			<span class="bg-grey-lighten-4 px-3 py-1 rounded">
 			{{ meta.from }} – {{ meta.to }}
 			</span>
 
 			<span>
 			Записей на странице:
-			<span class="font-medium text-black">
+			<span class="font-medium">
 				{{ meta.per_page }}
 			</span>
 			</span>

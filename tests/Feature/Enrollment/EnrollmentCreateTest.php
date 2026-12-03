@@ -17,7 +17,9 @@ use Tests\TestCase;
 class EnrollmentCreateTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected ForeignNational $foreignNational;
 
     protected string $model;
@@ -35,7 +37,7 @@ class EnrollmentCreateTest extends TestCase
 
         Counter::create([
             'key' => CounterKey::RegNum,
-            'value' => 260000
+            'value' => 260000,
         ]);
         Carbon::setTestNow(now());
     }
@@ -62,7 +64,7 @@ class EnrollmentCreateTest extends TestCase
 
         $exam = Exam::factory()->create([
             'begin_time' => Carbon::now()->addMinutes(Enrollment::CLOSE_BEFORE_START_MINUTES)->addMinute(),
-            'end_time' => Carbon::now()->addMinutes(100 + Enrollment::CLOSE_BEFORE_START_MINUTES)->addMinute()
+            'end_time' => Carbon::now()->addMinutes(100 + Enrollment::CLOSE_BEFORE_START_MINUTES)->addMinute(),
         ]);
 
         $response = $this->postEnrollment($exam->id);
@@ -90,7 +92,7 @@ class EnrollmentCreateTest extends TestCase
             ->inFuture()
             ->cancelled()
             ->create([
-                'begin_time' => Carbon::now()->addMinutes(Enrollment::CLOSE_BEFORE_START_MINUTES)->addMinute()
+                'begin_time' => Carbon::now()->addMinutes(Enrollment::CLOSE_BEFORE_START_MINUTES)->addMinute(),
             ]);
 
         $response = $this->postEnrollment($exam->id);
@@ -104,7 +106,7 @@ class EnrollmentCreateTest extends TestCase
 
         $exam = Exam::factory()->cancelled()->create([
             'begin_time' => Carbon::now()->addMinutes(Enrollment::CLOSE_BEFORE_START_MINUTES)->subMinute(),
-            'end_time' => Carbon::now()->addHour()
+            'end_time' => Carbon::now()->addHour(),
         ]);
 
         $response = $this->postEnrollment($exam->id);
@@ -125,7 +127,7 @@ class EnrollmentCreateTest extends TestCase
             ->has(Enrollment::factory($capacity))
             ->create([
                 'begin_time' => Carbon::now()->addMinutes(Enrollment::CLOSE_BEFORE_START_MINUTES)->addMinute(),
-                'address_id' => $address->id
+                'address_id' => $address->id,
             ]);
 
         $response = $this->postEnrollment($exam->id);

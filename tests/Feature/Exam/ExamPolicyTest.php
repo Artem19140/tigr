@@ -11,7 +11,9 @@ use Tests\TestCase;
 class ExamPolicyTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Exam $exam;
+
     protected function setUp(): void
     {
         parent::setUp();

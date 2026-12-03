@@ -32,19 +32,19 @@ class AttemptExamSessionResource extends JsonResource
                     fn () => $this->taskVariants
                 )
             ),
-            
+
             'foreignNational' => new ForeignNationalResource(
                 $this->whenLoaded('foreignNational')
             ),
-            
+
             'examName' => $this->whenLoaded(
-                'exam', 
+                'exam',
                 fn () => $this->exam->shortName()
             ),
 
             'minDurationMinutes' => ExamSettings::attemptMinDurationMinutes(),
             'tasksCount' => $this->whenLoaded(
-                'exam', 
+                'exam',
                 fn () => $this->exam->tasksCount()
             ),
         ];

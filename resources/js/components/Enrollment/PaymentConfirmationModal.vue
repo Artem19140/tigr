@@ -43,11 +43,11 @@ const back = () => {
     >
         <v-card class="overflow-hidden rounded-xl">
             <div class="border-b border-gray-100 px-6 py-5">
-                <h2 class="text-lg font-semibold leading-6 text-gray-900">
+                <h2 class="text-lg font-semibold leading-6 text-high-emphasis">
                     Подтверждение {{ hasPayment ? 'отмены' : '' }} оплаты
                 </h2>
 
-                <p class="mt-1 text-sm leading-5 text-gray-500">
+                <p class="mt-1 text-sm leading-5 text-medium-emphasis">
                     Проверьте данные и подтвердите действие.
                 </p>
             </div>
@@ -60,11 +60,11 @@ const back = () => {
                         v-if="exam"
                         class="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 px-4 py-3"
                     >
-                        <span class="text-sm text-gray-500">
+                        <span class="text-sm text-medium-emphasis">
                             Экзамен
                         </span>
 
-                        <span class="min-w-0 text-right text-sm font-medium text-gray-900">
+                        <span class="min-w-0 text-right text-sm font-medium text-high-emphasis">
                             {{ exam.shortName }}
                         </span>
                     </div>
@@ -73,11 +73,11 @@ const back = () => {
                         v-if="exam"
                         class="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 px-4 py-3"
                     >
-                        <span class="text-sm text-gray-500">
+                        <span class="text-sm text-medium-emphasis">
                             Дата
                         </span>
 
-                        <span class="text-right text-sm font-medium text-gray-900">
+                        <span class="text-right text-sm font-medium text-high-emphasis">
                             {{ new DateFormatter(exam.beginTime).format('H:i • d.m.Y') }}
                         </span>
                     </div>
@@ -86,12 +86,12 @@ const back = () => {
                         v-if="foreignNational"
                         class="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 px-4 py-3"
                     >
-                        <span class="text-sm text-gray-500">
+                        <span class="text-sm text-medium-emphasis">
                             ФИО
                         </span>
 
                         <span
-                            class="min-w-0 truncate text-right text-sm font-medium text-gray-900"
+                            class="min-w-0 truncate text-right text-sm font-medium text-high-emphasis"
                             :title="foreignNational.fullName"
                         >
                             {{ foreignNational.fullName }}
@@ -102,11 +102,11 @@ const back = () => {
                         v-if="foreignNational"
                         class="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 px-4 py-3"
                     >
-                        <span class="text-sm text-gray-500">
+                        <span class="text-sm text-medium-emphasis">
                             Дата рождения
                         </span>
 
-                        <span class="min-w-0 text-right text-sm font-medium text-gray-900">
+                        <span class="min-w-0 text-right text-sm font-medium text-high-emphasis">
                             {{ foreignNational.dateBirth }}
                         </span>
                     </div>

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Web\ExamSession;
 
-use App\Models\AttemptAnswer;
-use App\Modules\ExamSession\FinishAttempt;
-use App\Modules\ExamSession\ExamSessionAttemptBuilder;
 use App\Http\Resources\Attempt\AttemptExamSessionResource;
 use App\Models\Attempt;
+use App\Models\AttemptAnswer;
+use App\Modules\ExamSession\ExamSessionAttemptBuilder;
+use App\Modules\ExamSession\FinishAttempt;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,8 +25,8 @@ class AttemptTakingController
         return Inertia::render('ExamSession/Test', [
             'attempt' => new AttemptExamSessionResource($attempt),
             'finishUrl' => route('attempts.finish', [
-                'attempt' => $attempt
-            ], false)
+                'attempt' => $attempt,
+            ], false),
         ]);
     }
 
@@ -35,15 +35,15 @@ class AttemptTakingController
         FinishAttempt $finishAttempt,
         Request $request
     ): RedirectResponse {
-        
+
         $finishAttempt->execute($attempt);
 
         Auth::logout();
-        
+
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
-        
+
         return redirect()->route('attempts.finish.after');
     }
 
@@ -53,7 +53,7 @@ class AttemptTakingController
     ): Response {
 
         $attemptAnswer->update([
-            'audio_played_at' => Carbon::now()
+            'audio_played_at' => Carbon::now(),
         ]);
 
         return response()->noContent();

@@ -11,14 +11,15 @@ class ExportForeignNational
 {
     public function __construct(
         protected CsvWriter $csvWriter
-    ){}
+    ) {}
+
     public function execute(
         Carbon $dateFrom,
         Carbon $dateTo,
         ?string $citizenship
     ) {
         $this->csvWriter->setHeaders($this->headers());
-        
+
         $count = 0;
         ForeignNational::query()
             ->select(['id', 'surname', 'name', 'patronymic', 'citizenship', 'passport_series', 'passport_number'])
@@ -39,7 +40,7 @@ class ExportForeignNational
                     $i->passport_number,
                 ]);
                 $count++;
-            });  
+            });
     }
 
     protected function headers(): array

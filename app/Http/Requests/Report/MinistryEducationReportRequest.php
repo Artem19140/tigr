@@ -40,22 +40,22 @@ class MinistryEducationReportRequest extends FormRequest
         return [
             'lastWeek' => ['required', 'bool'],
             'dateFrom' => [
-                'required_if_declined:lastWeek', 
-                'nullable', 
-                'date', 
-                'before_or_equal:dateTo'
+                'required_if_declined:lastWeek',
+                'nullable',
+                'date',
+                'before_or_equal:dateTo',
             ],
             'dateTo' => [
                 'required_if_declined:lastWeek',
-                'nullable', 
+                'nullable',
                 'date',
                 Rule::date()->format('Y-m-d'),
-                'before_or_equal:today'
+                'before_or_equal:today',
             ],
         ];
     }
 
-    public function toDto(): MinistryEducationDto 
+    public function toDto(): MinistryEducationDto
     {
         return new MinistryEducationDto(
             Carbon::parse($this->input('dateFrome')),
@@ -63,5 +63,4 @@ class MinistryEducationReportRequest extends FormRequest
             $this->boolean($this->input('lastWeek'))
         );
     }
-    
 }

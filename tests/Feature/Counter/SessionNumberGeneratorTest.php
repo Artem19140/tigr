@@ -13,7 +13,9 @@ use Tests\TestCase;
 class SessionNumberGeneratorTest extends TestCase
 {
     use RefreshDatabase;
+
     protected SessionNumberGenerator $generator;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -23,7 +25,7 @@ class SessionNumberGeneratorTest extends TestCase
         Center::factory()->create();
         Counter::create([
             'key' => CounterKey::Session,
-            'value' => CounterKey::Session->defaultValue()
+            'value' => CounterKey::Session->defaultValue(),
         ]);
 
     }
@@ -31,7 +33,7 @@ class SessionNumberGeneratorTest extends TestCase
     protected function tearDown(): void
     {
         parent::tearDown();
-        Carbon::setTestNow(); 
+        Carbon::setTestNow();
     }
 
     public function test_session_number_generation(): void

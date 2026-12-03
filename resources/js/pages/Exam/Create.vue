@@ -55,18 +55,11 @@ const back = () => {
 
     <v-container>
         <div class="mx-auto max-w-2xl">
-            <v-card class="overflow-hidden rounded-xl">
-                <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-gray-900">
-                        Создание экзамена
-                    </div>
-
-                    <div class="mt-1 text-sm text-gray-500">
-                        Укажите параметры экзамена и сохраните его.
-                    </div>
-                </v-card-text>
-
-                <v-card-text class="px-6">
+            <v-card
+                title="Создание экзамена"
+                subtitle="Укажите параметры экзамена и сохраните его."
+            >
+                <v-card-text>
                     <v-form ref="form">
                         <ExamCreateForm
                             :addresses="addresses.data"
@@ -77,7 +70,7 @@ const back = () => {
                     </v-form>
                 </v-card-text>
 
-                <v-card-text class="px-6 pb-6">
+                <v-card-text>
                     <div class="flex justify-end gap-2">
                         <v-btn
                             variant="text"

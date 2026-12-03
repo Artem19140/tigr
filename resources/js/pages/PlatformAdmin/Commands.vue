@@ -45,11 +45,11 @@ const execute = async (number: number) => {
             </div>
 
             <div class="min-w-0">
-                <h1 class="text-2xl font-bold tracking-tight text-gray-900">
+                <h1 class="text-2xl font-bold tracking-tight text-high-emphasis">
                     Системные команды
                 </h1>
 
-                <p class="mt-1 text-sm text-gray-500">
+                <p class="mt-1 text-sm text-medium-emphasis">
                     Управление приложением и окружением
                 </p>
             </div>
@@ -73,11 +73,11 @@ const execute = async (number: number) => {
                         </div>
 
                         <div class="min-w-0 flex-1">
-                            <div class="text-sm font-semibold text-gray-900">
+                            <div class="text-sm font-semibold text-high-emphasis">
                                 Миграции базы данных
                             </div>
 
-                            <p class="mt-1 text-sm text-gray-500">
+                            <p class="mt-1 text-sm text-medium-emphasis">
                                 Применить ожидающие миграции
                             </p>
 
@@ -114,11 +114,11 @@ const execute = async (number: number) => {
                         </div>
 
                         <div class="min-w-0 flex-1">
-                            <div class="text-sm font-semibold text-gray-900">
+                            <div class="text-sm font-semibold text-high-emphasis">
                                 Очистка кеша
                             </div>
 
-                            <p class="mt-1 text-sm text-gray-500">
+                            <p class="mt-1 text-sm text-medium-emphasis">
                                 Сбросить кеш конфигурации, маршрутов и представлений
                             </p>
 
@@ -155,11 +155,11 @@ const execute = async (number: number) => {
                         </div>
 
                         <div class="min-w-0 flex-1">
-                            <div class="text-sm font-semibold text-gray-900">
+                            <div class="text-sm font-semibold text-high-emphasis">
                                 Оптимизация приложения
                             </div>
 
-                            <p class="mt-1 text-sm text-gray-500">
+                            <p class="mt-1 text-sm text-medium-emphasis">
                                 Создать кеши для ускорения работы приложения
                             </p>
 
@@ -196,11 +196,11 @@ const execute = async (number: number) => {
                         </div>
 
                         <div class="min-w-0 flex-1">
-                            <div class="text-sm font-semibold text-gray-900">
+                            <div class="text-sm font-semibold text-high-emphasis">
                                 Deploy
                             </div>
 
-                            <p class="mt-1 text-sm text-gray-500">
+                            <p class="mt-1 text-sm text-medium-emphasis">
                                 Запустить процесс развёртывания
                             </p>
 
@@ -228,7 +228,7 @@ const execute = async (number: number) => {
         </v-card>
 
         <!-- Подсказка -->
-        <div class="mt-4 flex items-start gap-2 px-1 text-sm text-gray-500">
+        <div class="mt-4 flex items-start gap-2 px-1 text-sm text-medium-emphasis">
             <v-icon
                 :icon="mdiInformationOutline"
                 size="18"

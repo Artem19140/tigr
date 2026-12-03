@@ -41,11 +41,11 @@ const cancel = async () => {
             <v-card class="overflow-hidden rounded-xl">
 
                 <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-gray-900">
+                    <div class="text-xl font-semibold text-high-emphasis">
                         Добавление сотрудника
                     </div>
 
-                    <div class="mt-1 text-sm text-gray-500">
+                    <div class="mt-1 text-sm text-medium-emphasis">
                         Заполните обязательные поля и сохраните сотрудника.
                     </div>
                 </v-card-text>
@@ -57,7 +57,7 @@ const cancel = async () => {
                         :loading="form.processing"
                     />
 
-                    <div class="mt-5 rounded-lg bg-gray-50 px-4 py-3 text-center text-sm leading-relaxed text-gray-500">
+                    <div class="mt-5 rounded-lg bg-gray-50 px-4 py-3 text-center text-sm leading-relaxed text-medium-emphasis">
                         Для установки пароля сотруднику перейдите на странице
                         входа по ссылке «Забыли пароль?».
                     </div>

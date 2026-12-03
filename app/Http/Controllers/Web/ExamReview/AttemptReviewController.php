@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Web\ExamReview;
 
-use App\Models\AttemptAnswer;
-use App\Modules\ExamReview\FinishManualReview;
 use App\Enums\TaskType;
 use App\Http\Resources\Attempt\AttemptReviewResource;
 use App\Models\Attempt;
+use App\Models\AttemptAnswer;
+use App\Modules\ExamReview\FinishManualReview;
 use App\Modules\ExamReview\RateAttemptAnswer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -25,22 +25,22 @@ use Spatie\RouteAttributes\Attributes\ScopeBindings;
 #[Authorize('attempts.employee-access', 'attempt')]
 #[Prefix('attempts')]
 class AttemptReviewController
-{ 
+{
     #[Get('{attempt}/review', 'attempts.review')]
     public function show(Attempt $attempt)
     {
         $attempt->load([
-            'taskVariants' => function (BelongsToMany $query) use($attempt){
-                $query->whereHas('task', function (Builder $q){
+            'taskVariants' => function (BelongsToMany $query) use ($attempt) {
+                $query->whereHas('task', function (Builder $q) {
                     $q->whereIn('type', TaskType::manualReviewTypes());
                 })
-                ->with([
-                    'answers',
-                    'task',
-                    'attemptAnswers' => function ($query) use ($attempt) {
-                        $query->where('attempt_id', $attempt->id);
-                    }
-                ]);
+                    ->with([
+                        'answers',
+                        'task',
+                        'attemptAnswers' => function ($query) use ($attempt) {
+                            $query->where('attempt_id', $attempt->id);
+                        },
+                    ]);
             },
         ]);
 
@@ -51,14 +51,14 @@ class AttemptReviewController
         return Inertia::render('ExamReview/AttemptReview', [
             'attempt' => new AttemptReviewResource($attempt),
             'finishUrl' => route('attempts.review.finish', [
-                'attempt' => $attempt
-            ],  false),
+                'attempt' => $attempt,
+            ], false),
             'backUrl' => route('exams.review', [
-                'exam' => $attempt->exam_id
-            ], false)
+                'exam' => $attempt->exam_id,
+            ], false),
         ]);
     }
-    
+
     #[Post('{attempt}/review/finish', 'attempts.review.finish')]
     public function finish(
         Attempt $attempt,
@@ -69,7 +69,7 @@ class AttemptReviewController
             ->execute($attempt);
 
         return redirect()->route('exams.review', [
-            'exam' => $attempt->exam
+            'exam' => $attempt->exam,
         ]);
     }
 
@@ -86,12 +86,12 @@ class AttemptReviewController
         ]);
 
         $attemptAnswer = $rateAttemptAnswer->execute(
-            $attemptAnswer, 
+            $attemptAnswer,
             $request->input('mark')
         );
-        
+
         Inertia::flash([
-            'status' => 'ok'
+            'status' => 'ok',
         ]);
 
         return back();

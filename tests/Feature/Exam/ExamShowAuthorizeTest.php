@@ -57,7 +57,7 @@ class ExamShowAuthorizeTest extends TestCase
         $allowedRoles = [
             EmployeeRole::Operator,
             EmployeeRole::Director,
-            EmployeeRole::PlatformAdmin
+            EmployeeRole::PlatformAdmin,
         ];
         foreach ($allowedRoles as $role) {
             $employee = Employee::factory()
@@ -75,7 +75,7 @@ class ExamShowAuthorizeTest extends TestCase
     {
         $allowedRoles = [
             EmployeeRole::CenterAdmin,
-            
+
         ];
         foreach ($allowedRoles as $role) {
             $employee = Employee::factory()

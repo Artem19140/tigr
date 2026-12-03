@@ -12,7 +12,9 @@ use Tests\TestCase;
 class FrdoGenerationTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -35,7 +37,7 @@ class FrdoGenerationTest extends TestCase
         Attempt::factory(5)
             ->checked()
             ->passed()->create([
-                'created_at' => Carbon::now()
+                'created_at' => Carbon::now(),
             ]);
 
         $response = $this->actingAs($this->actor)
@@ -57,7 +59,7 @@ class FrdoGenerationTest extends TestCase
             ->checked()
             ->failed()
             ->create([
-                'created_at' => Carbon::now()
+                'created_at' => Carbon::now(),
             ]);
 
         $response = $this->actingAs($this->actor)

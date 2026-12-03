@@ -13,7 +13,7 @@ class SingleInputTaskHandler implements AnswerHandlerInterface
         mixed $foreignNationalAnswer,
         AttemptAnswer $attemptAnswer
     ): string {
-        if(! $foreignNationalAnswer){
+        if (! $foreignNationalAnswer) {
             return '';
         }
         if (! \is_string($foreignNationalAnswer)) {
@@ -21,7 +21,7 @@ class SingleInputTaskHandler implements AnswerHandlerInterface
                 'attempt_answer_id' => $attemptAnswer->id,
                 'type' => TaskType::SingleInput,
                 'message' => 'Not valid format',
-                'answer' => $foreignNationalAnswer
+                'answer' => $foreignNationalAnswer,
             ]);
         }
 
@@ -32,7 +32,7 @@ class SingleInputTaskHandler implements AnswerHandlerInterface
         string $foreignNationalAnswer,
         TaskVariant $taskVariant
     ): int {
-        
+
         $etalonAnswers = $taskVariant->answers->pluck('content');
 
         $normalizedEtalonAnswers = $etalonAnswers->map(function ($item) {
@@ -67,7 +67,7 @@ class SingleInputTaskHandler implements AnswerHandlerInterface
 
         $attemptAnswer->update([
             'answer' => $answer,
-            'mark' => $mark
+            'mark' => $mark,
         ]);
     }
 }

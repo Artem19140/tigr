@@ -14,7 +14,7 @@ class ExamCodeVerifier
     {
         $code = $this->findCode($codeString);
         $enrollment = $code->enrollment;
-        
+
         $this->ensureNotCancelled($enrollment);
         $this->ensureExamInValidState($enrollment->exam);
         $this->ensureCodeNotExpired($code);
@@ -26,16 +26,16 @@ class ExamCodeVerifier
 
     protected function ensureExamInValidState(
         Exam $exam
-    ): void{
-        if($exam->isCancelled()){
+    ): void {
+        if ($exam->isCancelled()) {
             throw ValidationException::withMessages([
-                'code' => 'Экзамен отменен'
+                'code' => 'Экзамен отменен',
             ]);
         }
 
         if ($exam->begin_time->isFuture()) {
             throw ValidationException::withMessages([
-                'code' => 'Экзамен еще не начался'
+                'code' => 'Экзамен еще не начался',
             ]);
         }
     }
@@ -84,11 +84,11 @@ class ExamCodeVerifier
 
     protected function ensureNotCancelled(Enrollment $enrollment): void
     {
-        if($enrollment->isCancelled()){
+        if ($enrollment->isCancelled()) {
             Log::warning('Enrollment cancelled, but code is in use', [
                 'enrollment' => $enrollment->id,
             ]);
-            
+
             throw ValidationException::withMessages([
                 'code' => 'Запись отменена',
             ]);

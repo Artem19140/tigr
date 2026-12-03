@@ -37,11 +37,11 @@ const cancel = () => {
     >
         <v-card class="max-w-2xl m-auto">
             <v-card-text>
-                <div class="text-xl font-semibold text-gray-900">
+                <div class="text-xl font-semibold text-high-emphasis">
                     Аннулирование попытки
                 </div>
 
-                <div class="mt-1 text-sm text-gray-500">
+                <div class="mt-1 text-sm text-medium-emphasis">
                     Проверьте данные и подтвердите аннулирование.
                 </div>
             </v-card-text>
@@ -49,21 +49,21 @@ const cancel = () => {
             <v-card-text>
                 <div class="rounded-xl bg-gray-50 px-5 py-4 space-y-4">
                     <div>
-                        <div class="text-xs font-medium uppercase tracking-wide text-gray-500">
+                        <div class="text-xs font-medium uppercase tracking-wide text-medium-emphasis">
                             ФИО
                         </div>
 
-                        <div class="mt-1 text-sm font-medium text-gray-900">
+                        <div class="mt-1 text-sm font-medium text-high-emphasis">
                             {{ foreignNational.fullName }}
                         </div>
                     </div>
 
                     <div>
-                        <div class="text-xs font-medium uppercase tracking-wide text-gray-500">
+                        <div class="text-xs font-medium uppercase tracking-wide text-medium-emphasis">
                             Паспорт
                         </div>
 
-                        <div class="mt-1 text-sm font-medium text-gray-900">
+                        <div class="mt-1 text-sm font-medium text-high-emphasis">
                             {{ foreignNational.fullPassport }}
                         </div>
                     </div>

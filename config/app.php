@@ -123,14 +123,13 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
-
     /*
     |--------------------------------------------------------------------------
     | custom
     |--------------------------------------------------------------------------
     |
     | platform_admin entry data
-    | 
+    |
     */
     'platform_admin' => [
         'email' => env('PLATFORM_ADMIN_LOGIN'),

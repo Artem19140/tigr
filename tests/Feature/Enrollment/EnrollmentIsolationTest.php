@@ -12,6 +12,7 @@ use Tests\TestCase;
 class EnrollmentIsolationTest extends TestCase
 {
     use RefreshDatabase;
+
     public function test_enrollment_isolation(): void
     {
         $this->seed(RolesSeeder::class);

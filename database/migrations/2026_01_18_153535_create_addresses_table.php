@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('creator_id')
                 ->constrained('employees')
                 ->cascadeOnDelete();
-                
+
             $table->timestamps();
         });
     }

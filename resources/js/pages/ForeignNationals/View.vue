@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { DateFormatter } from '@/helpers/DateFormatter';
 import { ForeignNationalView } from '@/interfaces/ForeignNational';
-import countries from '@data/countries.json'
 import EnrollmentsList from './Components/EnrollmentsList.vue';
 import Documents from './Components/Documents.vue';
 import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
@@ -26,11 +25,6 @@ const props = defineProps<{
 defineOptions({
   	layout: [EmployeeLayout]
 })
-
-const getCountryTitle = (value:string | null) => {
-	const result = countries.find(item => item.value === value);
-	return result ? result.text : '-';
-}
 
 function formatPhoneNumber(cleaned: string | null) {
 	if (!cleaned || cleaned.length !== 10 || !/^\d+$/.test(cleaned)) {
@@ -96,15 +90,15 @@ onMounted(() => {
 
             <div class="flex items-start justify-between gap-6 max-sm:flex-col">
                 <div class="min-w-0">
-                    <h1 class="text-2xl font-semibold tracking-tight text-gray-900">
+                    <h1 class="text-2xl font-semibold tracking-tight text-high-emphasis">
                         {{ foreignNational.data.fullName }}
                     </h1>
 
-                    <div class="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-500">
+                    <div class="mt-1 flex flex-wrap items-center gap-2 text-sm text-medium-emphasis">
                         <span>ID {{ foreignNational.data.id }}</span>
                         <span class="text-gray-300">•</span>
                         <span>
-                            {{ getCountryTitle(foreignNational.data.citizenship ?? null) }}
+                            {{ foreignNational.data.citizenship }}
                         </span>
                     </div>
                 </div>
@@ -126,8 +120,8 @@ onMounted(() => {
                 </div>
             </div>
 
-            <v-card class="overflow-hidden rounded-xl">
-                <v-card-text class="px-6 py-2">
+            <v-card>
+                <v-card-text>
                     <div
                         v-for="(item, index) in personalData"
                         :key="item.label"
@@ -136,11 +130,11 @@ onMounted(() => {
                             'border-b border-gray-100': index !== personalData.length - 1
                         }"
                     >
-                        <div class="text-sm font-medium text-gray-500">
+                        <div class="text-sm font-medium text-medium-emphasis">
                             {{ item.label }}
                         </div>
 
-                        <div class="break-words text-sm font-medium text-gray-900">
+                        <div class="break-words text-sm font-medium text-high-emphasis">
                             {{ item.value || '—' }}
                         </div>
                     </div>
@@ -148,19 +142,10 @@ onMounted(() => {
             </v-card>
 
             <v-card
-                class="overflow-hidden rounded-xl"
+                title="Документы"
+                subtitle="Загруженные документы иностранного гражданина."
             >
-                <v-card-text class="px-6 pt-6">
-                    <div class="text-lg font-semibold text-gray-900">
-                        Документы
-                    </div>
-
-                    <div class="mt-1 text-sm text-gray-500">
-                        Загруженные документы иностранного гражданина.
-                    </div>
-                </v-card-text>
-
-                <v-card-text class="px-6 pb-6">
+                <v-card-text>
                     <Documents
                         :documents="foreignNational.data.documents"
                         :allowed-mimes="documentConstraints.mimes"
@@ -170,22 +155,10 @@ onMounted(() => {
             </v-card>
 
             <v-card
-                class="overflow-hidden rounded-xl"
+                :title="`Записи (${ foreignNational.data.enrollments.length })`"
+                subtitle="История записей на экзамены."
             >
-                <v-card-text class="px-6 pt-6">
-                    <div class="text-lg font-semibold text-gray-900">
-                        Записи
-                        <span class="font-normal text-gray-400">
-                            ({{ foreignNational.data.enrollments.length }})
-                        </span>
-                    </div>
-
-                    <div class="mt-1 text-sm text-gray-500">
-                        История записей на экзамены.
-                    </div>
-                </v-card-text>
-
-                <v-card-text class="px-6 pb-6">
+                <v-card-text>
                     <EnrollmentsList
                         :enrollments="foreignNational.data.enrollments"
                     />

@@ -83,7 +83,7 @@ class ForeignNationalFactory extends Factory
             'issued_by' => 'МВД '.fake()->numerify('####'),
 
             'issued_date' => fake()->dateTimeBetween('-10 years'),
-            
+
             'passport' => 'documents/passport.pdf',
             'passport_translate' => 'documents/passport.pdf',
 

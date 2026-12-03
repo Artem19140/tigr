@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Modules\Counter;
+
 use App\Enums\CounterKey;
 use App\Models\Counter;
 use App\Modules\Shared\CenterData;
@@ -11,33 +12,33 @@ class GroupNumberGenerator
 {
     public function execute(bool $rollback = false): int
     {
-        return DB::transaction(function () use( $rollback ) {
+        return DB::transaction(function () use ($rollback) {
             $groupNumber = Counter::findLockedOrFail(
                 CounterKey::Group
             );
 
-            if($groupNumber->notInitialized()){
+            if ($groupNumber->notInitialized()) {
                 $groupNumber->initialize();
                 $groupNumber->save();
 
-                if($rollback){
+                if ($rollback) {
                     return $this->rollback($groupNumber->value);
                 }
 
                 return $groupNumber->value;
             }
 
-            $this->shouldReset($groupNumber) 
-                ?  $groupNumber->reset() 
-                :  $groupNumber->incrementValue();
-            $groupNumber->save(); 
+            $this->shouldReset($groupNumber)
+                ? $groupNumber->reset()
+                : $groupNumber->incrementValue();
+            $groupNumber->save();
 
-            if($rollback){
+            if ($rollback) {
                 return $this->rollback($groupNumber->value);
             }
 
             return $groupNumber->value;
-            
+
         });
     }
 
@@ -58,6 +59,7 @@ class GroupNumberGenerator
     protected function rollback(int $value)
     {
         DB::rollBack();
+
         return $value;
     }
 }

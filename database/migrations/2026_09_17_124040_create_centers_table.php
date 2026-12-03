@@ -28,7 +28,7 @@ return new class extends Migration
 
             $table->boolean('has_migration_card')->default(false);
             $table->boolean('has_photo')->default(false);
-            
+
             $table->timestamps();
         });
     }

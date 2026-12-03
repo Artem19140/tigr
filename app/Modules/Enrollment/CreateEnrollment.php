@@ -3,12 +3,12 @@
 namespace App\Modules\Enrollment;
 
 use App\Enums\BusinessCode;
-use App\Modules\Counter\RegNumberGenerator;
 use App\Exceptions\BusinessException;
 use App\Models\Employee;
 use App\Models\Enrollment;
 use App\Models\Exam;
 use App\Models\ForeignNational;
+use App\Modules\Counter\RegNumberGenerator;
 use App\Modules\Shared\ExamSettings;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -45,7 +45,7 @@ final class CreateEnrollment
         Exam $exam,
         ForeignNational $foreignNational
     ): void {
-        if($exam->isCancelled()){
+        if ($exam->isCancelled()) {
             throw new BusinessException(
                 BusinessCode::ExamCancelled
             );
@@ -66,7 +66,7 @@ final class CreateEnrollment
             throw new BusinessException(
                 BusinessCode::EnrollmentWindowClosed,
                 [
-                    'min' => $closeBeforeMinutes
+                    'min' => $closeBeforeMinutes,
                 ]
             );
         }

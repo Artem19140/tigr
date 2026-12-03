@@ -23,7 +23,7 @@ return new class extends Migration
             $table->foreignId('employee_id')
                 ->constrained('employees')
                 ->cascadeOnDelete();
-                
+
             $table->foreignId('role_id')
                 ->constrained('roles')
                 ->cascadeOnDelete();

@@ -28,22 +28,22 @@ class RecoveryCodeController
     public function __construct(
         protected ExamCodeSaver $examCodeSaver,
         protected ActiveAttemptRules $rules
-    ){}
+    ) {}
 
     #[Get('{exam}/enrollments/{enrollment}/recovery-code', 'enrollments.show.recovery-codes')]
     #[ScopeBindings()]
     public function show(
         Exam $exam,
         Enrollment $enrollment
-    ): JsonResponse{
+    ): JsonResponse {
         $this->ensureAvailabilty($enrollment);
 
-        $recoveryCode = $enrollment->recoveryCode;  
+        $recoveryCode = $enrollment->recoveryCode;
 
-        if( ! $recoveryCode?->isValid() ){
+        if (! $recoveryCode?->isValid()) {
             $generationUrl = route('enrollments.recovery-codes', [
                 'exam' => $enrollment->exam_id,
-                'enrollment' => $enrollment
+                'enrollment' => $enrollment,
             ]);
 
             return response()->json([
@@ -54,7 +54,7 @@ class RecoveryCodeController
 
         return response()->json([
             'code' => $recoveryCode->code,
-            'generationUrl' => null
+            'generationUrl' => null,
         ]);
 
     }
@@ -68,20 +68,20 @@ class RecoveryCodeController
     ): JsonResponse {
 
         $request->validate([
-            'reason' => ['required', 'string']
+            'reason' => ['required', 'string'],
         ]);
 
         $this->ensureAvailabilty($enrollment);
 
-        $recoveryCode = $enrollment->recoveryCode;  
+        $recoveryCode = $enrollment->recoveryCode;
 
-        if( $recoveryCode?->isValid() ){
+        if ($recoveryCode?->isValid()) {
             return response()->json([
-                'code' => $recoveryCode->code
+                'code' => $recoveryCode->code,
             ]);
         }
- 
-        $newRecoveryCode = DB::transaction(function() use($enrollment, $request){
+
+        $newRecoveryCode = DB::transaction(function () use ($enrollment, $request) {
             $this->examCodeSaver->save(
                 $enrollment,
                 now()->addMinutes(ExamAccessCode::RECOVERY_CODE_TTL_MINUTES),
@@ -97,10 +97,10 @@ class RecoveryCodeController
         });
 
         return response()->json([
-            'code' => $newRecoveryCode->code
+            'code' => $newRecoveryCode->code,
         ]);
     }
-    
+
     protected function ensureAvailabilty(
         Enrollment $enrollment
     ): Attempt {
@@ -108,7 +108,7 @@ class RecoveryCodeController
 
         $result = $this->rules->check($attempt);
 
-        if($result->isNotAvailable()){
+        if ($result->isNotAvailable()) {
             throw new BusinessException(
                 $result->code()
             );

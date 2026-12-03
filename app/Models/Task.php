@@ -15,11 +15,11 @@ class Task extends Model
         'subblock_id',
         'order',
         'mark',
-        'review_mode'
+        'review_mode',
     ];
 
     protected $casts = [
-        'type' => TaskType::class
+        'type' => TaskType::class,
     ];
 
     public function variants(): HasMany
@@ -34,7 +34,7 @@ class Task extends Model
 
     public function autoReview(): bool
     {
-        if(! $this->review_mode){
+        if (! $this->review_mode) {
             return $this->type->autoReview();
         }
 

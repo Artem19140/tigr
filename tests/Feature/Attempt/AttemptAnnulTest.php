@@ -13,6 +13,7 @@ use Tests\TestCase;
 class AttemptAnnulTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
 
     protected function setUp(): void
@@ -45,14 +46,14 @@ class AttemptAnnulTest extends TestCase
 
         $attempt = Attempt::factory()
             ->create([
-                'exam_id' => $exam->id
+                'exam_id' => $exam->id,
             ]);
 
         $response = $this->actingAs($this->actor)
             ->delete(route('attempts.destroy', ['attempt' => $attempt]), [
                 'reason' => 'Есть',
             ]);
-            
+
         $attempt->refresh();
 
         $this->assertNotNull($attempt->finished_at);

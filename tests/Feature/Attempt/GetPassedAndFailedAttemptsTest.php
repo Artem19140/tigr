@@ -9,6 +9,7 @@ use Tests\TestCase;
 class GetPassedAndFailedAttemptsTest extends TestCase
 {
     use RefreshDatabase;
+
     public function test_success_passed_attempts(): void
     {
         Attempt::factory(2)
@@ -32,7 +33,7 @@ class GetPassedAndFailedAttemptsTest extends TestCase
             ->checked()
             ->failed()
             ->create();
-            
+
         Attempt::factory()
             ->passed()
             ->annulled()
@@ -44,6 +45,4 @@ class GetPassedAndFailedAttemptsTest extends TestCase
 
         $this->assertCount(3, $attempts);
     }
-
-
 }

@@ -23,8 +23,8 @@ class MinistryEducationReportGenerator
         event(new ReportGenerated(ReportType::MinEducation, [
             'period' => [
                 'from' => $dateFrom->format('d.m.Y'),
-                'to' => $dateTo->format('d.m.Y')
-            ]
+                'to' => $dateTo->format('d.m.Y'),
+            ],
         ]));
     }
 

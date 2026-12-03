@@ -20,7 +20,7 @@ class ExamType extends Model
         'need_human_review',
         'min_mark',
         'protocol_name',
-        'amount_in_words'
+        'amount_in_words',
     ];
 
     protected $casts = [
@@ -42,7 +42,7 @@ class ExamType extends Model
     public static function cached()
     {
         return Cache::rememberForever('exam_types', function () {
-            return self::all();
+            return self::select(['id', 'name'])->get();
         });
     }
 }

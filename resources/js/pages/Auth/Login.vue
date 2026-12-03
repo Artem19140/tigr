@@ -4,14 +4,15 @@ import EmployeeEntryForm from './Components/EmployeeEntryForm.vue';
 import ForeignNationalEntryForm from './Components/ForeignNationalEntryForm.vue';
 import { Head } from '@inertiajs/vue3';
 import { mdiAccount, mdiAccountOutline, mdiChevronUp } from '@mdi/js'
-import AppLogo from '@/components/UI/AppLogo/AppLogo.vue';
+import { HttpUrl } from '@/interfaces/Interfaces.js';
 
 const isForeignNationalEntry = ref<boolean>(true)
 
 const props = defineProps<{
     loginUrl: string,
     codesVerificationUrl: string,
-    codesLength: number
+    codesLength: number,
+    forgotPassword: HttpUrl
 }>()
 </script>
 
@@ -21,29 +22,28 @@ const props = defineProps<{
     </Head>
     
     <v-container class="min-h-screen d-flex align-center justify-center">
-    <div class="w-100 max-w-md mx-auto">
-        <v-card>
-            <v-card-text>
-                <div class="d-flex justify-center align-center mb-5">
-                    <AppLogo max-width="150" />
-                </div>
-            </v-card-text>
+        <div class="w-100 max-w-md mx-auto">
+            <v-card>
+                <v-card-text>
+                    <h1 class="text-center font-semibold text-xl">Вход</h1>
+                </v-card-text>
 
-            <v-card-text>
-                <ForeignNationalEntryForm
-                    v-if="isForeignNationalEntry"
-                    :codesLength="codesLength"
-                    :url="codesVerificationUrl"
-                />
+                <v-card-text>
+                    <ForeignNationalEntryForm
+                        v-if="isForeignNationalEntry"
+                        :codesLength="codesLength"
+                        :url="codesVerificationUrl"
+                    />
 
-                <EmployeeEntryForm
-                    v-else
-                    :url="loginUrl"
-                />
-            </v-card-text>
-        </v-card>
-    </div>
-</v-container>
+                    <EmployeeEntryForm
+                        v-else
+                        :url="loginUrl"
+                        :forgot-password="forgotPassword"
+                    />
+                </v-card-text>
+            </v-card>
+        </div>
+    </v-container>
 
     <div class="fixed bottom-5 left-1/2 z-20 -translate-x-1/2">
         <v-menu

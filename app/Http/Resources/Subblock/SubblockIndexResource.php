@@ -19,7 +19,7 @@ class SubblockIndexResource extends JsonResource
             'id' => $this->id,
             'name' => $this->resource->name,
             'minMark' => $this->resource->min_mark,
-            'tasks' => TaskResource::collection($this->whenLoaded('tasks'))
+            'tasks' => TaskResource::collection($this->whenLoaded('tasks')),
         ];
     }
 }

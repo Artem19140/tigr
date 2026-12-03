@@ -8,20 +8,19 @@ final readonly class RuleResult
 {
     protected function __construct(
         public bool $available,
-        protected BusinessCode | null $code = null,
+        protected ?BusinessCode $code = null,
         protected array $params = []
-    ){}
+    ) {}
 
-    public static function success():self
+    public static function success(): self
     {
         return new self(true);
     }
 
     public static function fail(
-        BusinessCode | string $code,
+        BusinessCode|string $code,
         array $params = []
-    ):self
-    {
+    ): self {
         return new self(
             false,
             $code,
@@ -31,16 +30,15 @@ final readonly class RuleResult
 
     public function message(): ?string
     {
-        return app(CodeTranslator::class)->translate($this->code, $this->params); 
+        return app(CodeTranslator::class)->translate($this->code, $this->params);
     }
 
-    public function code(): BusinessCode | null
-    {        
+    public function code(): ?BusinessCode
+    {
         return $this->code;
     }
-    
 
-    public function isNotAvailable():bool
+    public function isNotAvailable(): bool
     {
         return ! $this->available;
     }
@@ -50,7 +48,7 @@ final readonly class RuleResult
         return [
             'available' => $this->available,
             'code' => $this->code,
-            'reason' => $this->message()
+            'reason' => $this->message(),
         ];
     }
 }

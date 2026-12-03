@@ -30,13 +30,13 @@ return [
 
         Permission::ExamsList->value,
 
-        Permission::ReportsFrdo->value
+        Permission::ReportsFrdo->value,
     ],
 
     EmployeeRole::Examiner->value => [
         Permission::ExamsView->value,
         Permission::ExamsViewAny->value,
-        
+
         Permission::AttemptsEmployeeAccess->value,
 
         Permission::ExamsList->value,
@@ -72,7 +72,7 @@ return [
 
         Permission::CentersEdit->value,
         Permission::CentersView->value,
-        Permission::CountersUpdate->value
+        Permission::CountersUpdate->value,
     ],
 
     EmployeeRole::CenterAdmin->value => [
@@ -89,5 +89,5 @@ return [
         // Permission::CentersEdit->value,
         // Permission::CentersView->value,
         // Permission::CountersUpdate->value
-    ]
+    ],
 ];

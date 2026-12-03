@@ -15,10 +15,10 @@ use Illuminate\Database\Eloquent\Collection;
 class ExamProtocolGenerator
 {
     public function execute(Exam $exam)
-    {   
+    {
         $exam->load([
             'type',
-            'address'
+            'address',
         ]);
 
         $annulledAttempts = $this->getAnnulledAttempts($exam);
@@ -28,14 +28,14 @@ class ExamProtocolGenerator
 
         $pdf = Pdf::loadView(ExamDocument::Protocol->templatePath(), [
             'exam' => $exam,
-            'center' => new CenterData(),
+            'center' => new CenterData,
             'annulledAttempts' => $annulledAttempts,
             'beginTimeReal' => $beginTimeReal,
             'endTimeReal' => $endTimeReal,
-            'enrollmentsWithRecoveryCodes' => $enrollmentsWithRecoveryCodes
+            'enrollmentsWithRecoveryCodes' => $enrollmentsWithRecoveryCodes,
         ]);
-        
-        event(new ExamDocumentGenerated($exam, ExamDocument::Protocol,[
+
+        event(new ExamDocumentGenerated($exam, ExamDocument::Protocol, [
             'annulled_attempts_count' => $annulledAttempts->count(),
             'begin_time_real' => $beginTimeReal?->format('H:i'),
             'end_time_real' => $endTimeReal?->format('H:i'),
@@ -72,11 +72,10 @@ class ExamProtocolGenerator
     protected function getEnrollmentsWithRecoveryCodes(
         Exam $exam
     ): Collection {
-        return Enrollment::query()  
+        return Enrollment::query()
             ->with(['recoveryCodes', 'foreignNational'])
             ->where('exam_id', $exam->id)
             ->has('recoveryCodes')
             ->get();
     }
-    
 }

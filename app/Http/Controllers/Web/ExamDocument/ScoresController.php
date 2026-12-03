@@ -45,7 +45,7 @@ class ScoresController
             'rows' => $build['rows'],
             'headers' => $build['headers'],
             'exam' => $exam,
-            'center' => new CenterData(),
+            'center' => new CenterData,
         ])
             ->setPaper('a4', 'landscape')
             ->stream(ExamDocument::Scores->fileName(
@@ -76,7 +76,7 @@ class ScoresController
         return [
             'enrollments',
             'attempts',
-            'enrollments as enrollments_with_no_attempts_exists' => function($query){
+            'enrollments as enrollments_with_no_attempts_exists' => function ($query) {
                 return $query->whereDoesntHave('attempt');
             },
             'attempts as active_attempts_exists' => function ($query) {
@@ -84,16 +84,16 @@ class ScoresController
             },
             'attempts as unreviewed_attempts_exists' => function ($query) {
                 return $query->unreviewed();
-            }
+            },
         ];
     }
 
     protected function ensureGenerationAvailable(
         Exam $exam
-    ):void {
+    ): void {
         $result = $this->examDocumentRules->results($exam);
-        
-        if($result->isNotAvailable()){
+
+        if ($result->isNotAvailable()) {
             throw new BusinessException($result->code());
         }
     }

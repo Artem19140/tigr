@@ -10,19 +10,18 @@ use Illuminate\Support\Facades\DB;
 
 class SessionNumberGenerator
 {
-
-    public function execute(bool $rollback = false):int
+    public function execute(bool $rollback = false): int
     {
-        return DB::transaction(function () use( $rollback ) {
+        return DB::transaction(function () use ($rollback) {
             $sessionCounter = Counter::findLockedOrFail(
                 CounterKey::Session,
             );
 
-            if($sessionCounter->notInitialized()){ 
+            if ($sessionCounter->notInitialized()) {
                 $sessionCounter->initialize();
                 $sessionCounter->save();
 
-                if($rollback){
+                if ($rollback) {
                     return $this->rollback($sessionCounter->value);
                 }
 
@@ -30,12 +29,12 @@ class SessionNumberGenerator
             }
 
             $this->shouldReset($sessionCounter)
-                ?   $sessionCounter->reset()
-                :   $this->incrementIfNeeded($sessionCounter);
-                
+                ? $sessionCounter->reset()
+                : $this->incrementIfNeeded($sessionCounter);
+
             $sessionCounter->save();
 
-            if($rollback){
+            if ($rollback) {
                 return $this->rollback($sessionCounter->value);
             }
 
@@ -61,8 +60,8 @@ class SessionNumberGenerator
             ->setTimezone($timeZone)
             ->toDateString();
 
-        if($today === $counterUpdatedDay){
-            return ;
+        if ($today === $counterUpdatedDay) {
+            return;
         }
 
         $counter->incrementValue();
@@ -71,6 +70,7 @@ class SessionNumberGenerator
     protected function rollback(int $value)
     {
         DB::rollBack();
+
         return $value;
     }
 }

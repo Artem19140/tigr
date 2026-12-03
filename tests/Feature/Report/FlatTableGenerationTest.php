@@ -12,7 +12,9 @@ use Tests\TestCase;
 class FlatTableGenerationTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -36,9 +38,9 @@ class FlatTableGenerationTest extends TestCase
             ->checked()
             ->passed()
             ->create([
-                'created_at' => Carbon::now()
+                'created_at' => Carbon::now(),
             ]);
-            
+
         $response = $this->actingAs($this->actor)
             ->get(route('reports.flat-table.download', [
                 'dateFrom' => Carbon::now()->subDay()->format('Y-m-d'),

@@ -62,7 +62,7 @@ const clear = () => {
         >
             <v-list-item class="px-0 py-3">
                 <template #prepend>
-                    <div class="mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500">
+                    <div class="mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-medium-emphasis">
                         <v-icon
                             :icon="mdiFileDocumentOutline"
                             size="20"
@@ -70,11 +70,11 @@ const clear = () => {
                     </div>
                 </template>
 
-                <v-list-item-title class="text-sm font-medium text-gray-900">
+                <v-list-item-title class="text-sm font-medium text-high-emphasis">
                     {{ getLabel(doc.type) }}
                 </v-list-item-title>
 
-                <v-list-item-subtitle class="mt-0.5 text-xs text-gray-500">
+                <v-list-item-subtitle class="mt-0.5 text-xs text-medium-emphasis">
                     {{ doc.updatedAt }}
                 </v-list-item-subtitle>
 
@@ -98,15 +98,15 @@ const clear = () => {
                 v-if="updatedId === doc.id"
                 class="mb-3 rounded-xl border border-gray-200 bg-gray-50 p-4"
             >
-                <div class="mb-3 text-sm font-medium text-gray-700">
+                <div class="mb-3 text-sm font-medium text-medium-emphasis">
                     Заменить документ
                 </div>
 
-                <div class="rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-500">
+                <div class="rounded-lg bg-gray-50 px-4 py-3 text-sm text-medium-emphasis">
                     Допустимы файлы формата
-                    <span class="font-medium text-gray-700">{{ allowedMimes?.join().toUpperCase() }}</span>.
+                    <span class="font-medium text-medium-emphasis">{{ allowedMimes?.join().toUpperCase() }}</span>.
                     Максимальный размер —
-                    <span class="font-medium text-gray-700">{{ maxSizeMb }} MB</span>.
+                    <span class="font-medium text-medium-emphasis">{{ maxSizeMb }} MB</span>.
                 </div>
 
                 <v-file-upload

@@ -11,7 +11,9 @@ use Tests\TestCase;
 class EmployeeDeleteTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected Employee $activeEmployee;
 
     protected function setUp(): void

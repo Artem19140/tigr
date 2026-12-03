@@ -6,11 +6,11 @@ use App\Enums\TaskType;
 use App\Exceptions\BusinessException;
 use App\Http\Resources\Attempt\AttemptResource;
 use App\Models\Attempt;
+use App\Modules\ExamConduct\AttemptSpeakingRules;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Http\RedirectResponse;
-use App\Modules\ExamConduct\AttemptSpeakingRules;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Inertia\Inertia;
@@ -25,7 +25,7 @@ class SpeakingController
 {
     public function __construct(
         protected AttemptSpeakingRules $attemptSpeakingRules
-    ){}
+    ) {}
 
     #[Get('{attempt}/speaking', 'attempts.speaking.show')]
     public function show(
@@ -33,42 +33,42 @@ class SpeakingController
     ) {
         $result = $this->attemptSpeakingRules->get($attempt);
 
-        if($result->isNotAvailable()){
+        if ($result->isNotAvailable()) {
             throw new BusinessException($result->code());
         }
 
-        if($attempt->speaking_started_at === null){
-           
+        if ($attempt->speaking_started_at === null) {
+
             return Inertia::render('ExamConduct/SpeakingStart', [
                 'backUrl' => route('exams.conduct', [
-                    'exam' => $attempt->exam_id
+                    'exam' => $attempt->exam_id,
                 ], false),
                 'startUrl' => route('attempts.speaking.start', [
-                    'attempt' => $attempt
+                    'attempt' => $attempt,
                 ], false),
-                'foreignNationalName' => $attempt->foreignNational->fullName
+                'foreignNationalName' => $attempt->foreignNational->fullName,
             ]);
         }
 
         $attemptWithSpeaking = $this->loadSpeaking($attempt);
 
-        if($attempt->speaking_finished_at !== null){
+        if ($attempt->speaking_finished_at !== null) {
             return Inertia::render('ExamConduct/SpeakingReview', [
                 'attempt' => new AttemptResource($attemptWithSpeaking),
                 'backUrl' => route('exams.conduct', [
-                    'exam' => $attempt->exam_id
-                ], false)
+                    'exam' => $attempt->exam_id,
+                ], false),
             ]);
         }
 
         return Inertia::render('ExamConduct/Speaking', [
             'attempt' => new AttemptResource($attemptWithSpeaking),
             'backUrl' => route('exams.conduct', [
-                'exam' => $attempt->exam_id
+                'exam' => $attempt->exam_id,
             ], false),
             'finishUrl' => route('attempts.speaking.finish', [
-                'attempt' => $attempt
-            ], false)
+                'attempt' => $attempt,
+            ], false),
         ]);
     }
 
@@ -77,16 +77,16 @@ class SpeakingController
     {
         $result = $this->attemptSpeakingRules->start($attempt);
 
-        if($result->isNotAvailable()){
+        if ($result->isNotAvailable()) {
             throw new BusinessException($result->code());
         }
-        
+
         $attempt->update([
-            'speaking_started_at' => Carbon::now()
+            'speaking_started_at' => Carbon::now(),
         ]);
 
         return redirect()->route('attempts.speaking.show', [
-            'attempt' => $attempt
+            'attempt' => $attempt,
         ]);
 
     }
@@ -96,16 +96,16 @@ class SpeakingController
     {
         $result = $this->attemptSpeakingRules->finish($attempt);
 
-        if($result->isNotAvailable()){
+        if ($result->isNotAvailable()) {
             throw new BusinessException($result->code());
         }
-        
+
         $attempt->update([
-            'speaking_finished_at' => Carbon::now()
+            'speaking_finished_at' => Carbon::now(),
         ]);
 
         return redirect()->route('attempts.speaking.show', [
-            'attempt' => $attempt
+            'attempt' => $attempt,
         ]);
     }
 

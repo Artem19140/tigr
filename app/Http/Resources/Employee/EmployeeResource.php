@@ -22,7 +22,7 @@ class EmployeeResource extends JsonResource
             'name' => $this->resource->name,
             'email' => $this->resource->email,
             'roles' => $this->whenLoaded('roles', fn () => $this->roles->pluck('id')),
-            'isActive' => $this->resource->is_active
+            'isActive' => $this->resource->is_active,
         ];
     }
 }

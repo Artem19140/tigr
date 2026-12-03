@@ -8,27 +8,27 @@ use App\Modules\Shared\RuleResult;
 
 class ActiveAttemptRules
 {
-    public function check(?Attempt $attempt): RuleResult 
+    public function check(?Attempt $attempt): RuleResult
     {
-        if( ! $attempt ){
+        if (! $attempt) {
             return RuleResult::fail(
                 BusinessCode::AttemptsNotExists
             );
-        }   
+        }
 
-        if( $attempt->isAnnulled() ){
+        if ($attempt->isAnnulled()) {
             return RuleResult::fail(
                 BusinessCode::AttemptAnnulled
             );
         }
 
-        if( $attempt->isFinished() ){
+        if ($attempt->isFinished()) {
             return RuleResult::fail(
                 BusinessCode::AttemptAlreadyFinished
             );
         }
 
-        if( $attempt->isExpired() ){
+        if ($attempt->isExpired()) {
             return RuleResult::fail(
                 BusinessCode::AttemptExpired
             );
@@ -36,5 +36,4 @@ class ActiveAttemptRules
 
         return RuleResult::success();
     }
-    
 }

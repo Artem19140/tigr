@@ -17,23 +17,22 @@ class VerifyCodeController
             $request->validated('code')
         );
 
-        if($enrollment->attempt?->isActive()){
+        if ($enrollment->attempt?->isActive()) {
             Auth::guard('foreignNationals')
                 ->login($enrollment->foreignNational);
-                
+
             $enrollment->recoveryCode
                 ->makeUsed();
 
             return redirect()->route('attempts.show', [
-                'attempt' => $enrollment->attempt->id
+                'attempt' => $enrollment->attempt->id,
             ]);
         }
 
         session([
-            'enrollment_id' => $enrollment->id
+            'enrollment_id' => $enrollment->id,
         ]);
 
         return redirect()->route('exams-sessions.confirmation.show');
     }
-    
 }

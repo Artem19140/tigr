@@ -11,7 +11,8 @@ class VnzhSeeder extends Seeder
 {
     public function __construct(
         protected ExamTypeSeeder $seeder
-    ){}
+    ) {}
+
     protected string $path = 'resources/data/VNZH/';
 
     public function run(): void
@@ -116,7 +117,7 @@ class VnzhSeeder extends Seeder
                     'description' => 'Прослушайте диалог и дополните предложение в соответствии с информацией в тексте.',
                     'mark' => 1,
                     'variants' => json_decode(file_get_contents(base_path($path.'task6.json')), true),
-                    'review_mode' => 'manual'
+                    'review_mode' => 'manual',
                 ],
                 [
                     'type' => TaskType::SingleChoice,
@@ -201,7 +202,7 @@ class VnzhSeeder extends Seeder
                     'type' => TaskType::MultyInput,
                     'description' => 'Дайте развернутый ответ. Заполните анкету.',
                     'mark' => 2,
-                    'variants' => json_decode(file_get_contents(base_path($this->path.'task18.json')), true)
+                    'variants' => json_decode(file_get_contents(base_path($this->path.'task18.json')), true),
                 ],
                 [
                     'type' => TaskType::Essay,

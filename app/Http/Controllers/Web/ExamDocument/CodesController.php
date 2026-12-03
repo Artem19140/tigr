@@ -25,7 +25,7 @@ class CodesController
     public function __construct(
         protected ExamDocumentRules $examDocumentRules
     ) {}
-    
+
     #[Get('codes', 'exams.documents.codes')]
     public function generate(
         Exam $exam,
@@ -36,13 +36,13 @@ class CodesController
         $this->ensureGenerationAvailable($exam);
 
         $pdf = $examCodesGenerator->execute($exam);
-        
+
         return $pdf->stream(ExamDocument::Codes->fileName(
             $exam->shortName(),
             $exam->beginTimeLocal()
         ));
     }
-    
+
     #[Get('codes/availability', 'exams.documents.codes.availability')]
     public function availability(Exam $exam): JsonResponse
     {
@@ -59,10 +59,10 @@ class CodesController
 
     protected function ensureGenerationAvailable(
         Exam $exam
-    ):void {
+    ): void {
         $result = $this->examDocumentRules->codes($exam);
-        
-        if($result->isNotAvailable()){
+
+        if ($result->isNotAvailable()) {
             throw new BusinessException($result->code());
         }
     }

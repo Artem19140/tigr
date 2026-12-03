@@ -2,11 +2,10 @@
 
 namespace App\Modules\ExamConduct;
 
-use App\Modules\ExamReview\FinilizeAttemptReview;
-use App\Modules\ExamConduct\AttemptAnnullRules;
 use App\Exceptions\BusinessException;
 use App\Models\Attempt;
 use App\Models\Employee;
+use App\Modules\ExamReview\FinilizeAttemptReview;
 use Illuminate\Support\Facades\DB;
 
 class AnnulAttempt
@@ -25,7 +24,7 @@ class AnnulAttempt
 
             $result = $this->attemptAnnullRules->check($attempt);
 
-            if(! $result->available){
+            if (! $result->available) {
                 throw new BusinessException($result->code());
             }
 
@@ -40,7 +39,7 @@ class AnnulAttempt
         if ($attempt->isFinished()) {
             return;
         }
-        
+
         $attempt->finish();
 
         if ($attempt->canBeAutomaticallyFinalized()) {

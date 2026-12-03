@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Counter;
 
-use App\Modules\Counter\RegNumberGenerator;
 use App\Enums\CounterKey;
 use App\Models\Counter;
+use App\Modules\Counter\RegNumberGenerator;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -12,6 +12,7 @@ use Tests\TestCase;
 class RegNumberGeneratorTest extends TestCase
 {
     use RefreshDatabase;
+
     protected RegNumberGenerator $generator;
 
     protected function setUp(): void
@@ -24,7 +25,7 @@ class RegNumberGeneratorTest extends TestCase
 
         Counter::create([
             'key' => CounterKey::RegNum,
-            'value' => CounterKey::RegNum->defaultValue()
+            'value' => CounterKey::RegNum->defaultValue(),
         ]);
     }
 
@@ -54,5 +55,4 @@ class RegNumberGeneratorTest extends TestCase
         $this->assertEquals($regNumber, CounterKey::RegNum->defaultValue());
 
     }
-
 }

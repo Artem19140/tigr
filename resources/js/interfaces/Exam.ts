@@ -36,12 +36,13 @@ export interface ExamEdit{
 
 export interface ExamIndex{
     id: number,
-    name: string,
     shortName: string,
     beginTime: string,
     status: string
     enrollmentsCount: number,
-    show: HttpUrl
+    show: HttpUrl,
+    capacity: number,
+    isCancelled: boolean
 }
 
 export interface ExamType{
@@ -74,10 +75,10 @@ export interface ExamForm{
 
 export interface ExamFilters  {
     dateFrom?: string ,
-    cancelled?: boolean,
     examTypeId?: number,
     dateTo?: string,
-    id?:number 
+    id?:number,
+    dateOption? : string
 }
 
 export interface ExamConduct  {

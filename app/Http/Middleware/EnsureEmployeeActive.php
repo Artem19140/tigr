@@ -17,20 +17,23 @@ class EnsureEmployeeActive
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->user()) {
+        $actor = $request->user();
+
+        if (! $actor) {
             return $next($request);
         }
 
-        if($request->user() instanceof ForeignNational){
-            return $next($request);
-        }
-        
-        if($request->user()->isPlatformAdmin()){
+        if ($actor instanceof ForeignNational) {
             return $next($request);
         }
 
-        if (! $request->user()->isActive()) {
+        if ($actor->isPlatformAdmin()) {
+            return $next($request);
+        }
+
+        if (! $actor->isActive()) {
             Auth::guard('web')->logout();
+
             return to_route('login');
         }
 

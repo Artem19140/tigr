@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Attempt\AttemptAnswer;
 
-use App\Modules\ExamReview\RateAttemptAnswer;
 use App\Enums\TaskType;
 use App\Models\Attempt;
 use App\Models\AttemptAnswer;
 use App\Models\Task;
 use App\Models\TaskVariant;
+use App\Modules\ExamReview\RateAttemptAnswer;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;

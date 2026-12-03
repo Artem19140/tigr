@@ -5,7 +5,6 @@ namespace App\Policies;
 use App\Enums\Permission;
 use App\Models\Employee;
 use App\Models\ForeignNationalDocument;
-use Illuminate\Auth\Access\Response;
 
 class ForeignNationalDocumentPolicy
 {
@@ -17,20 +16,18 @@ class ForeignNationalDocumentPolicy
     }
 
     public function view(
-        Employee $employee, 
+        Employee $employee,
         ForeignNationalDocument $foreignNationalDocument
-    ): bool
-    {
+    ): bool {
         return $employee->hasPermission(
             Permission::ForeignNationalsDocumentsView
         );
     }
 
     public function update(
-        Employee $employee, 
+        Employee $employee,
         ForeignNationalDocument $foreignNationalDocument
-    ): bool
-    {
+    ): bool {
         return $employee->hasPermission(
             Permission::ForeignNationalsDocumentsUpdate
         );

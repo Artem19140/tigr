@@ -3,17 +3,17 @@
 namespace App\Http\Controllers\Web\CenterManagement;
 
 use App\Enums\BusinessCode;
-use App\Http\Resources\Employee\EmployeeIndexResource;
-use App\Http\Resources\Employee\EmployeeResource;
-use App\Modules\Employee\CreateEmployee;
-use App\Modules\Employee\UpdateEmployee;
 use App\Enums\EmployeeRole;
 use App\Exceptions\BusinessException;
 use App\Http\Requests\Employee\EmployeePostRequest;
 use App\Http\Requests\Employee\EmployeeUpdateRequest;
+use App\Http\Resources\Employee\EmployeeIndexResource;
+use App\Http\Resources\Employee\EmployeeResource;
 use App\Http\Resources\Role\RoleResource;
 use App\Models\Employee;
 use App\Models\Role;
+use App\Modules\Employee\CreateEmployee;
+use App\Modules\Employee\UpdateEmployee;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,6 +22,7 @@ use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Delete;
 use Spatie\RouteAttributes\Attributes\Get;
 use Spatie\RouteAttributes\Attributes\Post;
@@ -37,7 +38,7 @@ class EmployeeController
     #[Authorize('viewAny', Employee::class)]
     public function index(
         Request $request
-    ): \Inertia\Response {
+    ): Response {
         $employees = Employee::query()
             ->with('roles')
             ->whereDoesntHave('roles', function (Builder $q) {
@@ -57,10 +58,12 @@ class EmployeeController
 
     #[Get('employees/create', 'employees.create')]
     #[Authorize('create', Employee::class)]
-    public function create() {
+    public function create()
+    {
         Gate::authorize('create', Employee::class);
+
         return Inertia::render('CenterManage/EmployeeCreate', [
-            'backUrl' => route('employees.index',[], false),
+            'backUrl' => route('employees.index', [], false),
             'storeUrl' => route('employees.store'),
         ]);
     }
@@ -72,7 +75,7 @@ class EmployeeController
         CreateEmployee $createEmployee
     ): RedirectResponse {
         Gate::authorize('create', Employee::class);
-        
+
         $createEmployee->execute(
             $request->toDto(),
             $request->user()
@@ -83,18 +86,20 @@ class EmployeeController
 
     #[Get('employees/{employee}/edit', 'employees.edit')]
     #[Authorize('update', 'employee')]
-    public function edit(Employee $employee) {
+    public function edit(Employee $employee)
+    {
         Gate::authorize('update', $employee);
         $employee->load('roles');
+
         return Inertia::render('CenterManage/EmployeeEdit', [
-            'backUrl' => route('employees.index',[], false),
+            'backUrl' => route('employees.index', [], false),
             'employee' => new EmployeeResource($employee),
             'updateUrl' => route('employees.update', [
-                'employee' => $employee
-            ])
+                'employee' => $employee,
+            ]),
         ]);
     }
-    
+
     #[Put('employees/{employee}', 'employees.update')]
     #[Authorize('update', 'employee')]
     public function update(
@@ -104,7 +109,7 @@ class EmployeeController
     ): RedirectResponse {
         Gate::authorize('update', $employee);
         $updateEmployee->execute(
-            $request->toDto(), 
+            $request->toDto(),
             $request->user(),
             $employee);
 
@@ -115,7 +120,7 @@ class EmployeeController
     #[Authorize('delete', 'employee')]
     public function destroy(
         Employee $employee
-    ) : RedirectResponse {
+    ): RedirectResponse {
         if (! $employee->isActive()) {
             throw new BusinessException(
                 BusinessCode::EmployeeAlreadyFired
@@ -123,7 +128,7 @@ class EmployeeController
         }
 
         $employee->update([
-            'is_active' => false
+            'is_active' => false,
         ]);
 
         return redirect()->route('employees.index');

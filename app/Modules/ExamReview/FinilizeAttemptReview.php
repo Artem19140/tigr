@@ -2,8 +2,8 @@
 
 namespace App\Modules\ExamReview;
 
-use App\Modules\ExamSession\CheckPassingThresholds;
 use App\Models\Attempt;
+use App\Modules\ExamSession\CheckPassingThresholds;
 
 class FinilizeAttemptReview
 {
@@ -16,12 +16,12 @@ class FinilizeAttemptReview
         $attempt->total_mark = $attempt->attemptAnswers()->sum('mark');
 
         $attempt->loadMissing([
-            'attemptAnswers.taskVariant.task.subblock', 
-            'exam.type.blocks.subblocks'
+            'attemptAnswers.taskVariant.task.subblock',
+            'exam.type.blocks.subblocks',
         ]);
 
         $attempt->is_passed = $this->checkPassingThresholds->execute($attempt);
-        
+
         $attempt->markAsChecked();
         $attempt->save();
 

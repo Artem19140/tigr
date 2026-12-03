@@ -54,11 +54,11 @@ const props = defineProps<{
         <div class="mx-auto max-w-4xl space-y-6">
 
             <header class="mb-8">
-                <h1 class="text-2xl font-semibold tracking-tight text-gray-900">
+                <h1 class="text-2xl font-semibold tracking-tight text-high-emphasis">
                     {{ props.type.data.name }}
                 </h1>
 
-                <p class="mt-1 text-sm text-gray-500">
+                <p class="mt-1 text-sm text-medium-emphasis">
                     Учебные блоки и задания
                 </p>
             </header>
@@ -81,13 +81,13 @@ const props = defineProps<{
                     </div>
 
                     <div class="min-w-0 flex-1">
-                        <h2 class="break-words text-base font-semibold text-gray-900">
+                        <h2 class="break-words text-base font-semibold text-high-emphasis">
                             {{ block.name }}
                         </h2>
 
-                        <p class="mt-1 text-sm text-gray-500">
+                        <p class="mt-1 text-sm text-medium-emphasis">
                             Минимальная оценка:
-                            <span class="font-medium text-gray-700">
+                            <span class="font-medium text-medium-emphasis">
                                 {{ block.minMark }} баллов
                             </span>
                         </p>
@@ -132,7 +132,7 @@ const props = defineProps<{
 
                                         <p
                                             v-if="subblock.minMark !== null"
-                                            class="mt-1 text-xs text-gray-500"
+                                            class="mt-1 text-xs text-medium-emphasis"
                                         >
                                             Минимальная оценка:
                                             {{ subblock.minMark }} баллов
@@ -140,7 +140,7 @@ const props = defineProps<{
                                     </div>
 
                                     <span
-                                        class="shrink-0 rounded-md bg-white px-2 py-1 text-xs text-gray-500 ring-1 ring-gray-200"
+                                        class="shrink-0 rounded-md bg-white px-2 py-1 text-xs text-medium-emphasis ring-1 ring-gray-200"
                                     >
                                         {{ subblock.tasks.length }}
                                     </span>
@@ -164,13 +164,13 @@ const props = defineProps<{
                                         />
 
                                         <div class="min-w-0 flex-1">
-                                            <p class="text-sm font-medium text-gray-700 transition-colors group-hover:text-gray-900">
+                                            <p class="text-sm font-medium text-medium-emphasis transition-colors group-hover:text-high-emphasis">
                                                 Задание {{ task.order }}
                                             </p>
 
                                             <p
                                                 v-if="task.description || task.postscriptum"
-                                                class="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-500"
+                                                class="mt-1 line-clamp-2 text-xs leading-relaxed text-medium-emphasis"
                                             >
                                                 {{ task.description || task.postscriptum }}
                                             </p>
@@ -214,11 +214,11 @@ const props = defineProps<{
                     color="grey-lighten-1"
                 />
 
-                <p class="mt-3 text-sm font-medium text-gray-700">
+                <p class="mt-3 text-sm font-medium text-medium-emphasis">
                     Блоков пока нет
                 </p>
 
-                <p class="mt-1 text-sm text-gray-500">
+                <p class="mt-1 text-sm text-medium-emphasis">
                     Учебные материалы появятся здесь позже
                 </p>
             </div>

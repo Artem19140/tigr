@@ -20,7 +20,7 @@ class ExamTypeShowResource extends JsonResource
             'name' => $this->resource->name,
             'blocks' => BlockResource::collection(
                 $this->whenLoaded('blocks')
-            )
+            ),
         ];
     }
 }

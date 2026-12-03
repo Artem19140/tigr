@@ -13,7 +13,9 @@ use Tests\TestCase;
 class ExamProtocolGenerationTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -40,7 +42,7 @@ class ExamProtocolGenerationTest extends TestCase
         $exam = Exam::factory()
             ->create(
                 [
-                    'begin_time' => Carbon::now()->subMinutes(200)
+                    'begin_time' => Carbon::now()->subMinutes(200),
                 ]
             );
         $exam->enrollments()->save($enrollment);

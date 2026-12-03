@@ -28,7 +28,7 @@ class ExamIsolationTest extends TestCase
             ->create();
 
         $exam->examiners()->attach($examinerA);
-        
+
         $this->assertCount(1, Exam::query()->visibleFor($examinerA)->get());
         $this->assertCount(0, Exam::query()->visibleFor($examinerB)->get());
         $this->assertCount(1, Exam::query()->visibleFor($operator)->get());

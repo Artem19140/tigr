@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Attempt\Task;
 
-use App\Modules\AttemptAnswer\TaskHandlerResolver;
 use App\Enums\TaskType;
 use App\Exceptions\TaskHandlerNotFoundException;
 use App\Models\Task;
+use App\Modules\AttemptAnswer\TaskHandlerResolver;
 use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 

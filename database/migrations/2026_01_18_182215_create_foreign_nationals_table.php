@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('patronymic_latin')->nullable()->default(null);
             $table->string('passport_number')->nullable()->default(null);
             $table->string('passport_series')->nullable()->default(null);
-            
+
             $table->unique(['passport_series', 'passport_number']);
 
             $table->index(['passport_series', 'passport_number'], 'foreign_national_passport_idx');
@@ -33,7 +33,7 @@ return new class extends Migration
                 ->nullable();
 
             $table->char('gender', 1);
-            
+
             $table->string('comment')->nullable()->default(null);
             $table->string('address_reg');
 

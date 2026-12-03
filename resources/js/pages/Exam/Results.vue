@@ -68,7 +68,7 @@ interface Row{
         </title>
     </Head>
     <div class="max-w-6xl m-auto px-4">    
-        <v-card class="space-y-4">
+        <v-card>
             <v-card-text>
                 <v-select
                     v-model="selected"
@@ -80,9 +80,7 @@ interface Row{
                 />
             </v-card-text>
 
-            <div 
-                v-if="availability.available"
-            >
+            <div v-if="availability.available">
                 <v-table>
                     <thead>
                         <tr>

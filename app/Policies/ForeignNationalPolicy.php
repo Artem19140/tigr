@@ -2,16 +2,14 @@
 
 namespace App\Policies;
 
-use App\Enums\EmployeeRole;
 use App\Enums\Permission;
 use App\Models\Employee;
 use App\Models\ForeignNational;
 
 class ForeignNationalPolicy
 {
-
     public function view(
-        Employee $employee, 
+        Employee $employee,
         ForeignNational $foreignNational
     ): bool {
         return $employee->hasPermission(
@@ -34,10 +32,9 @@ class ForeignNationalPolicy
     }
 
     public function update(
-        Employee $employee, 
+        Employee $employee,
         ForeignNational $foreignNational
-    ): bool
-    {
+    ): bool {
         return $employee->hasPermission(
             Permission::ForeignNationalsUpdate
         );

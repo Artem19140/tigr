@@ -12,13 +12,16 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Employee extends Authenticatable
 {
-    use  HasFactory, Notifiable;
-
+    use HasFactory, Notifiable;
     /** @use HasFactory<EmployeeFactory> */
     use HasFactory, Notifiable;
+
+    use LogsActivity;
 
     protected $fillable = [
         'surname',
@@ -27,13 +30,30 @@ class Employee extends Authenticatable
         'email',
         'password',
         'password_set_at',
-        'is_active'
+        'is_active',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
     ];
+
+    protected static $doNotRecordEvents = ['created'];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly([
+                'surname',
+                'name',
+                'patronymic',
+                'email',
+                'is_active',
+                'password_set_at',
+            ])
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges();
+    }
 
     protected function casts(): array
     {
@@ -133,12 +153,12 @@ class Employee extends Authenticatable
         Permission $permission
     ): bool {
 
-        if($this->isPlatformAdmin()){
+        if ($this->isPlatformAdmin()) {
             return true;
         }
 
         $permissions = config('roles_matrix');
-        
+
         return $this->roles->contains(
             fn (Role $role) => \in_array(
                 $permission->value,
@@ -146,5 +166,4 @@ class Employee extends Authenticatable
             )
         );
     }
-    
 }

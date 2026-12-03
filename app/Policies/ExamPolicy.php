@@ -28,17 +28,17 @@ class ExamPolicy
         return $this->examiner($employee, $exam);
     }
 
-    public function conductAny(Employee $employee):bool
+    public function conductAny(Employee $employee): bool
     {
         return $employee->hasAnyRole(EmployeeRole::Examiner);
     }
 
-    public function conduct(Employee $employee, Exam $exam):bool
+    public function conduct(Employee $employee, Exam $exam): bool
     {
         return $this->examiner($employee, $exam);
     }
 
-    public function review(Employee $employee, Exam $exam):bool
+    public function review(Employee $employee, Exam $exam): bool
     {
         return $this->examiner($employee, $exam);
     }
@@ -68,7 +68,6 @@ class ExamPolicy
             ->wherePivot('exam_id', $exam->id)
             ->exists();
     }
-
 
     public function list(Employee $employee, Exam $exam): bool
     {

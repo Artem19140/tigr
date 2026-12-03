@@ -16,7 +16,9 @@ class Enrollment extends Model
 {
     use HasFactory;
     use LogsActivity;
+
     public const int CLOSE_BEFORE_START_MINUTES = 10;
+
     protected $fillable = [
         'exam_id',
         'foreign_national_id',
@@ -28,8 +30,9 @@ class Enrollment extends Model
         'exam_code_expired_at',
         'cancelled_at',
         'exam_code_used_at',
-        'cancelled_by'
+        'cancelled_by',
     ];
+
     protected $casts = [
         'has_payment' => 'boolean',
         'exam_code_expired_at' => 'datetime',
@@ -41,8 +44,8 @@ class Enrollment extends Model
     {
         return LogOptions::defaults()
             ->logOnly([
-                'has_payment', 
-                'cancelled_at'
+                'has_payment',
+                'cancelled_at',
             ])
             ->logOnlyDirty()
             ->dontLogEmptyChanges();
@@ -82,12 +85,11 @@ class Enrollment extends Model
             ->latest();
     }
 
-    public function recoveryCodes():HasMany
+    public function recoveryCodes(): HasMany
     {
         return $this->hasMany(ExamAccessCode::class)
             ->where('type', 'recovery');
     }
-    
 
     public function scopeVisibleFor(Builder $query, Employee $employee): Builder
     {
@@ -106,18 +108,18 @@ class Enrollment extends Model
     //     return $this->exam_code;
     // }
 
-    public function amountInWords():string
+    public function amountInWords(): string
     {
         return Number::spell($this->exam->amount(), 'ru');
     }
 
-    public function isCancelled(): bool 
+    public function isCancelled(): bool
     {
         return $this->cancelled_at !== null;
     }
 
-    public function hasPayment(): bool {
+    public function hasPayment(): bool
+    {
         return $this->has_payment;
     }
-    
 }

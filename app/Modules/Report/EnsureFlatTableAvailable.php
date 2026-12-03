@@ -19,31 +19,30 @@ class EnsureFlatTableAvailable
             $dateTo
         );
 
-        if($this->hasNoDataFor($period)){
+        if ($this->hasNoDataFor($period)) {
             throw new BusinessException(
                 BusinessCode::NoData
             );
         }
     }
-    
+
     protected function getPeriod(
         Carbon $dateFrom,
         Carbon $dateTo
-    ): array
-    {
+    ): array {
         $timeZone = CenterData::timeZone();
 
         $begin = $dateFrom->copy()->setTimezone(
             $timeZone
         )->startOfDay()->utc();
-        
+
         $end = $dateTo->copy()->setTimezone(
             $timeZone
         )->endOfDay()->utc();
 
         return [
             $begin,
-            $end
+            $end,
         ];
     }
 

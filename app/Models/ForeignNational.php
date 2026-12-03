@@ -46,7 +46,7 @@ class ForeignNational extends Authenticatable
         'patronymic_normalized',
         'passport_number_normalized',
         'passport_series_normalized',
-        'address_reg'
+        'address_reg',
     ];
 
     protected $casts = [
@@ -57,10 +57,7 @@ class ForeignNational extends Authenticatable
 
     public function getActivitylogOptions(): LogOptions
     {
-        return LogOptions::defaults()
-            ->logFillable()
-            ->logOnlyDirty()
-            ->dontLogEmptyChanges();
+        return LogOptions::defaults();
     }
 
     public function getAuthPassword(): string
@@ -70,7 +67,8 @@ class ForeignNational extends Authenticatable
 
     public function exams(): BelongsToMany
     {
-        return $this->belongsToMany(Exam::class, 'enrollments')->withPivot('reg_number', 'has_payment');
+        return $this->belongsToMany(Exam::class, 'enrollments')
+            ->withPivot('reg_number', 'has_payment');
     }
 
     public function enrollments(): HasMany
@@ -102,8 +100,6 @@ class ForeignNational extends Authenticatable
     {
         return $this->enrollments()->one()->latestOfMany();
     }
-
-    
 
     protected function fullPassport(): Attribute
     {
@@ -157,17 +153,16 @@ class ForeignNational extends Authenticatable
         );
     }
 
-    public function formattedDateBirth(): string 
+    public function formattedDateBirth(): string
     {
         return $this->date_birth->copy()->format('d.m.Y');
     }
-    
 
     private function formatPhone(string $phone): string
     {
         $cleaned = preg_replace('/[^0-9]/', '', $phone);
-        
-        return '+7 (' . substr($cleaned, 0, 3) . ') ' . substr($cleaned, 3, 3) . '-' . substr($cleaned, 6, 2) . '-' . substr($cleaned, 8, 2);
+
+        return '+7 ('.substr($cleaned, 0, 3).') '.substr($cleaned, 3, 3).'-'.substr($cleaned, 6, 2).'-'.substr($cleaned, 8, 2);
     }
 
     protected function countryName(): Attribute

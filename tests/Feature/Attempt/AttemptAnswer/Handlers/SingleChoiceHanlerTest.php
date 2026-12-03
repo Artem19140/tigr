@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Attempt\AttemptAnswer\Handlers;
 
-use App\Modules\AttemptAnswer\Handlers\SingleChoiceTaskHandler;
 use App\Exceptions\AttemptAnswerValidationException;
 use App\Models\Answer;
 use App\Models\AttemptAnswer;
 use App\Models\Task;
 use App\Models\TaskVariant;
+use App\Modules\AttemptAnswer\Handlers\SingleChoiceTaskHandler;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;

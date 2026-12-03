@@ -11,8 +11,8 @@ class EnrollmentActionsBuilder
     public function __construct(
         protected EnrollmentPaymentRules $paymentRules,
         protected EnrollmentCancelledRules $cancelledRules
-    ){}
-    
+    ) {}
+
     public function build(
         Enrollment $enrollment,
         Exam $exam,
@@ -24,29 +24,29 @@ class EnrollmentActionsBuilder
                 'disabled' => ! $this->paymentRules->check($enrollment)->available,
                 'url' => route('enrollments.payment-change', [
                     'enrollment' => $enrollment,
-                    'status' => ! $enrollment->hasPayment()
-                ], false)
+                    'status' => ! $enrollment->hasPayment(),
+                ], false),
             ],
 
             'statement' => [
                 'can' => $employee->can('statementAny', Enrollment::class),
                 'url' => route('enrollments.statements', [
-                    'enrollment' => $enrollment
-                ], false)
+                    'enrollment' => $enrollment,
+                ], false),
             ],
 
             'approval' => [
                 'can' => $employee->can('statementAny', Enrollment::class),
                 'url' => route('enrollments.approvals', [
-                    'enrollment' => $enrollment
-                ], false)
+                    'enrollment' => $enrollment,
+                ], false),
             ],
 
             'changeRegNumber' => [
                 'can' => $employee->can('update', Enrollment::class),
-                'url' =>  route('enrollments.update.reg-number',[
-                    'enrollment' => $enrollment
-                ])
+                'url' => route('enrollments.update.reg-number', [
+                    'enrollment' => $enrollment,
+                ]),
             ],
 
             'delete' => [
@@ -55,22 +55,21 @@ class EnrollmentActionsBuilder
                     $enrollment,
                     $exam
                 )->available,
-                'url' =>   route('enrollments.destroy',[
+                'url' => route('enrollments.destroy', [
                     'enrollment' => $enrollment,
-                    'exam' => $exam
-                ])
-            ]
+                    'exam' => $exam,
+                ]),
+            ],
 
         ])
-        ->filter(function($action){
-            return $action['can'];
-        })
-        ->map(function(array $item){
-            unset($item['can']);
-            return $item;
-        })
-        ->toArray();
-    }
+            ->filter(function ($action) {
+                return $action['can'];
+            })
+            ->map(function (array $item) {
+                unset($item['can']);
 
-    
+                return $item;
+            })
+            ->toArray();
+    }
 }

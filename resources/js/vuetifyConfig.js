@@ -23,57 +23,89 @@ export const vuetify = createVuetify({
           background: '#F7F9FC',
           surface: '#FFFFFF',
 
-          primary: '#2563EB',
           secondary: '#64748B',
 
           success: '#16A36A',
           warning: '#D97706',
           error: '#DC4C4C',
           info: '#0284C7',
+
           'on-surface': '#1e293b',
           'on-background': '#1e293b',
-          'create' : '#10b767'
+          'create' : '#10b767',
+          
+          'text-secondary': '#616161',
+          'text-muted': '#667085',
+        },
+
+        dark: {
+          colors: {
+            'create' : '#10b767',
+          }
         }
-      }
+      },
+      transition: true,
     }
   },
-   locale: {
+    locale: {
     locale: 'ru',
     fallback: 'ru',
     messages: { ru },
   },
   defaults:{
     VCard:{
-      rounded:'xl'
+      rounded:'xl',
+    },
+    VCardTitle:{
+      class: 'text-title-large font-weight-semibold mt-4'
+    },
+    VCardSubtitle: {
+      class: 'text-title-small mt-1'
     },
     VTextField:{
       density:"comfortable",
       variant:'outlined',
-      rounded:'lg'
+      rounded:'lg',
+      validateOn:"blur"
+    },
+    VCombobox:{
+      density:"comfortable",
+      variant:'outlined',
+      rounded:'lg',
+      validateOn:"blur"
     },
     VTextarea:{
       density:"comfortable",
       variant:'outlined',
       rounded:'lg',
-      PersistentHint:true
+      PersistentHint:true,
+      validateOn:"blur"
+    },
+    VSelect:{
+      density:"comfortable",
+      variant:'outlined',
+      rounded:'lg',
+      validateOn:"blur"
     },
     VNumberInput:{
       density:"comfortable",
       variant:'outlined',
       rounded:'lg',
-
+      validateOn:"blur"
     },
     VAutocomplete:{
       density:"comfortable",
       variant:'outlined',
-      rounded:'lg'
+      rounded:'lg',
+      validateOn:"blur"
     },
     VDateInput:{
-       density:"comfortable",
+        density:"comfortable",
         variant:'outlined',
         rounded:'lg',
         prependIcon:'',
-        prependInnerIcon:"$calendar"
+        prependInnerIcon:"$calendar",
+        validateOn:"blur"
     },
     VBtn:{
       rounded:'lg'

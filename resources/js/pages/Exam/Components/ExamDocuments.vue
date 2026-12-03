@@ -37,18 +37,19 @@ const label = {
 }
 
 type DocumentKey = keyof typeof label
+
+
 </script>
 
 <template>
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <v-btn 
             v-for="(doc, key) in documents"
             :disabled="doc.availability.disabled || http.processing"
             :key="key"
             color="primary"
-            rounded="lg"
+            rounded="xl"
             :loading="documentDownloading === doc.url"
-            class="w-full rounded-xl border border-gray-200 bg-gray-50 !justify-start shadow-none hover:bg-gray-100"
             variant="outlined"
             @click="() => download(doc.url)"
         > {{label[ key ] }}</v-btn>

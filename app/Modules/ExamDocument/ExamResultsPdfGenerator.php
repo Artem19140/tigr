@@ -13,8 +13,8 @@ class ExamResultsPdfGenerator
     public function __construct(
         protected ExamStatementDataBuilder $statementBuilder,
         protected ExamScoresDataBuilder $scoresBuilder
-    ){}
-    
+    ) {}
+
     public function execute(Exam $exam): \Barryvdh\DomPDF\PDF
     {
         $statementBuild = $this->statementBuilder->build($exam);
@@ -24,10 +24,10 @@ class ExamResultsPdfGenerator
 
         return Pdf::loadView(ExamDocument::Results->templatePath(), [
             'exam' => $exam,
-            'center' => new CenterData(),
+            'center' => new CenterData,
             'statementTable' => [
-                'headers' => $statementBuild['headers'], 
-                'rows' => $statementBuild['rows'], 
+                'headers' => $statementBuild['headers'],
+                'rows' => $statementBuild['rows'],
             ],
             'markTable' => [
                 'headers' => $scoresBuild['headers'],

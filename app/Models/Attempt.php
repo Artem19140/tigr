@@ -17,10 +17,11 @@ use Spatie\Activitylog\Support\LogOptions;
 
 class Attempt extends Model
 {
-
     /** @use HasFactory<AttemptFactory> */
     use HasFactory;
+
     use LogsActivity;
+
     protected $fillable = [
         'foreign_national_id',
         'exam_id',
@@ -98,7 +99,7 @@ class Attempt extends Model
     public function start(): void
     {
         $now = Carbon::now();
-        
+
         $this->started_at = $now;
         $this->expired_at = $now->copy()
             ->addMinutes(
@@ -174,7 +175,7 @@ class Attempt extends Model
     public function scopeUnreviewed(Builder $query): Builder
     {
         return $query
-            //->whereNotNull('finished_at')
+            // ->whereNotNull('finished_at')
             ->whereNull('reviewed_at');
     }
 
@@ -186,25 +187,24 @@ class Attempt extends Model
             ->whereNull('reviewed_at');
     }
 
-    public function scopePassed(Builder $query):Builder
+    public function scopePassed(Builder $query): Builder
     {
         return $query
             ->where('is_passed', true)
             ->whereNull('annulled_at');
     }
 
-    public function scopeFailed(Builder $query):Builder
+    public function scopeFailed(Builder $query): Builder
     {
         return $query
             ->where('is_passed', false)
-            ->orWhere(function(Builder $q){
+            ->orWhere(function (Builder $q) {
                 $q->where('is_passed', true)
                     ->whereNotNull('annulled_at');
             });
     }
 
-
-    public function timeZone():string
+    public function timeZone(): string
     {
         return CenterData::timeZone();
     }
@@ -256,21 +256,20 @@ class Attempt extends Model
         );
     }
 
-    public function isActive():bool 
+    public function isActive(): bool
     {
-        if($this->isAnnulled()){
+        if ($this->isAnnulled()) {
             return false;
         }
 
-        if($this->isFinished()){
+        if ($this->isFinished()) {
             return false;
         }
 
-        if($this->isExpired()){
+        if ($this->isExpired()) {
             return false;
         }
 
         return true;
     }
-    
 }

@@ -22,9 +22,9 @@ class EnrollmentResource extends JsonResource
             'id' => $this->id,
             'hasPayment' => $this->hasPayment(),
             'exam' => $this->when(
-                $request->routeIs('foreign-nationals.show'), 
+                $request->routeIs('foreign-nationals.show'),
                 new ExamShortResource($this->whenLoaded('exam'))
-            ) ,
+            ),
             'foreignNational' => new ForeignNationalResource($this->whenLoaded('foreignNational')),
             'regNumber' => $this->reg_number,
             'cancelledAt' => $this->isCancelled(),
@@ -36,7 +36,7 @@ class EnrollmentResource extends JsonResource
                 $this->resource,
                 $this->resource->exam,
                 $request->user()
-            )
+            ),
         ];
     }
 }

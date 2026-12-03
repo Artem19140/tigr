@@ -15,29 +15,29 @@ class ExamVariantGenerator
     ): array {
         $tasks = Task::query()
             ->select([
-                'id', 
-                'subblock_id', 
-                'type', 
-                'is_active', 
-                'order'
+                'id',
+                'subblock_id',
+                'type',
+                'is_active',
+                'order',
             ])
             ->whereHas(
-                'subblock.block.examType', function (Builder $query) use ($exam){
-                    $query->where('id',  $exam->exam_type_id);
+                'subblock.block.examType', function (Builder $query) use ($exam) {
+                    $query->where('id', $exam->exam_type_id);
                 }
             )
             ->with([
-                'variants:id,group_number,task_id'
+                'variants:id,group_number,task_id',
             ])
             ->get();
 
         $groups = [];
         $examVariant = [];
-        
+
         foreach ($tasks as $task) {
-            
+
             $variants = $task->variants;
-            
+
             $variant = $variants
                 ->whereIn('group_number', $groups)
                 ->first();
@@ -45,7 +45,7 @@ class ExamVariantGenerator
             if (! $variant) {
                 $variant = $variants->random();
             }
-            
+
             if ($variant->group_number && ! \in_array($variant->group_number, $groups)) {
                 $groups[] = $variant->group_number;
             }
@@ -53,11 +53,10 @@ class ExamVariantGenerator
             $examVariant[] = [
                 'exam_id' => $exam->id,
                 'task_variant_id' => $variant->id,
-                'attempt_id' => $attempt->id
+                'attempt_id' => $attempt->id,
             ];
         }
 
         return $examVariant;
     }
-    
 }

@@ -28,7 +28,7 @@ class ExamFactory extends Factory
             'exam_type_id' => ExamType::factory(),
             'creator_id' => Employee::factory(),
             'capacity' => fake()->numberBetween(5, 20),
-            'address_id' => Address::factory()
+            'address_id' => Address::factory(),
         ];
     }
 

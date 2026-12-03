@@ -10,9 +10,10 @@ enum CounterKey: string
     case Group = 'group';
     case Session = 'session';
 
-    public function defaultValue(){
-        return match($this){
-            self::RegNum => \intval(Carbon::now()->format('y') . '0000'),
+    public function defaultValue()
+    {
+        return match ($this) {
+            self::RegNum => \intval(Carbon::now()->format('y').'0000'),
             self::Group => 1,
             self::Session => 1
         };

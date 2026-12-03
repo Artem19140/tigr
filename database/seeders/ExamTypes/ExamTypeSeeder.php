@@ -10,12 +10,11 @@ use App\Models\Task;
 use App\Models\TaskVariant;
 
 class ExamTypeSeeder
-{   
+{
     public function run(
         ExamType $examType,
         array $blocks
-    )
-    {
+    ) {
         $orderTask = 1;
         $orderBlock = 1;
         foreach ($blocks as $block) {
@@ -23,7 +22,7 @@ class ExamTypeSeeder
                 [
                     'order' => $orderBlock,
                     'exam_type_id' => $examType->id,
-                ]  , 
+                ],
                 [
                     'exam_type_id' => $examType->id,
                     'min_mark' => $block['min_mark'] ?? null,
@@ -37,7 +36,7 @@ class ExamTypeSeeder
                 $subblockCreated = Subblock::updateOrCreate(
                     [
                         'block_id' => $blockCreated->id,
-                        'order' => $orderSubblock
+                        'order' => $orderSubblock,
                     ],
                     [
                         'block_id' => $blockCreated->id,
@@ -60,32 +59,32 @@ class ExamTypeSeeder
                             'mark' => $task['mark'],
                             'description' => $task['description'] ?? null,
                             'review_mode' => $task['review_mode'] ?? null,
-                            'postscriptum' => $task['postscriptum'] ?? null
+                            'postscriptum' => $task['postscriptum'] ?? null,
                         ]
                     );
                     foreach ($task['variants'] as $variant) {
                         $taskVariantCreated = TaskVariant::updateOrCreate(
-                        [
-                            'fipi_number' => $variant['fipi_number']
-                        ],
-                        [
-                            'content' => $variant['content'],
-                            'fipi_number' => $variant['fipi_number'],
-                            'group_number' => $variant['group_number'] ?? null,
-                            'task_id' => $taskCreated->id,
-                        ]);
+                            [
+                                'fipi_number' => $variant['fipi_number'],
+                            ],
+                            [
+                                'content' => $variant['content'],
+                                'fipi_number' => $variant['fipi_number'],
+                                'group_number' => $variant['group_number'] ?? null,
+                                'task_id' => $taskCreated->id,
+                            ]);
                         $orderAnswer = 1;
                         foreach ($variant['answers'] ?? [] as $answer) {
                             Answer::updateOrCreate(
                                 [
                                     'order' => $orderAnswer,
-                                    'task_variant_id' => $taskVariantCreated->id
+                                    'task_variant_id' => $taskVariantCreated->id,
                                 ],
                                 [
                                     'content' => $answer['content'],
                                     'is_correct' => $answer['is_correct'],
                                     'order' => $orderAnswer,
-                                    'task_variant_id' => $taskVariantCreated->id
+                                    'task_variant_id' => $taskVariantCreated->id,
                                 ]
                             );
                             $orderAnswer += 1;

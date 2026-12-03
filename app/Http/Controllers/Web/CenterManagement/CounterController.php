@@ -11,6 +11,7 @@ use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Get;
 use Spatie\RouteAttributes\Attributes\Patch;
 use Spatie\RouteAttributes\Attributes\Where;
@@ -19,13 +20,13 @@ use Spatie\RouteAttributes\Attributes\Where;
 #[Where('counter', '[0-9]+')]
 
 class CounterController
-{   
+{
     #[Get('center-manage/counters', 'counters.index')]
     #[Authorize('viewAny', Counter::class)]
-    public function index(): \Inertia\Response
+    public function index(): Response
     {
         return Inertia::render('CenterManage/Counters', [
-            'counters' => CounterResource::collection(Counter::all()->sortBy('id'))
+            'counters' => CounterResource::collection(Counter::all()->sortBy('id')),
         ]);
     }
 
@@ -34,25 +35,24 @@ class CounterController
     public function update(
         Request $request,
         Counter $counter
-    ): RedirectResponse
-    { 
+    ): RedirectResponse {
         $request->validate([
-            'value' => ['required', 'integer', 'min:1', 'regex:' . $counter->regexValidaton()]
+            'value' => ['required', 'integer', 'min:1', 'regex:'.$counter->regexValidaton()],
         ]);
 
-        if($counter->value === $request->input('value')){
+        if ($counter->value === $request->input('value')) {
             throw ValidationException::withMessages([
-                'value' => 'Новое значение должно отличаться от старого'
+                'value' => 'Новое значение должно отличаться от старого',
             ]);
         }
 
-        $inctementedAt = $counter->notInitialized() 
+        $inctementedAt = $counter->notInitialized()
             ? null
             : Carbon::now();
 
         $counter->update([
             'value' => $request->input('value'),
-            'last_increment_at' => $inctementedAt
+            'last_increment_at' => $inctementedAt,
         ]);
 
         return redirect()->route('counters.index');

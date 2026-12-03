@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Exam;
 
-use App\Modules\Exam\GetAvailableExams;
 use App\Models\Enrollment;
 use App\Models\Exam;
 use App\Models\ForeignNational;
+use App\Modules\Exam\GetAvailableExams;
 use App\Modules\Shared\ExamSettings;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -14,6 +14,7 @@ use Tests\TestCase;
 class GetAvailableExamsTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Carbon $enrollmentTimeClosed;
 
     protected GetAvailableExams $query;
@@ -41,7 +42,7 @@ class GetAvailableExamsTest extends TestCase
     {
         $exam = Exam::factory()
             ->create([
-                'begin_time' => $this->enrollmentTimeClosed->addMinute()
+                'begin_time' => $this->enrollmentTimeClosed->addMinute(),
             ]);
         $exams = $this->query->execute($exam->exam_type_id);
         $this->assertNotEmpty($exams);
@@ -51,7 +52,7 @@ class GetAvailableExamsTest extends TestCase
     {
         $exam = Exam::factory()
             ->create([
-                'begin_time' => $this->enrollmentTimeClosed->subMinute()
+                'begin_time' => $this->enrollmentTimeClosed->subMinute(),
             ]);
         $exams = $this->query->execute($exam->exam_type_id);
         $this->assertEmpty($exams);

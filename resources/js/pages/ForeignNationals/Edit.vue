@@ -5,7 +5,6 @@ import { Head, router, useForm } from '@inertiajs/vue3';
 import ForeignNationalForm from './Components/ForeignNationalForm.vue';
 import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
 import { ref } from 'vue';
-import countries from '@data/countries.json'
 import { useConfirm } from '@/composables/useConfirm.js';
 
 const props = defineProps<{
@@ -46,11 +45,6 @@ const form = useForm<ForeignNationalEditForm>({
     noPhone: foreignNational.value.phone ? false  : true,
 })
 
-const getCountryTitle = (value:string | null) => {
-  const result = countries.find(item => item.value === value);
-  return result ? result.text : '-';
-}
-
 const cancel = async () => {
     if(form.isDirty){
         const {confirmOpen} = useConfirm()
@@ -76,17 +70,17 @@ const update = () => {
     <v-container>
         <div class="mx-auto max-w-4xl space-y-5">
             <div>
-                <div class="text-2xl font-semibold tracking-tight text-gray-900">
+                <div class="text-2xl font-semibold tracking-tight text-high-emphasis">
                     Редактирование ИГ
                 </div>
 
-                <div class="mt-1 flex items-center gap-2 text-sm text-gray-500">
+                <div class="mt-1 flex items-center gap-2 text-sm text-medium-emphasis">
                     <span>{{ foreignNational.fullName }}</span>
                     <span class="text-gray-300">•</span>
                     <span>ID {{ foreignNational.id }}</span>
                     <span class="text-gray-300">•</span>
                     <span>
-                        {{ getCountryTitle(foreignNational.citizenship ?? null) }}
+                        {{foreignNational.citizenship }}
                     </span>
                 </div>
             </div>

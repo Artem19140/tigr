@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Attempt\AttemptAnswer\Handlers;
 
-use App\Modules\AttemptAnswer\Handlers\EssayTaskHandler;
 use App\Exceptions\AttemptAnswerValidationException;
 use App\Models\AttemptAnswer;
 use App\Models\TaskVariant;
+use App\Modules\AttemptAnswer\Handlers\EssayTaskHandler;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Tests\TestCase;

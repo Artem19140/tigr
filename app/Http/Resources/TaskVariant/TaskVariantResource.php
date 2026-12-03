@@ -35,7 +35,7 @@ class TaskVariantResource extends JsonResource
             ),
 
             'attemptAnswer' => $this->whenLoaded(
-                'attemptAnswers', 
+                'attemptAnswers',
                 fn () => new AttemptAnswerResource($this->attemptAnswers)
             ),
 
@@ -43,7 +43,7 @@ class TaskVariantResource extends JsonResource
             'postscriptum' => $this->whenLoaded('task', fn () => $this->task->postscriptum),
 
             'groupNumber' => $this->group_number,
-            'fipiNumber' => $this->fipi_number
+            'fipiNumber' => $this->fipi_number,
         ];
     }
 }

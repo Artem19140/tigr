@@ -25,7 +25,7 @@ class CenterResource extends JsonResource
             'registeredAddress' => $this->registered_address,
             'nameGenitive' => $this->name_genitive,
             'commissionChairman' => $this->commission_chairman,
-            'timeZone' => $this->time_zone
+            'timeZone' => $this->time_zone,
         ];
     }
 }

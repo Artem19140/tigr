@@ -75,7 +75,6 @@ function cleanFilters(data: Record<string, any>) {
                 class="rounded-lg"
             >
                 <v-badge
-                    
                     color="error"
                     :model-value="filledCount"
                     dot
@@ -87,7 +86,7 @@ function cleanFilters(data: Record<string, any>) {
 
         <v-card class="overflow-hidden rounded-xl border border-gray-200 shadow-lg">
             <div class="flex items-center justify-between px-5 py-4">
-                <div class="text-base font-semibold text-gray-900">
+                <div class="text-base font-semibold text-high-emphasis">
                     Фильтры
                 </div>
 
@@ -96,7 +95,7 @@ function cleanFilters(data: Record<string, any>) {
                     variant="text"
                     size="small"
                     density="comfortable"
-                    class="rounded-lg text-gray-500"
+                    class="rounded-lg text-medium-emphasis"
                     @click="isOpen = false"
                 />
             </div>

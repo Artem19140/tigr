@@ -8,14 +8,14 @@ use Illuminate\Support\Facades\Log;
 
 class CenterData
 {
-    private static Center | null $center = null;
+    private static ?Center $center = null;
 
     private static function get(): Center
     {
         if (self::$center === null) {
             self::$center = Cache::rememberForever(
                 Center::CACHE_KEY,
-                function ()  {
+                function () {
                     $center = Center::query()
                         ->select([
                             'ogrn',
@@ -30,10 +30,11 @@ class CenterData
                             'director_fio',
                         ])->first();
 
-                    if(! $center){
+                    if (! $center) {
                         Log::critical('center_not_found');
-                        abort(500); 
+                        abort(500);
                     }
+
                     return $center;
                 }
             );
@@ -41,52 +42,53 @@ class CenterData
 
         return self::$center;
     }
-    public static function ogrn():string
+
+    public static function ogrn(): string
     {
         return self::get()->ogrn;
     }
 
-    public static function inn():string
+    public static function inn(): string
     {
         return self::get()->inn;
     }
 
-    public static function name():string
+    public static function name(): string
     {
         return self::get()->name;
     }
 
-    public static function shortName():string
+    public static function shortName(): string
     {
         return self::get()->short_name;
     }
 
-    public static function timeZone():string
+    public static function timeZone(): string
     {
         return self::get()->time_zone;
     }
 
-    public static function commissionChairman():string
+    public static function commissionChairman(): string
     {
         return self::get()->commission_chairman;
     }
 
-    public static function certificatesIssueAddress():string
+    public static function certificatesIssueAddress(): string
     {
         return self::get()->certificates_issue_address;
     }
 
-    public static function nameGenitive():string
+    public static function nameGenitive(): string
     {
         return self::get()->name_genitive;
     }
 
-    public static function address():string
+    public static function address(): string
     {
         return self::get()->registered_address;
     }
 
-    public static function directorFio():string
+    public static function directorFio(): string
     {
         return self::get()->director_fio;
     }

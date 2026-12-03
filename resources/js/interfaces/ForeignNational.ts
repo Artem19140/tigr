@@ -12,7 +12,7 @@ export interface ForeignNational{
   passportSeries:string | undefined
   issuedBy:string | null
   issuedDate:string | null
-  phone: string | null
+  phone: number | null
   citizenship:string | undefined
   dateBirth:string | null
   comment:string | null
@@ -42,7 +42,7 @@ export interface ForeignNationalEdit extends ForeignNational{
   fullPassport:string
   issuedBy:string | null
   issuedDate:string | null
-  phone: string | null
+  phone: number | null
   dateBirth:string | null
   citizenship:string | undefined
   noPatronymic: boolean
@@ -59,8 +59,9 @@ export interface ForeignNationalEditForm extends Omit<ForeignNationalEdit,
 }
 
 export interface ForeignNationalCreate extends Omit<ForeignNational,
-    'id' | 'fullName' | 'fullNameLatin'
+    'id' | 'fullName' | 'fullNameLatin' | 'addressReg'
 >{
+  addressReg : undefined | null
   issuedBy:string | null
   issuedDate:string | null
   phone: string | null

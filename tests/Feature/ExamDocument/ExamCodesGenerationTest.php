@@ -14,13 +14,14 @@ use Tests\TestCase;
 class ExamCodesGenerationTest extends TestCase
 {
     use RefreshDatabase;
+
     protected Employee $actor;
 
     protected function setUp(): void
     {
         parent::setUp();
         $this->seed(RolesSeeder::class);
-        
+
         $this->actor = Employee::factory()
             ->examiner()
             ->create();
@@ -52,7 +53,7 @@ class ExamCodesGenerationTest extends TestCase
         $response = $this
             ->actingAs($this->actor)
             ->getJson(route('exams.documents.codes', ['exam' => $exam]));
-            
+
         $response->assertOk();
         $response->assertHeader('Content-Type', 'application/pdf');
     }
@@ -66,14 +67,14 @@ class ExamCodesGenerationTest extends TestCase
             ]);
 
         $enrollment = Enrollment::factory()->create();
-        
+
         $exam->enrollments()->save($enrollment);
         $exam->examiners()->attach($this->actor);
 
         $response = $this
             ->actingAs($this->actor)
             ->getJson(route('exams.documents.codes', ['exam' => $exam]));
-            
+
         $response->assertBadRequest();
     }
 
@@ -92,7 +93,7 @@ class ExamCodesGenerationTest extends TestCase
         $response = $this
             ->actingAs($this->actor)
             ->getJson(route('exams.documents.codes', ['exam' => $exam]));
-            
+
         $response->assertBadRequest();
     }
 }
