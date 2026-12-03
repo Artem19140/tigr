@@ -81,7 +81,15 @@ const matchRequest = () => {
 
 
 <template>
-    <div class="d-inline-flex align-center ga-2 text-body-2">
+    <div
+        class="d-inline-flex align-center ga-2 rounded-full border px-4 py-2 shadow-lg"
+        style="
+            background-color: rgb(var(--v-theme-surface));
+            color: rgb(var(--v-theme-on-surface));
+            border-color: rgba(var(--v-border-color), var(--v-border-opacity));
+        "
+        v-if="matches.length"
+    >
         <v-icon
             :icon="mdiAccountSearchOutline"
             size="18"
@@ -89,18 +97,18 @@ const matchRequest = () => {
         />
 
         <span class="text-medium-emphasis">
-            Совпадения
+            Похожие записи
         </span>
 
         <template v-if="matchApi.processing">
             <v-progress-circular
                 indeterminate
-                size="15"
+                size="14"
                 width="2"
                 color="primary"
             />
 
-            <span class="text-medium-emphasis text-caption">
+            <span class="text-caption text-medium-emphasis">
                 Поиск...
             </span>
         </template>
@@ -109,7 +117,7 @@ const matchRequest = () => {
             <v-chip
                 size="x-small"
                 density="comfortable"
-                :color="matchesCount ? 'warning' : 'success'"
+                color="error"
                 variant="tonal"
                 class="font-weight-bold"
             >
@@ -118,7 +126,7 @@ const matchRequest = () => {
 
             <v-menu
                 v-if="matchesCount"
-                location="bottom start"
+                location="top"
                 :close-on-content-click="true"
             >
                 <template #activator="{ props }">
@@ -135,25 +143,24 @@ const matchRequest = () => {
                 </template>
 
                 <v-card
+                    min-width="300"
+                    max-width="360"
+                    rounded="lg"
                     elevation="4"
-                    
                 >
                     <div class="px-4 py-3">
-                        <div class="text-subtitle-2">
+                        <div class="text-subtitle-2 font-weight-medium">
                             Возможные совпадения
                         </div>
 
                         <div class="text-caption text-medium-emphasis">
-                            Найдено: {{ matchesCount }}
+                            Найдено записей: {{ matchesCount }}
                         </div>
                     </div>
 
                     <v-divider />
 
-                    <v-list
-                        density="compact"
-                        class="py-1"
-                    >
+                    <v-list density="compact" class="py-1">
                         <v-list-item
                             v-for="match in matches"
                             :key="match.id"

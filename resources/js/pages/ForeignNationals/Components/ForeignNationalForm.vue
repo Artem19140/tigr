@@ -2,15 +2,15 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import AppOptionalInput from '@/components/UI/AppOptionalInput/AppOptionalInput.vue';
 import { ForeignNationalCreate, ForeignNationalEditForm } from '@/interfaces/ForeignNational';
-import Matches from './Matches.vue';
 import { useHttp } from '@inertiajs/vue3';
 import { useValidationRules } from '@/composables/useValidationRules.js';
 import { mdiRefresh } from '@mdi/js';
+import { debounce } from 'vuetify/lib/util/helpers.mjs';
 
 const props = defineProps<{
     errors:any,
     loading:boolean,
-    findMatchesUrl?: string
+    addressesSuggestionsUrl?:string
 }>()
 
 const form = defineModel<ForeignNationalEditForm| ForeignNationalCreate>('form',{
@@ -46,6 +46,37 @@ interface Country{
 }
 
 const rules = useValidationRules()
+
+const suggestions = ref<Array<string>>([])
+
+const addressesSuggestionsApi = useHttp<{suggestion: string | null}, {suggestions:Array<string>}>({
+    suggestion: null
+})
+
+watch(() => form.value.addressReg, () => {
+    debouncedSearch()
+})
+
+const search = () => {
+    if (!props.addressesSuggestionsUrl) return
+
+    if (!form.value.addressReg) {
+        suggestions.value = []
+        addressesSuggestionsApi.cancel()
+        return
+    }
+
+    addressesSuggestionsApi.cancel()
+    addressesSuggestionsApi.suggestion = form.value.addressReg
+
+    addressesSuggestionsApi.get(props.addressesSuggestionsUrl, {
+        onSuccess(response) {
+            suggestions.value = response.suggestions
+        },
+    })
+}
+
+const debouncedSearch = debounce(search, 1000)
 </script>
 
 <template>
@@ -97,12 +128,6 @@ const rules = useValidationRules()
                         }"
                     />
                 </div>
-
-                <Matches
-                    v-if="findMatchesUrl" 
-                    :findMatchesUrl="findMatchesUrl"
-                    :form="form"
-                />
             </v-card-text>
 
             <v-card-text class="px-6">
@@ -200,6 +225,7 @@ const rules = useValidationRules()
                         }"
                     />
 
+                    
                     <AppOptionalInput
                         :form="form"
                         :rules="[...rules.required]"
@@ -238,13 +264,17 @@ const rules = useValidationRules()
                 <div class="mb-4 text-sm font-semibold text-medium-emphasis">
                     Адрес регистрации
                 </div>
-
+                
                 <v-combobox
                     v-model="form.addressReg"
                     label="Адрес"
                     :rules="[...rules.required]"
                     :readonly="readonly"
                     :error-messages="errors.addressReg"
+                    :items="suggestions"
+                    :loading="addressesSuggestionsApi.processing"
+                    :no-filter="true"
+                    :hide-no-data="true"
                 />
             </v-card-text>
 
@@ -298,6 +328,9 @@ const rules = useValidationRules()
                     :error-messages="errors.comment"
                 />
             </v-card-text>
+
+            
         </v-card>
+        
     </div>
 </template>

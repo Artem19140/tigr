@@ -6,6 +6,7 @@ import ForeignNationalForm from './Components/ForeignNationalForm.vue';
 import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
 import { useConfirm } from '@/composables/useConfirm.js';
 import { RedirectUrl } from '@/interfaces/Interfaces.js';
+import Matches from './Components/Matches.vue';
 
 const props = defineProps<{
 	backUrl: string,
@@ -14,68 +15,69 @@ const props = defineProps<{
         mimes: Array<string>,
         maxSizeMb: number
     },
-    findMatchesUrl: string
+    findMatchesUrl: string,
+    addressesSuggestionsUrl: string
 }>()
 
 defineOptions({
   layout: [EmployeeLayout]
 })
 
-// const form = useHttp<ForeignNationalCreate, RedirectUrl>({
-//   surname: '', 
-//   name:'',
-//   patronymic:"",
-//   noPatronymic:false,
-//   surnameLatin:'',
-//   nameLatin:'',
-//   patronymicLatin:"",
-//   noPatronymicLatin:false,
-//   passportNumber:"",
-//   passportSeries:"",
-//   noPassportNumber:false,
-//   noPassportSeries:false,
-//   issuedBy:null,
-//   issuedDate:null,
-//   citizenship: null,
-//   phone:null,
-//   dateBirth:null,
-//   passport:undefined,
-//   passportTranslate:undefined,
-//   examId:null,
-//   gender:"",
-//   hasPayment:false,
-//   comment:null,
-//   addressReg:'',
-//   noPhone:false
-// })
-
 const form = useHttp<ForeignNationalCreate, RedirectUrl>({
-  surname: 'Иванов',
-  name: 'Алексей',
-  patronymic: 'Петрович',
-  noPatronymic: false,
-  surnameLatin: 'Ivanov',
-  nameLatin: 'Alex',
-  patronymicLatin: 'Petrovich',
-  noPatronymicLatin: false,
-  passportNumber: String(Math.floor(Math.random() * 999999)),
-  passportSeries: 'AB',
-  noPassportNumber: false,
-  noPassportSeries: false,
-  issuedBy: 'Department of Internal Affairs',
-  issuedDate: '2020-05-15',
-  citizenship: "AZ",
-  phone: '9991234567',
-  dateBirth: '1995-08-21',
-  passport: undefined,
-  passportTranslate: undefined,
+  surname: '', 
+  name:'',
+  patronymic:"",
+  noPatronymic:false,
+  surnameLatin:'',
+  nameLatin:'',
+  patronymicLatin:"",
+  noPatronymicLatin:false,
+  passportNumber:"",
+  passportSeries:"",
+  noPassportNumber:false,
+  noPassportSeries:false,
+  issuedBy:null,
+  issuedDate:null,
+  citizenship: undefined,
+  phone: null,
+  dateBirth:null,
+  passport:undefined,
+  passportTranslate:undefined,
   examId: undefined,
-  gender: 'M',
-  hasPayment: false,
-  comment: 'Test foreign national',
-  addressReg: 'Moscow, Lenina Street, 10, Apt. 25',
-  noPhone: false
+  gender:"",
+  hasPayment:false,
+  comment:null,
+  addressReg: undefined,
+  noPhone:false
 })
+
+// const form = useHttp<ForeignNationalCreate, RedirectUrl>({
+//   surname: 'Иванов',
+//   name: 'Алексей',
+//   patronymic: 'Петрович',
+//   noPatronymic: false,
+//   surnameLatin: 'Ivanov',
+//   nameLatin: 'Alex',
+//   patronymicLatin: 'Petrovich',
+//   noPatronymicLatin: false,
+//   passportNumber: String(Math.floor(Math.random() * 999999)),
+//   passportSeries: 'AB',
+//   noPassportNumber: false,
+//   noPassportSeries: false,
+//   issuedBy: 'Department of Internal Affairs',
+//   issuedDate: '2020-05-15',
+//   citizenship: "AZ",
+//   phone: '9991234567',
+//   dateBirth: '1995-08-21',
+//   passport: undefined,
+//   passportTranslate: undefined,
+//   examId: undefined,
+//   gender: 'M',
+//   hasPayment: false,
+//   comment: 'Test foreign national',
+//   addressReg: 'Moscow, Lenina Street, 10, Apt. 25',
+//   noPhone: false
+// })
 
 const create = async () => {
      form.post(props.storeUrl, {
@@ -100,9 +102,10 @@ const cancel = async () => {
 
 <template>
     <Head title="Создание ИГ" />
-
+    
     <v-container>
         <div class="mx-auto max-w-4xl space-y-5">
+            
             <v-card>
                 <v-card-text class="px-6 pt-6">
                     <div class="text-xl font-semibold text-high-emphasis">
@@ -122,12 +125,13 @@ const cancel = async () => {
                     />
                 </v-card-text>
             </v-card>
-
+            
             <ForeignNationalForm
                 v-model:form="form"
                 :loading="form.processing"
                 :errors="form.errors"
                 :findMatchesUrl="findMatchesUrl"
+                :addressesSuggestionsUrl="addressesSuggestionsUrl"
             />
 
             <v-card>
@@ -175,37 +179,35 @@ const cancel = async () => {
                 </v-card-text>
             </v-card>
         </div>
+        
     </v-container>
+
+    <div class="sticky bottom-[76px] z-20 flex justify-center pointer-events-none">
+        <Matches
+            v-if="findMatchesUrl"
+            class="pointer-events-auto"
+            :findMatchesUrl="findMatchesUrl"
+            :form="form"
+        />
+    </div>
 
     <div class="sticky bottom-0 z-10 border-t border-gray-200 bg-background px-4 py-3 backdrop-blur-md">
         <div class="mx-auto max-w-4xl">
             <div class="flex items-center justify-between gap-4">
-                <div
-                    v-if="form.hasErrors"
-                    class="text-sm text-red-600"
-                >
+                <div v-if="form.hasErrors" class="text-sm text-red-600">
                     Есть ошибки. Проверьте заполненные поля.
                 </div>
 
-                <div
-                    v-else
-                    class="flex-1"
-                />
+                <div v-else class="flex-1" />
+
                 <div class="flex shrink-0 items-center gap-2">
-                    <v-btn
-                        variant="text"
-                        :disabled="form.processing"
-                        @click="cancel"
-                    >
+                    <v-btn variant="text" :disabled="form.processing" @click="cancel">
                         Отмена
                     </v-btn>
 
-                    <v-btn
-                        color="primary"
-                        :disabled="form.processing"
-                        :loading="form.processing"
-                        @click="create"
-                    >Добавить</v-btn>
+                    <v-btn color="primary" :disabled="form.processing" :loading="form.processing" @click="create">
+                        Добавить
+                    </v-btn>
                 </div>
             </div>
         </div>
