@@ -11,6 +11,7 @@ use App\Http\Resources\ForeignNational\ForeignNationalViewResource;
 use App\Models\Enrollment;
 use App\Models\ForeignNational;
 use App\Models\ForeignNationalDocument;
+use App\Modules\ForeignNational\NecessaryDataFilledChecker;
 use App\Modules\ForeignNational\CreateForeignNationalWithEnrollment;
 use App\Modules\ForeignNational\ForeignNationalViewBuilder;
 use App\Modules\ForeignNational\GetForeignNationals;
@@ -109,13 +110,18 @@ class ForeignNationalController
     public function show(
         Request $request,
         ForeignNational $foreignNational,
-        ForeignNationalViewBuilder $builder
+        ForeignNationalViewBuilder $builder,
+        //NecessaryDataFilledChecker $cheker
     ): Response {
 
         $buildedForeignNational = $builder->build(
             $foreignNational,
             $request->user()
         );
+
+        // $buildedForeignNational->loadExists(
+        //     NecessaryDataFilledChecker::relationsLoadExists()
+        // );
 
         return Inertia::render('ForeignNationals/View', [
             'foreignNational' => new ForeignNationalViewResource($buildedForeignNational),
@@ -133,6 +139,7 @@ class ForeignNationalController
                 'maxSizeMb' => ForeignNationalDocument::MAX_SIZE_MB,
             ],
             'redirectUrl' => $request->input('redirectUrl'),
+            //'needFillData' => $cheker->check($buildedForeignNational)->toArray()
         ]);
     }
 

@@ -3,10 +3,9 @@
 import { computed, ref, watch } from 'vue'
 import { router, usePage } from '@inertiajs/vue3'
 import { useDisplay } from 'vuetify'
-import { useConfirm } from '@/composables/useConfirm'
 import FileViewModal from '@/components/Modals/FileViewModal.vue'
 import BaseLayout from './BaseLayout.vue'
-
+import ProductionBadge from '@/components/ProductionBadge.vue'
 import {
     mdiPaw,
     mdiAccountGroup,
@@ -19,11 +18,11 @@ import {
     mdiMenu,
     mdiClipboardList,
     mdiDevices,
-    mdiAccount,
     mdiChevronDown,
     mdiMenuOpen,
+    mdiKeyOutline,
 } from '@mdi/js'
-import ProductionBadge from '@/components/ProductionBadge.vue'
+
 
 const page = usePage<any>()
 const { mobile } = useDisplay()
@@ -48,7 +47,6 @@ const rail = ref(true)
 const activeItem = ref<string[]>([page.url ?? ''])
 const opened = ref<string[]>([])
 
-
 watch(
     mobile,
     (isMobile) => {
@@ -56,15 +54,6 @@ watch(
     },
     { immediate: true }
 )
-
-const logout = async () => {
-    const { confirmOpen } = useConfirm()
-    const ok = await confirmOpen('Выйти из аккаунта?')
-
-    if (!ok) return
-
-    router.post(navigation.value.auth.logout.url)
-}
 
 const visit = (url: string) => {
     if (mobile.value) {
@@ -101,7 +90,20 @@ const menuProps = {
     }
 }
 
+const profileProps = {
+    twoFactorAuth: {
+        icon: mdiKeyOutline,
+    },
+    otherDevices: {
+        icon: mdiDevices,
+    },
+    logout: {
+        icon: mdiLogout,
+    }
+}
+
 type MenuKey = keyof typeof menuProps
+type ProfileKey = keyof typeof profileProps
 </script>
 
 <template>
@@ -152,23 +154,23 @@ type MenuKey = keyof typeof menuProps
                         {{ employeeName }}
                     </v-btn>
                 </template>
+                <v-card>
+                    <v-list  min-width="180">
+                        <template
+                            v-for="(item, key, index) in navigation.profile"
+                            :key="key"
+                            
+                        >
+                            <v-divider v-if="key==='logout'" />
 
-                <v-list density="compact" min-width="180">
-                    <v-list-item
-                        title="Другие устройства"
-                        :prepend-icon="mdiDevices"
-                        @click="router.visit('/auth/sessions')"
-                    />
-
-                    <v-divider />
-
-                    <v-list-item
-                        :prepend-icon="mdiLogout"
-                        title="Выйти"
-                        value="logout"
-                        @click="logout"
-                    />
-                </v-list>
+                            <v-list-item
+                                :prepend-icon="profileProps[key as ProfileKey]?.icon"
+                                @click="router.visit(item.url, {method:item.method})"
+                                :title="item.label"
+                            />
+                        </template>
+                    </v-list>
+                </v-card>
             </v-menu>
         </v-app-bar>
 
@@ -180,15 +182,12 @@ type MenuKey = keyof typeof menuProps
             :expand-on-hover="!mobile && rail"
             :scrim="mobile"
         >
-            
             <div class="flex h-full flex-col">
                 
-
                 <div class="px-3">
                     <div class="border-t border-gray-200" />
                 </div>
 
-             
                 <v-list
                     v-model:selected="activeItem"
                     v-model:opened="opened"

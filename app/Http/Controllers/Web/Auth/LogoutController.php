@@ -16,7 +16,7 @@ use Spatie\RouteAttributes\Attributes\Post;
 #[Middleware('auth:web')]
 class LogoutController
 {
-    #[Post('logout', 'logout')]
+    //#[Post('logout', 'logout')]
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();

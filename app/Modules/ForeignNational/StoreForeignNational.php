@@ -5,6 +5,7 @@ namespace App\Modules\ForeignNational;
 use App\Http\Dto\ForeignNationalStoreDto;
 use App\Models\Employee;
 use App\Models\ForeignNational;
+use App\Models\ForeignNationalDocument;
 
 final class StoreForeignNational
 {
@@ -37,7 +38,7 @@ final class StoreForeignNational
                     'path' => $passportTranslate->store('documents'),
                     'mime_type' => $passportTranslate->getMimeType(),
                     'size_bytes' => $passportTranslate->getSize(),
-                    'document_type' => 'passport_translate',
+                    'document_type' => ForeignNationalDocument::PASSPORT_TRANSLATE,
                     'disk' => config('filesystems.default'),
                     'creator_id' => auth()->user()->id,
                     'original_name' => $passportTranslate->getClientOriginalName(),
@@ -46,7 +47,7 @@ final class StoreForeignNational
                     'path' => $passport->store('documents'),
                     'mime_type' => $passport->getMimeType(),
                     'size_bytes' => $passport->getSize(),
-                    'document_type' => 'passport',
+                    'document_type' => ForeignNationalDocument::PASSPORT,
                     'disk' => config('filesystems.default'),
                     'creator_id' => auth()->user()->id,
                     'original_name' => $passport->getClientOriginalName(),

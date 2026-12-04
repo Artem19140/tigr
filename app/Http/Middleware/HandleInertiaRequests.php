@@ -7,6 +7,7 @@ use App\Models\ForeignNational;
 use App\Navigation\CenterManageNavigation;
 use App\Navigation\ExamNavigation;
 use App\Navigation\MainMenuNavigation;
+use App\Navigation\ProfileNavigation;
 use App\Navigation\ReportNavigation;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -17,7 +18,8 @@ class HandleInertiaRequests extends Middleware
         private MainMenuNavigation $menuNavigation,
         private ReportNavigation $reportNavigation,
         protected CenterManageNavigation $centerManageNavigation,
-        private ExamNavigation $examNavigation
+        private ExamNavigation $examNavigation,
+        protected ProfileNavigation $profileNavigation
     ) {}
 
     /**
@@ -85,6 +87,8 @@ class HandleInertiaRequests extends Middleware
         $navigation = [];
 
         $navigation['menu'] = $this->menuNavigation->resolve($user);
+
+        $navigation['profile'] = $this->profileNavigation->resolve();
 
         $navigation['auth'] = [
             'logout' => [

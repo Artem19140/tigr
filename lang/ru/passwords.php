@@ -19,4 +19,5 @@ return [
     'token' => 'Ссылка для сброса пароля недействительна или устарела.',
     'user' => 'Мы не нашли пользователя с таким адресом электронной почты.',
 
+    'The provided two factor authentication code was invalid.' => '123' 
 ];

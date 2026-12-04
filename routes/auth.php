@@ -1,26 +1,49 @@
 <?php
 
-use App\Http\Controllers\Web\Auth\PasswordController;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-Route::middleware([
-    'guest:web,foreignNationals',
-])->group(function () {
-    Route::get('/reset-password/{token}', fn ($token) => Inertia::render('Auth/ChangePassword', [
-        'token' => $token,
-        'email' => request()->query('email'),
-        'resetUrl' => route('password.change'),
-    ]))->name('password.reset');
+Route::get('auth/two-factor-settings', function(Request $request){
+    $twoFactorIsEnabled = $request->user()->hasEnabledTwoFactorAuthentication();
 
-    Route::get('/forgot-password', fn () => Inertia::render('Auth/ForgotPassword', [
-        'loginUrl' => route('login'),
-        'forgotUrl' => route('password.email'),
-    ])
-    )->name('password.forgot');
+    return Inertia::render('Auth/TwoFactorSettings', [
+        'enableTwoFactor' => $twoFactorIsEnabled 
+            ?    null
+            :   [
+                'url' => route('two-factor.enable'),
+                'method' => 'post'
+            ],
+        
+        'recoveryCodes' => $twoFactorIsEnabled 
+            ?   [
+                'url' => route('two-factor.recovery-codes'),
+                'method' => 'get'
+            ]
+            :   null,
 
-    Route::post('/forgot-password', [PasswordController::class, 'forgot'])
-        ->name('password.email');
+        'recoveryCodesRegenerate' => $twoFactorIsEnabled 
+            ?   [
+                'url' => route('two-factor.regenerate-recovery-codes'),
+                'method' => 'post'
+            ]
+            :   null,
+        
+        'qr' => $twoFactorIsEnabled 
+            ?   null
+            :   [
+                'url' => route('two-factor.qr-code'),
+                'method' => 'get'
+            ],
 
-    Route::post('password/reset', [PasswordController::class, 'change'])
-        ->name('password.change');
-});
+        'confirm' => $twoFactorIsEnabled 
+            ?   null
+            :   [
+                'url' => route('two-factor.confirm'),
+                'method' => 'post'
+            ],
+
+        'twoFactorIsEnabled' => $twoFactorIsEnabled,
+    ]);
+})
+    ->middleware(['auth:web', 'password.confirm'])
+    ->name('two-factor-settings');

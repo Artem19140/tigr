@@ -53,13 +53,13 @@ const rules = useValidationRules()
             :rules="[...rules.required]"
         />
 
-        <!-- <v-checkbox
+        <v-checkbox
             v-model="form.rememberMe"
             label="Запомнить меня"
             :error-messages="form.errors.rememberMe"
             density="comfortable"
             hide-details="auto"
-        /> -->
+        />
 
         <div class="pt-2">
             <v-btn

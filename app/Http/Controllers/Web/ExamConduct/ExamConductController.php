@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Web\ExamConduct;
 use App\Http\Resources\Exam\ExamConductResource;
 use App\Models\Enrollment;
 use App\Models\Exam;
-use App\Modules\Exam\ExamGoingRules;
 use App\Modules\ExamConduct\ProtocolCommentRules;
 use App\Modules\ExamConduct\UpdateProtocolComment;
+use App\Modules\ForeignNational\NecessaryDataFilledChecker;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
@@ -26,17 +26,20 @@ class ExamConductController
 {
     #[Get('{exam}/conduct', 'exams.conduct')]
     public function show(
-        Exam $exam,
-        ExamGoingRules $rules
+        Exam $exam
     ): Response {
 
         $exam->load([
             'enrollments' => [
-                'foreignNational',
+                'foreignNational' => fn($q) => $q->withExists(
+                    NecessaryDataFilledChecker::relationsLoadExists()
+                ),
                 'attempt',
             ],
             'type',
         ]);
+
+       
 
         $exam->enrollments = $exam->enrollments
             ->sortBy('foreignNational.surname_normalized');

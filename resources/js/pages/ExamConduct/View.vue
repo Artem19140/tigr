@@ -4,7 +4,7 @@ import EmployeeLayout from '@layouts/EmployeeLayout.vue';
 import { computed, onMounted, onUnmounted, ref} from 'vue';
 import { DateFormatter } from '@helpers/DateFormatter';
 import { ExamConduct } from '@/interfaces/Exam';
-import { mdiCancel, mdiCheckCircle , mdiMagnify, mdiMinus } from '@mdi/js'
+import { mdiAlertCircle, mdiCancel, mdiCheckCircle, mdiMagnify, mdiMinus } from '@mdi/js'
 import ExamLayout from '@/layouts/ExamLayout.vue';
 import EnrollmentConductActions from './Components/EnrollmentConductActions.vue';
 
@@ -147,9 +147,22 @@ const search = ref<string>('')
                                     color="error"
                                     size="18"
                                 />
+
+                                
                             </template>
                         </v-tooltip>
+
+                        <!-- <v-icon
+                            v-if="item.foreignNational.needFillData.needFill"
+                            v-bind="props"
+                            :icon="mdiAlertCircle"
+                            color="error"
+                            size="18"
+                            v-tooltip="'Не все обязательные поля заполнены'"
+                        /> -->
                     </div>
+
+                    
                 </template>
 
                 <template #item.startedAt="{ item }">

@@ -8,6 +8,7 @@ import EnrollmentModal from './Components/EnrollmentModal.vue';
 import { computed, onMounted, ref } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 import { useFileViewer } from '@/composables/useFileViewer.js';
+import { mdiAlertCircleOutline, mdiArrowRight } from '@mdi/js';
 
 const props = defineProps<{
 	foreignNational:{
@@ -19,7 +20,11 @@ const props = defineProps<{
         mimes: Array<string>,
         maxSizeMb: number
     },
-    redirectUrl: string | undefined
+    redirectUrl: string | undefined,
+    // needFillData: {
+    //     needFill: boolean,
+    //     emptyFields: Array<string>
+    // }
 }>()
 
 defineOptions({
@@ -119,6 +124,66 @@ onMounted(() => {
                     >Записать</v-btn>
                 </div>
             </div>
+
+            
+            <!-- <v-card
+                v-if="needFillData.needFill"
+                color="error"
+                variant="tonal"
+            >
+                <v-card-text class="pa-4">
+                    <div class="d-flex align-center ga-3">
+                        <v-avatar
+                            color="error"
+                            variant="flat"
+                            size="44"
+                        >
+                            <v-icon
+                                :icon="mdiAlertCircleOutline"
+                                color="white"
+                                size="26"
+                            />
+                        </v-avatar>
+
+                        <div class="flex-grow-1">
+                            <div class="text-subtitle-1 font-weight-bold">
+                                Не все обязательные поля заполнены
+                            </div>
+
+                            <div class="text-body-2 mt-1">
+                                <div class="mb-2">
+                                    Для продолжения необходимо заполнить:
+                                </div>
+
+                                <div class="d-flex flex-wrap ga-2">
+                                    <v-chip
+                                        v-for="(field, index) in needFillData.emptyFields"
+                                        :key="index"
+                                        color="error"
+
+                                        size="small"
+                                    >
+                                        {{ field }}
+                                    </v-chip>
+                                </div>
+                            </div>
+                        </div>
+
+                        <v-btn
+                            color="error"
+                            variant="flat"
+                            :append-icon="mdiArrowRight"
+                            class="text-none"
+                            @click="router.visit(editUrl, {
+                                replace: true
+                            })"
+                        >
+                            Заполнить
+                        </v-btn>
+                    </div>
+                </v-card-text>
+            </v-card> -->
+
 
             <v-card>
                 <v-card-text>

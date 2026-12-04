@@ -17,6 +17,8 @@ class ForeignNationalDocument extends Model
     use LogsActivity;
 
     public const int MAX_SIZE_MB = 20;
+    public const string PASSPORT = 'passport';
+    public const string PASSPORT_TRANSLATE = 'passport_translate';
 
     public static function allowedMimes(): array
     {

@@ -10,7 +10,8 @@ class MainMenuNavigation
 {
     public function __construct(
         protected ReportNavigation $reportNavigation,
-        protected CenterManageNavigation $centerManageNavigation
+        protected CenterManageNavigation $centerManageNavigation,
+        protected PlatformManagingNavigation $platformManagingNavigation
     ) {}
 
     public function resolve(Employee $employee)
@@ -51,29 +52,8 @@ class MainMenuNavigation
             'admin' => [
                 'url' => null,
                 'can' => $employee->can('platform-manage'),
-                'submenu' => [
-                    'logs' => [
-                        'url' => route('platform-admin.logs', [], false),
-                        'label' => 'Логи',
-                    ],
-                    'commands' => [
-                        'url' => route('platform-admin.commands', [], false),
-                        'label' => 'Команды',
-                    ],
-                    'healthCheck' => [
-                        'url' => route('platform-admin.health-check', [], false),
-                        'label' => 'Проверка',
-                    ],
-                    'rolesMatrix' => [
-                        'url' => route('platform-admin.roles-matrix', [], false),
-                        'label' => 'Матрица ролей',
-                    ],
-                    'audit' => [
-                        'url' => route('platform-admin.audit', [], false),
-                        'label' => 'Аудит',
-                    ],
-                ],
-            ],
+                'submenu' => $this->platformManagingNavigation->resolve()
+            ]
         ])
             ->filter(fn ($item) => $item['can'])
             ->map(function (array $item, $key) {

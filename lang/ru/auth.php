@@ -13,8 +13,8 @@ return [
     |
     */
 
-    'failed' => 'These credentials do not match our records.',
-    'password' => 'The provided password is incorrect.',
+    'failed' => 'Данные учетные данные не найдены.',
+    'password' => 'Неверный пароль.',
     'throttle' => 'Слишком много попыток входа. Пожалуйста, попробуйте через :seconds секунд.',
 
 ];

@@ -12,14 +12,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Fortify\TwoFactorAuthenticatable;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
 class Employee extends Authenticatable
 {
-    use HasFactory, Notifiable;
     /** @use HasFactory<EmployeeFactory> */
     use HasFactory, Notifiable;
+    use TwoFactorAuthenticatable;
 
     use LogsActivity;
 

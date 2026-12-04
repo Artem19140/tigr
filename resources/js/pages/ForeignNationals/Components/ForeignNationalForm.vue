@@ -66,6 +66,10 @@ const search = () => {
         return
     }
 
+    if(suggestions.value.includes(form.value.addressReg)){
+        return 
+    }
+
     addressesSuggestionsApi.cancel()
     addressesSuggestionsApi.suggestion = form.value.addressReg
 

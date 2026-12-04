@@ -81,7 +81,11 @@ export interface ForeignNationalCreate extends Omit<ForeignNational,
 export interface ForeignNationalEnrollment{
   id:number
   fullName:string
-  dateBirth:string
+  dateBirth:string,
+  // needFillData: {
+  //     needFill:boolean,
+  //     emptyFields: Array<string>
+  // }
 }
 
 export interface ForeignNationalIndex{
