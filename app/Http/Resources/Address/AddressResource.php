@@ -18,8 +18,17 @@ class AddressResource extends JsonResource
             'address' => $this->address,
             'id' => $this->id,
             'capacity' => $this->capacity,
-            'examsExists' => $this->examsExists ?? null,
+            'examsExists' => false,// $this->examsExists ?? null,
             'isActive' => $this->is_active,
+            'region' => $this->region,
+            'city' => $this->city,
+            'street' => $this->street,
+            'house' => $this->house,
+            'building' => $this->building,
+            'floor' => $this->floor,
+            'room_type' => $this->room_type,
+            'room' => $this->room,
+
         ];
     }
 }

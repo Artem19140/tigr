@@ -37,17 +37,18 @@ const items = [
 ]
 </script>
 
+
 <template>
     <Head title="ФИС ФРДО" />
 
     <v-container>
-        <div class="mx-auto max-w-xl">
+        <div class="mx-auto" style="max-width: 36rem;">
             <v-card
                 title="ФИС ФРДО"
                 subtitle="Выберите тип и дату для формирования данных."
             >
                 <v-card-text class="px-6">
-                    <div class="space-y-5">
+                    <div class="d-flex flex-column ga-4">
                         <v-autocomplete
                             v-model="http.type"
                             label="Тип"
@@ -69,15 +70,17 @@ const items = [
                             density="comfortable"
                         />
                     </div>
-                </v-card-text>
 
-                <v-card-text class="px-6 pb-6">
-                    <div class="rounded-lg bg-gray-50 px-4 py-3 text-center text-sm leading-relaxed text-medium-emphasis">
-                        Все попытки за выбранный день должны быть
-                        закончены и проверены.
-                    </div>
+                    <v-alert
+                        type="info"
+                        variant="tonal"
+                        density="comfortable"
+                        class="mt-5"
+                    >
+                        Все попытки за выбранный день должны быть закончены и проверены.
+                    </v-alert>
 
-                    <div class="mt-4 flex justify-end">
+                    <div class="d-flex justify-end mt-5">
                         <v-btn
                             color="primary"
                             :disabled="
@@ -87,7 +90,9 @@ const items = [
                             "
                             :loading="http.processing"
                             @click="download"
-                        >Выгрузить</v-btn>
+                        >
+                            Выгрузить
+                        </v-btn>
                     </div>
                 </v-card-text>
             </v-card>

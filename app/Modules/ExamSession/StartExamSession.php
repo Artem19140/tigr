@@ -27,8 +27,12 @@ final class StartExamSession
         return DB::transaction(function () use ($enrollment) {
             $exam = Exam::find($enrollment->exam_id);
 
+            $exam->load([
+                'type.version' => fn($q) => $q->validAt($exam->begin_time)
+            ]);
+
             if (! $exam) {
-                Log::critical('exam_not_found', [
+                Log::critical('Exam not found', [
                     'enrollment_id' => $enrollment->id,
                     'exam_id' => $enrollment->exam_id,
                 ]);

@@ -2,10 +2,10 @@
 import { ref, computed } from 'vue'
 import { Head, useForm } from '@inertiajs/vue3'
 import { mdiShieldLockOutline } from '@mdi/js'
-import { HttpUrl } from '@/interfaces/Interfaces'
+import { Endpoint } from '@/interfaces/Interfaces'
 
 const props = defineProps<{
-    twoFactorLogin: HttpUrl
+    twoFactorLogin: Endpoint
 }>()
 
 const isRecovery = ref(false)
@@ -43,11 +43,11 @@ const toggleMode = () => {
 
 <template>
     <Head title="2fa" />
-    <v-container class="fill-height d-flex align-center justify-center">
+
+    <v-container class="fill-height d-flex align-center justify-center py-6">
         <v-card
             width="100%"
-            max-width="420"
-            rounded="lg"
+            max-width="440"
         >
             <v-card-text class="pa-6 pa-sm-8">
                 <div class="text-center mb-6">
@@ -55,7 +55,6 @@ const toggleMode = () => {
                         color="primary"
                         variant="tonal"
                         size="56"
-                        rounded="lg"
                         class="mb-4"
                     >
                         <v-icon
@@ -64,19 +63,19 @@ const toggleMode = () => {
                         />
                     </v-avatar>
 
-                    <div class="text-h5 font-weight-medium mb-2">
+                    <h1 class="text-headline-small text-high-emphasis mb-2">
                         {{ isRecovery
                             ? 'Код восстановления'
                             : 'Двухфакторная аутентификация'
                         }}
-                    </div>
+                    </h1>
 
-                    <div class="text-body-2 text-medium-emphasis">
+                    <p class="text-body-medium text-medium-emphasis">
                         {{ isRecovery
                             ? 'Введите один из сохранённых кодов восстановления.'
                             : 'Введите код из приложения-аутентификатора, чтобы продолжить вход.'
                         }}
-                    </div>
+                    </p>
                 </div>
 
                 <v-otp-input
@@ -95,17 +94,18 @@ const toggleMode = () => {
                     autocomplete="off"
                     autofocus
                     :error-messages="recoveryCodeApi.errors.recovery_code"
+                    :disabled="recoveryCodeApi.processing"
                 />
 
                 <v-btn
                     color="primary"
                     block
                     size="large"
-                    :disabled="isRecovery
-                        ? !recoveryCodeApi.recovery_code.trim()
-                        : codeApi.code.length !== 6"
-                    :loading="form.processing"
                     class="mt-4"
+                    :disabled="isRecovery
+                        ? !recoveryCodeApi.recovery_code.trim() || recoveryCodeApi.processing
+                        : codeApi.code.length !== 6 || codeApi.processing"
+                    :loading="form.processing"
                     @click="submit"
                 >
                     Подтвердить
@@ -113,7 +113,7 @@ const toggleMode = () => {
 
                 <v-divider class="my-5" />
 
-                <div class="text-body-2 text-medium-emphasis text-center mb-2">
+                <div class="text-body-small text-medium-emphasis text-center mb-2">
                     {{ isRecovery
                         ? 'Есть доступ к приложению-аутентификатору?'
                         : 'Нет доступа к приложению?'

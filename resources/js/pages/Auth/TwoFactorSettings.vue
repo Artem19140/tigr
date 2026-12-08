@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import { useConfirm } from '@/composables/useConfirm';
-import { HttpUrl } from '@/interfaces/Interfaces';
+import { Endpoint } from '@/interfaces/Interfaces';
 import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
 import { Head, router, useHttp } from '@inertiajs/vue3';
-import { mdiCheckCircleOutline, mdiShieldLockOutline, mdiShieldPlusOutline } from '@mdi/js';
+import { mdiCheckCircleOutline, mdiShieldCheckOutline, mdiShieldLockOutline, mdiShieldPlusOutline } from '@mdi/js';
 import { ref } from 'vue';
 import TwoFactorCodesCard from './Components/TwoFactorCodesCard.vue';
 
 const props = defineProps<{
-    enableTwoFactor: HttpUrl | null,
-    recoveryCodes: HttpUrl | null,
-    recoveryCodesRegenerate: HttpUrl | null,
-    qr: HttpUrl | null,
-    confirm: HttpUrl | null,
+    enableTwoFactor: Endpoint | null,
+    recoveryCodes: Endpoint | null,
+    recoveryCodesRegenerate: Endpoint | null,
+    qr: Endpoint | null,
+    confirm: Endpoint | null,
     twoFactorIsEnabled: boolean
 }>()
 
@@ -69,42 +69,41 @@ const confirm = () => {
 
 <template>
     <Head title="Двухфакторная аутентификация" />
-    <v-container>
-        <div class="max-w-xl m-auto">
-            <div class="mb-6">
-                <div class="text-h5 font-weight-medium mb-2">
-                    Безопасность аккаунта
-                </div>
 
-                <div class="text-body-2 text-medium-emphasis">
+    <v-container class="py-6">
+        <div class="mx-auto" style="max-width: 36rem;">
+            <header class="mb-6">
+                <h1 class="text-headline-medium text-high-emphasis">
+                    Безопасность аккаунта
+                </h1>
+
+                <p class="text-body-medium text-medium-emphasis mt-2">
                     Управление двухфакторной аутентификацией и кодами восстановления.
-                </div>
-            </div>
+                </p>
+            </header>
 
             <v-card
+                v-if="!qrCode"
                 class="mb-5"
-                v-if="! qrCode"
             >
                 <v-card-text class="pa-5">
-                    <div class="d-flex align-center justify-space-between ga-4">
-                        <div class="d-flex align-center ga-3">
-                            <v-avatar
-                                color="primary"
-                                variant="tonal"
-                                rounded="lg"
-                                size="44"
-                            >
-                                <v-icon :icon="mdiShieldLockOutline" />
-                            </v-avatar>
+                    <div class="d-flex align-center ga-3">
+                        <v-avatar
+                            color="primary"
+                            variant="tonal"
+                            rounded="lg"
+                            size="48"
+                        >
+                            <v-icon :icon="mdiShieldLockOutline" size="26" />
+                        </v-avatar>
 
-                            <div>
-                                <div class="text-subtitle-1 font-weight-medium">
-                                    Двухфакторная аутентификация
-                                </div>
+                        <div class="flex-grow-1" style="min-width: 0;">
+                            <div class="text-title-medium text-high-emphasis">
+                                Двухфакторная аутентификация
+                            </div>
 
-                                <div class="text-body-2 text-medium-emphasis">
-                                    Дополнительная защита при входе в аккаунт
-                                </div>
+                            <div class="text-body-small text-medium-emphasis mt-1">
+                                Дополнительная защита при входе в аккаунт
                             </div>
                         </div>
 
@@ -131,65 +130,110 @@ const confirm = () => {
                         </v-chip>
                     </div>
 
-                    <v-divider class="my-4" v-if="! twoFactorIsEnabled" />
+                    <template v-if="enableTwoFactor">
+                        <v-divider class="my-4" />
 
-                    <v-btn
-                        color="primary"
-                        variant="flat"
-                        block
-                        v-if="enableTwoFactor"
-                        :loading="enableApi.processing"
-                        @click="enable"
-                    >
-                        <v-icon
-                            start
-                            :icon="mdiShieldPlusOutline"
-                        />
-                        Подключить двухфакторную аутентификацию
-                    </v-btn>
+                        <v-btn
+                            color="primary"
+                            variant="flat"
+                            block
+                            size="large"
+                            :loading="enableApi.processing"
+                            @click="enable"
+                        >
+                            <v-icon
+                                start
+                                :icon="mdiShieldPlusOutline"
+                            />
+                            Подключить двухфакторную аутентификацию
+                        </v-btn>
+                    </template>
                 </v-card-text>
             </v-card>
 
-            <v-card v-if="qrCode">
-                <v-card-title>
-                    Настройка двухфакторной аутентификации
-                </v-card-title>
+            <v-card v-if="qrCode" class="mb-5">
+                <v-card-text class="pa-5">
+                    <div class="d-flex align-center ga-3 mb-5">
+                        <v-avatar
+                            color="primary"
+                            variant="tonal"
+                            size="44"
+                        >
+                            <v-icon :icon="mdiShieldPlusOutline" />
+                        </v-avatar>
 
-                <v-card-text>
-                    <div class="text-body-2 text-medium-emphasis mb-4">
-                        Отсканируйте QR-код приложением Google Authenticator
-                        или другим приложением для аутентификации и введите код из 6 цифр.
+                        <div>
+                            <div class="text-title-medium text-high-emphasis">
+                                Настройка двухфакторной аутентификации
+                            </div>
+                            <div class="text-body-small text-medium-emphasis mt-1">
+                                Последний шаг — подтверждение подключения
+                            </div>
+                        </div>
                     </div>
 
-                    <div
-                        class="d-flex justify-center pa-4"
-                        v-html="qrCode"
-                    />
-                </v-card-text>
+                    <v-alert
+                        type="info"
+                        variant="tonal"
+                        density="comfortable"
+                        class="mb-5"
+                    >
+                        Отсканируйте QR-код приложением Google Authenticator
+                        или другим приложением для аутентификации.
+                    </v-alert>
 
-                <v-card-text>
+                    <v-sheet
+                        color="surface"
+                        border
+                        rounded="lg"
+                        class="d-flex justify-center pa-4 mb-5"
+                    >
+                        <div
+                            class="d-flex justify-center"
+                            v-html="qrCode"
+                        />
+                    </v-sheet>
+
+                    <div class="text-title-small text-high-emphasis mb-1">
+                        Подтверждение подключения
+                    </div>
+
+                    <p class="text-body-small text-medium-emphasis mb-4">
+                        Введите шестизначный код из приложения, чтобы завершить настройку.
+                    </p>
+
                     <v-otp-input
                         v-model="confirmApi.code"
                         name="code"
-                        
+                        :disabled="confirmApi.processing"
+                        :error="!!confirmApi.errors.code"
                     />
 
-                    <div
-                        class="text-center text-red-400 min-h-6"
-                    >{{ confirmApi.errors.code }}</div>
+                    <v-alert
+                        v-if="confirmApi.errors.code"
+                        type="error"
+                        variant="tonal"
+                        density="comfortable"
+                        class="mt-3"
+                    >
+                        {{ confirmApi.errors.code }}
+                    </v-alert>
 
-                    <div class="text-center mt-4">
-                    
-                        <v-btn
-                            color="primary"
-                            @click="confirm"
-                            text="Подтвердить"
-                            class="w-full"
-                            :loading="confirmApi.processing"
-                            :disabled="confirmApi.processing || confirmApi.code.length < 6"
+                    <v-btn
+                        color="primary"
+                        block
+                        size="large"
+                        class="mt-5"
+                        :loading="confirmApi.processing"
+                        :disabled="confirmApi.processing || confirmApi.code.length < 6"
+                        @click="confirm"
+                    >
+                        <v-icon
+                            start
+                            :icon="mdiShieldCheckOutline"
                         />
-                        
-                    </div>
+                        Подтвердить и включить
+                    </v-btn>
                 </v-card-text>
             </v-card>
 
@@ -197,8 +241,7 @@ const confirm = () => {
                 :recovery-codes="recoveryCodes"
                 :recovery-codes-regenerate="recoveryCodesRegenerate"
                 :two-factor-is-enabled="twoFactorIsEnabled"
-            />  
-
+            />
         </div>
     </v-container>
 </template>

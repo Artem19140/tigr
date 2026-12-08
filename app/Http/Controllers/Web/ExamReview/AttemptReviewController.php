@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Web\ExamReview;
 
-use App\Enums\TaskType;
 use App\Http\Resources\Attempt\AttemptReviewResource;
 use App\Models\Attempt;
 use App\Models\AttemptAnswer;
@@ -10,6 +9,7 @@ use App\Modules\ExamReview\FinishManualReview;
 use App\Modules\ExamReview\RateAttemptAnswer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
@@ -30,18 +30,18 @@ class AttemptReviewController
     public function show(Attempt $attempt)
     {
         $attempt->load([
-            'taskVariants' => function (BelongsToMany $query) use ($attempt) {
-                $query->whereHas('task', function (Builder $q) {
-                    $q->whereIn('type', TaskType::manualReviewTypes());
-                })
-                    ->with([
-                        'answers',
-                        'task',
-                        'attemptAnswers' => function ($query) use ($attempt) {
-                            $query->where('attempt_id', $attempt->id);
-                        },
-                    ]);
-            },
+            'taskVariants' => fn (BelongsToMany $q) =>
+                $q->whereHas('task', 
+                    fn (Builder $q)  => $q->manualReview()
+                )
+                ->withWhereHas('attemptAnswers', 
+                    fn($q) => $q->where('attempt_id', $attempt->id)
+                )
+                ->with([
+                    'version' => fn(HasOne  $q) => $q->validAt($attempt->started_at),
+                    'answers.version' => fn(HasOne  $q) => $q->validAt($attempt->started_at),
+                    'task',
+                ])
         ]);
 
         $attempt->taskVariants = $attempt

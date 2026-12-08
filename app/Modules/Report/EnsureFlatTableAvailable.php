@@ -7,19 +7,21 @@ use App\Exceptions\BusinessException;
 use App\Models\Attempt;
 use App\Modules\Shared\CenterData;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 
 class EnsureFlatTableAvailable
 {
     public function execute(
         Carbon $dateFrom,
-        Carbon $dateTo
+        Carbon $dateTo,
+        int $examTypeId
     ): void {
         $period = $this->getPeriod(
             $dateFrom,
             $dateTo
         );
 
-        if ($this->hasNoDataFor($period)) {
+        if ($this->hasNoDataFor($period, $examTypeId)) {
             throw new BusinessException(
                 BusinessCode::NoData
             );
@@ -46,11 +48,14 @@ class EnsureFlatTableAvailable
         ];
     }
 
-    protected function hasNoDataFor(array $period): bool
+    protected function hasNoDataFor(array $period, int $examTypeId): bool
     {
         return ! Attempt::query()
             ->whereBetween('created_at', $period)
             ->whereNotNull('reviewed_at')
+            ->whereHas('exam.type', 
+                fn(Builder $q) => $q->where('id', $examTypeId)
+            )
             ->exists();
     }
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useValidationRules } from '@/composables/useValidationRules';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
+import { mdiLockReset } from '@mdi/js';
 
 const props = defineProps<{
     loginUrl: string,
@@ -19,49 +20,63 @@ const page = usePage()
         <title>Сброс пароля</title>
     </Head>
 
-    <v-container class="min-h-screen d-flex align-center justify-center">
-        <v-card 
-            class="w-100 max-w-md mx-auto"
+    <v-container
+        class="d-flex align-center justify-center py-6"
+        style="min-height: 100dvh;"
+    >
+        <v-card
+            class="w-100 mx-auto"
+            max-width="440"
         >
-            <v-card-text class="space-y-8">
-                <div class="text-center">
-                    <div class="text-xl font-semibold tracking-tight text-high-emphasis">
-                        Восстановление пароля
-                    </div>
+            <v-card-text class="pa-6">
+                <div class="text-center mb-8">
+                    <v-avatar
+                        color="primary"
+                        variant="tonal"
+                        size="56"
+                        class="mb-4"
+                    >
+                        <v-icon :icon="mdiLockReset" size="28" />
+                    </v-avatar>
 
-                    <div class="mt-2 text-sm leading-relaxed text-medium-emphasis">
+                    <h1 class="text-headline-small text-high-emphasis">
+                        Восстановление пароля
+                    </h1>
+
+                    <p class="text-body-medium text-medium-emphasis mt-2">
                         Введите адрес электронной почты, указанный при регистрации.
                         Мы отправим ссылку для сброса пароля.
-                    </div>
+                    </p>
                 </div>
 
-                <div class="space-y-4">
-                    <v-text-field
-                        v-model="form.email"
-                        label="E-mail"
-                        placeholder="example@mail.ru"
-                        type="email"
-                        :error-messages="form.errors.email || page.props.errors.status"
-                        :disabled="form.processing"
-                        :rules="[...rules.required, ...rules.email]"
-                        variant="outlined"
-                        density="comfortable"
-                        hide-details="auto"
-                    />
-                </div>
+                <v-text-field
+                    v-model="form.email"
+                    label="E-mail"
+                    placeholder="example@mail.ru"
+                    type="email"
+                    :error-messages="form.errors.email || page.props.errors.status"
+                    :disabled="form.processing"
+                    :rules="[...rules.required, ...rules.email]"
+                    variant="outlined"
+                    density="comfortable"
+                    hide-details="auto"
+                />
 
-                <div class="flex flex-col gap-2">
+                <div class="d-flex flex-column ga-2 mt-6">
                     <v-btn
                         color="primary"
+                        size="large"
+                        block
                         :disabled="form.processing || !form.email"
                         :loading="form.processing"
-                        class="w-full"
                         @click="form.post(forgotUrl)"
-                    >Прислать ссылку</v-btn>
+                    >
+                        Прислать ссылку
+                    </v-btn>
 
                     <v-btn
                         variant="text"
-                        class="w-full"
+                        block
                         :disabled="form.processing"
                         @click="router.visit(loginUrl)"
                     >

@@ -22,6 +22,8 @@ const props = defineProps<{
 const back = useForm()
 </script>
 
+
+
 <template>
     <Head>
         <title>Говорение — проверка</title>
@@ -29,8 +31,8 @@ const back = useForm()
 
     <AttemptCheckHeader :attempt="attempt.data" />
 
-    <v-container class="py-6">
-        <div class="mx-auto max-w-7xl">
+    <v-container fluid class="py-6">
+        <div class="mx-auto" style="max-width: 1800px;">
             <div class="mb-4">
                 <v-btn
                     variant="text"
@@ -38,23 +40,24 @@ const back = useForm()
                     :prepend-icon="mdiArrowLeft"
                     :disabled="back.processing"
                     :loading="back.processing"
-                    class="-ml-2 text-gray-600"
                     @click="back.get(backUrl)"
                 >
                     Экран экзамена
                 </v-btn>
             </div>
 
-            <div class="flex items-start gap-5">
-                <main class="min-w-0 flex-1">
+            <v-row align="start">
+                <v-col cols="12" lg="9">
                     <TasksList
                         :tasks="attempt.data.tasks"
                         :checking="true"
                         class="mb-5"
                     />
 
-                    <div class="flex flex-col items-center gap-3 border-t border-gray-200 pt-5">
-                        <div class="text-center text-sm text-medium-emphasis">
+                    <v-divider class="mb-5" />
+
+                    <div class="d-flex flex-column align-center ga-3">
+                        <div class="text-body-small text-medium-emphasis text-center">
                             Выставить баллы возможно будет позднее.
                         </div>
 
@@ -63,14 +66,36 @@ const back = useForm()
                             :disabled="back.processing"
                             :loading="back.processing"
                             @click="back.get(backUrl)"
-                        >Экран экзамена</v-btn>
+                        >
+                            Экран экзамена
+                        </v-btn>
                     </div>
-                </main>
+                </v-col>
 
-                <AttemptCheckingSidePanel
-                    :attempt="attempt.data"
-                />
-            </div>
+                <v-col cols="12" lg="3">
+                    <div
+                        class="d-none d-lg-block position-fixed"
+                        style="
+                            top: 100px;
+                            right: 24px;
+                            width: min(22vw, 420px);
+                            max-height: calc(100dvh - 48px);
+                            overflow-y: auto;
+                        "
+                    >
+                        <AttemptCheckingSidePanel
+                            :attempt="attempt.data"
+                        />
+                    </div>
+
+                    <div class="d-lg-none">
+                        <AttemptCheckingSidePanel
+                            :attempt="attempt.data"
+                        />
+                    </div>
+                </v-col>
+            </v-row>
         </div>
     </v-container>
 </template>
+

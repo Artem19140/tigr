@@ -18,6 +18,7 @@ enum BusinessCode: string
     case HasNoRoleExaminer = 'has_no_role_examier';
 
     case EnrollmentNotExists = 'enrollment_not_exists';
+    case EnrollmentsNotExists = 'enrollments_not_exists';
     case EnrollmentAlreadyExists = 'enrollment_already_exists';
     case EnrollmentWindowClosed = 'enrollment_window_closed';
     case EnrollmentsConflict = 'enrollments_conflict';
@@ -53,4 +54,6 @@ enum BusinessCode: string
     case AttemptHasNoSpeaking = 'attempt_has_no_speaking';
 
     case EmployeeAlreadyFired = 'employee_already_fired';
+
+    case DirectorRoleNotAssigned = 'director_role_not_assigned';
 }

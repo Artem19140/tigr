@@ -2,7 +2,7 @@
 import { Task } from '@/interfaces/Task';
 import { useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import { mdiCheckCircle, mdiRefresh } from '@mdi/js'
+import { mdiAlertCircleOutline, mdiCheckCircle, mdiLockOutline, mdiRefresh } from '@mdi/js'
 
 const props = defineProps<{
     task: Task,
@@ -42,6 +42,7 @@ const marks = computed(() =>
 )
 </script>
 
+
 <template>
     <div>
         <v-autocomplete
@@ -49,22 +50,27 @@ const marks = computed(() =>
             :label="`Выберите балл от 0 до ${task.mark}`"
             :items="marks"
             item-title="mark"
-            :disabled="form.processing || readonly"
             :readonly="readonly"
+            :disabled="form.processing"
             :error-messages="form.errors.mark"
             variant="outlined"
             density="comfortable"
             hide-details="auto"
             @update:model-value="rate"
         />
+
         <div
-            class="text-xs text-grey mt-2"
             v-if="readonly"
+            class="d-flex align-center ga-2 mt-2 text-body-small text-medium-emphasis"
         >
+            <v-icon
+                :icon="mdiLockOutline"
+                size="16"
+            />
             Попытка проверена, оценка недоступна
         </div>
 
-        <div class="mt-2 flex min-h-6 items-center gap-2 px-1">
+        <div class="d-flex align-center flex-wrap ga-2 mt-2 px-1">
             <template v-if="form.processing">
                 <v-progress-circular
                     indeterminate
@@ -73,7 +79,7 @@ const marks = computed(() =>
                     color="primary"
                 />
 
-                <span class="text-xs text-medium-emphasis">
+                <span class="text-body-small text-medium-emphasis">
                     Сохраняем...
                 </span>
             </template>
@@ -82,22 +88,28 @@ const marks = computed(() =>
                 <v-icon
                     :icon="mdiCheckCircle"
                     size="16"
-                    class="text-green-600"
+                    color="success"
                 />
 
-                <span class="text-xs font-medium text-green-600">
+                <span class="text-body-small font-weight-medium text-success">
                     Сохранено
                 </span>
             </template>
 
             <template v-else-if="error">
-                <span class="text-xs font-medium text-red-600">
+                <v-icon
+                    :icon="mdiAlertCircleOutline"
+                    size="16"
+                    color="error"
+                />
+
+                <span class="text-body-small font-weight-medium text-error">
                     Не удалось сохранить
                 </span>
 
                 <v-btn
-                    size="x-small"
-                    variant="tonal"
+                    size="small"
+                    variant="text"
                     color="error"
                     :prepend-icon="mdiRefresh"
                     :disabled="form.processing"

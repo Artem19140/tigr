@@ -18,30 +18,47 @@ const destroy = async () => {
 
 <template>
     <v-card>
-        <v-card-title>
+        <v-card-title class="text-title-medium text-high-emphasis text-break">
             {{ session.userAgent }}
         </v-card-title>
 
-        <v-card-text>
-            <div class="space-y-2">
-                <p>
-                    IP-адрес: {{ session.ipAddress }}
-                </p>
+        <v-card-text class="pt-0">
+            <div class="d-flex flex-column ga-3">
+                <div class="d-flex flex-column">
+                    <span class="text-body-small text-medium-emphasis">
+                        IP-адрес
+                    </span>
+                    <span class="text-body-medium text-high-emphasis">
+                        {{ session.ipAddress }}
+                    </span>
+                </div>
 
-                <p>
-                    Последняя активность: {{ session.lastActivity }}
-                </p>
+                <v-divider />
+
+                <div class="d-flex flex-column">
+                    <span class="text-body-small text-medium-emphasis">
+                        Последняя активность
+                    </span>
+                    <span class="text-body-medium text-high-emphasis">
+                        {{ session.lastActivity }}
+                    </span>
+                </div>
             </div>
         </v-card-text>
 
-        <v-card-actions v-if="!session.isCurrent && session.deleteUrl">
+        <v-card-actions
+            v-if="!session.isCurrent && session.deleteUrl"
+            class="pt-0"
+        >
             <v-spacer />
 
             <v-btn
                 color="error"
                 variant="text"
+                size="small"
                 @click="destroy"
             >
+                <v-icon icon="mdi-logout" start />
                 Завершить сессию
             </v-btn>
         </v-card-actions>

@@ -6,6 +6,7 @@ import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
 import { ref } from 'vue';
 import { Address } from '@/interfaces/Address.js';
 import { Employee } from '@/interfaces/Employee.js';
+import { Endpoint } from '@/interfaces/Interfaces.js';
 
 const props = defineProps<{
     addresses:{
@@ -17,8 +18,10 @@ const props = defineProps<{
     examTypes:{
         data:ExamType[]
     },
-    backUrl: string,
-    storeUrl: string
+    actions: {
+        back:  Endpoint,
+        store: Endpoint
+    }
 }>()
 
 defineOptions({
@@ -36,17 +39,22 @@ const http = useHttp<ExamForm>({
 })
 const form = ref()
 
-const create = async () => {
+const store = async () => {
     const {valid} = await  form.value.validate()
     if(!valid) return
 
-    http.post(props.storeUrl, {
-        onSuccess: () => back(),
-    })   
+    http.submit( 
+        props.actions.store.method, 
+        props.actions.store.url, {
+            onSuccess: () => back(),
+        }
+    )   
 }
 
 const back = () => {
-    router.visit(props.backUrl)
+    router.visit(props.actions.back.url,{
+        method:props.actions.back.method
+    })
 }
 </script>
 
@@ -55,10 +63,8 @@ const back = () => {
 
     <v-container>
         <div class="mx-auto max-w-2xl">
-            <v-card
-                title="Создание экзамена"
-                subtitle="Укажите параметры экзамена и сохраните его."
-            >
+            <h1 class="text-headline-medium mb-8">Создание экзамена</h1>
+            <v-card>
                 <v-card-text>
                     <v-form ref="form">
                         <ExamCreateForm
@@ -70,24 +76,27 @@ const back = () => {
                     </v-form>
                 </v-card-text>
 
-                <v-card-text>
-                    <div class="flex justify-end gap-2">
-                        <v-btn
-                            variant="text"
-                            :disabled="http.processing"
-                            @click="back"
-                        >
-                            Отмена
-                        </v-btn>
+                <v-card-actions class="pa-4">
+                    <v-spacer />
 
-                        <v-btn
-                            color="primary"
-                            :disabled="http.processing"
-                            :loading="http.processing"
-                            @click="create"
-                        >Добавить</v-btn>
-                    </div>
-                </v-card-text>
+                    <v-btn
+                        variant="text"
+                        :disabled="http.processing"
+                        @click="back"
+                    >
+                        Отмена
+                    </v-btn>
+
+                    <v-btn
+                        color="primary"
+                        variant="flat"
+                        :disabled="http.processing"
+                        :loading="http.processing"
+                        @click="store"
+                    >
+                        Добавить
+                    </v-btn>
+                </v-card-actions>
             </v-card>
         </div>
     </v-container>

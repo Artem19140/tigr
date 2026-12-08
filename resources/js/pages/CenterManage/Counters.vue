@@ -16,24 +16,28 @@ defineOptions({
 })
 </script>
 
+
 <template>
     <Head>
-        <title>Счетчики</title>
+        <title>Счётчики</title>
     </Head>
+
     <v-container max-width="700">
-        <div v-if="counters?.data.length" class="flex flex-col gap-12">
+        <div
+            v-if="counters?.data.length"
+            class="d-flex flex-column ga-6"
+        >
             <CounterCard
                 v-for="counter in counters.data"
                 :key="counter.id"
                 :counter="counter"
             />
-
         </div>
 
         <v-empty-state
             v-else
             :icon="mdiCounter"
-            title="Счетчиков пока нет"
+            title="Счётчиков пока нет"
         />
     </v-container>
 </template>

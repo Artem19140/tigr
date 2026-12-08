@@ -21,6 +21,14 @@ Schedule::call(function () {
     app(CloseAbandonedAttempts::class)->execute();
 })->everyFiveMinutes();
 
+Artisan::command('close-abandoned-attempts', 
+    fn() =>app(CloseAbandonedAttempts::class)->execute()
+);
+
+Artisan::command('close-expired-codes', 
+    fn() =>app(ClearExpiredExamCodes::class)->execute()
+);
+
 Artisan::command('deploy', function () {
     $result = Process::timeout(minutes(5))
         ->run('cd /var/www/tigr && /var/www/tigr/up.bash >> /var/www/tigr/git.log 2>&1');

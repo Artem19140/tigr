@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web\CenterManagement;
 
+use App\Http\Requests\Address\AddressStoreRequest;
 use App\Http\Resources\Address\AddressIndexResource;
 use App\Http\Resources\Address\AddressResource;
 use App\Models\Address;
@@ -53,17 +54,11 @@ class AddressController
     #[Post('addresses', 'addresses.store')]
     #[Authorize('create', Address::class)]
     public function store(
-        Request $request
+        AddressStoreRequest $request
     ): RedirectResponse {
-
-        $request->validate([
-            'address' => ['required', 'string'],
-            'capacity' => ['required', 'integer', 'min:1'],
-        ]);
-
         Address::create([
-            'address' => $request->input('address'),
-            'capacity' => $request->input('capacity'),
+            ...$request->validated(),
+            'address' => 'deprecated_field',
             'creator_id' => $request->user()->id,
         ]);
 
@@ -87,22 +82,19 @@ class AddressController
     #[Patch('center-manage/addresses/{address}', 'addresses.update')]
     #[Authorize('update', 'address')]
     public function update(
-        Request $request,
+        AddressStoreRequest $request,
         Address $address
     ): RedirectResponse {
-        $request->validate([
-            'address' => ['required', 'string'],
-            'capacity' => ['required', 'integer', 'min:1'],
-        ]);
-
         if (! $address->exams()->exists()) {
-            $address->address = $request->input('address');
+            $address->update([
+                $request->validated()
+            ]);
+        } else {
+            $address->update([
+                'capacity' => $request->input('capacity'),
+            ]);
         }
-
-        $address->update([
-            'capacity' => $request->input('capacity'),
-        ]);
-
+        
         return redirect()->route('addresses.index');
     }
 

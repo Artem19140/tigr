@@ -1,39 +1,23 @@
-<?php
+<?php 
 
-namespace App\Http;
+namespace App\Http\Controllers\Web\ForeignNational;
 
+use App\Models\ForeignNational;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
-class RedirectResolver
+class ForeignNationalRouteResolver
 {
-    public function execute(): string
+    public function resolve(ForeignNational $foreignNational): string
     {
-        $webGuard = Auth::guard('web');
-
-        if ($webGuard->check()) {
-            $employee = $webGuard->user();
-
-            return $employee->resolveRedirect();
-        }
-
-        $foreignNationalGuard = Auth::guard('foreignNationals');
-
-        if (! $foreignNationalGuard->check()) {
-            Log::critical('No authenticated user in supported guards');
-            abort(500);
-        }
-
-        $foreignNational = $foreignNationalGuard->user();
-
         $enrollment = $foreignNational->latestEnrollment;
 
         if (! $enrollment) {
-            Log::critical('Foreign national has no enrollment', [
+            Log::warning('Foreign national has no enrollment', [
                 'foreign_national_id' => $foreignNational->id,
             ]);
 
-            $foreignNationalGuard->logout();
+            Auth::guard('foreignNationals')->logout();
 
             return route('login');
         }
@@ -58,4 +42,5 @@ class RedirectResolver
 
         return route('attempts.show', ['attempt' => $attempt]);
     }
+    
 }

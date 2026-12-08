@@ -50,4 +50,10 @@ return [
     BusinessCode::NoDataForReport->value => 'Нет данных для :report',
 
     BusinessCode::EmployeeAlreadyFired->value => 'Сотрудник уже уволен',
+
+    BusinessCode::DirectorRoleNotAssigned->value => 'Роль директора никому не назначена',
+
+    'memorandum' => [
+        BusinessCode::EnrollmentsNotExists->value => 'На выбранную дату нет ни одной записи'
+    ]
 ];

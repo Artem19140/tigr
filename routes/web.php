@@ -13,7 +13,7 @@ Route::middleware([
     ->group(function () {
         require __DIR__.'/exams_types.php';
 
-        Route::get('exams/types', fn () => ExamType::cached());
+        Route::get('exams/types', fn () => ExamType::select(['id', 'name'])->get());
     });
 
 require __DIR__.'/auth.php';

@@ -5,10 +5,13 @@ namespace App\Modules\ExamDocument;
 use App\Enums\ExamDocument;
 use App\Events\ExamDocumentGenerated;
 use App\Models\Attempt;
+use App\Models\AttemptAnswer;
 use App\Models\Block;
+use App\Models\Enrollment;
 use App\Models\Exam;
 use App\Models\Subblock;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class ExamStatementDataBuilder
 {
@@ -26,11 +29,16 @@ class ExamStatementDataBuilder
 
     public function loadRelations(Exam $exam): void
     {
+        //need_versioning
         $exam->loadMissing([
             'type' => [
-                'blocks' => fn (HasMany $q) => $q->orderBy('order'),
-                'blocks.subblocks' => fn (HasMany $q) => $q->orderBy('order'),
-            ],
+                'blocks' => fn (HasMany $q) => 
+                    $q->orderBy('order')
+                        ->with([
+                            'subblocks' => fn(HasMany $q) => $q->orderBy('order')
+                                ->with(['version' => fn(HasOne $q) => $q->validAt($exam->begin_time)])
+                        ]),
+            ], 
             'enrollments' => [
                 'attempt.attemptAnswers.taskVariant.task',
                 'foreignNational',
@@ -105,9 +113,10 @@ class ExamStatementDataBuilder
         }
 
         $blocksHeaders = $exam->type->blocks->map(function (Block $block) {
+            
             $reportableSubblocks = $block->subblocks
-                ->whereNotNull('min_mark')
-                ->map(function ($subblock) {
+                ->filter(fn(Subblock $subblock) => $subblock->minMark())
+                ->map(function (Subblock $subblock) {
                     return [
                         'label' => $subblock->name,
                     ];
@@ -146,7 +155,11 @@ class ExamStatementDataBuilder
             ],
         ];
 
-        return array_merge($headers, $blocksHeaders, $resultsHeaders);
+        return [
+            ...$headers, 
+            ...$blocksHeaders, 
+            ...$resultsHeaders
+        ];
     }
 
     protected function getRows(Exam $exam): array
@@ -154,13 +167,13 @@ class ExamStatementDataBuilder
         $rows = [];
 
         $rows = $exam->enrollments
-            ->map(function ($enrollment) use ($exam) {
+            ->map(function (Enrollment $enrollment) use ($exam) {
                 $attempt = $enrollment->attempt;
 
                 $answers = $attempt?->attemptAnswers ?? collect();
 
                 $answersBySubblock = $answers->groupBy(
-                    fn ($answer) => $answer->taskVariant?->task?->subblock_id
+                    fn (AttemptAnswer $answer) => $answer->taskVariant?->task?->subblock_id
                 );
 
                 $row = [
@@ -209,15 +222,15 @@ class ExamStatementDataBuilder
                                             ->get($subblock->id, collect())
                                             ->sum('mark')
                                         : '',
-
-                                    'min_mark' => $subblock->min_mark,
+  
+                                    'min_mark' => $subblock->minMark(), 
                                 ];
                             });
 
                         if ($block->subblocks->count() > 1) {
                             $result['total'] = $attempt ? $subblocksMarks->sum('total') : '';
                         }
-
+                        //need_change
                         $result['subblocksMarks'] = $subblocksMarks
                             ->whereNotNull('min_mark')
                             ->values();

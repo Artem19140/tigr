@@ -14,11 +14,12 @@ const form = inject<Record<string, any>>('form')
 const checking = inject<boolean>('checking')
 </script>
 
+
 <template>
-    <div class="mx-1 min-w-0">
-        <div class="flex w-full flex-col">
-            <div class="flex min-w-0 items-center gap-1">
-                <span class="shrink-0">{{ prepend }}</span>
+    <div class="mx-1" style="min-width: 0;">
+        <div class="d-flex flex-column w-100">
+            <div class="d-flex align-center ga-1" style="min-width: 0;">
+                <span class="flex-shrink-0">{{ prepend }}</span>
 
                 <v-textarea
                     v-if="form"
@@ -28,16 +29,16 @@ const checking = inject<boolean>('checking')
                     rows="1"
                     auto-grow
                     hide-details
-                    class="min-w-0 flex-grow-1"
+                    class="flex-grow-1"
+                    style="min-width: 0;"
                 />
 
-                <span class="shrink-0">{{ append }}</span>
+                <span class="flex-shrink-0">{{ append }}</span>
             </div>
 
-            <div class="my-1 text-center text-xs text-grey">
+            <div class="my-1 text-center text-body-small text-medium-emphasis">
                 {{ hint }}
             </div>
         </div>
     </div>
 </template>
-

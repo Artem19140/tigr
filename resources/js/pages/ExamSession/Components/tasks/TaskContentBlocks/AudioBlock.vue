@@ -97,137 +97,128 @@ function format(time: number) {
 }
 </script>
 
+
 <template>
-  <div
-    class="w-full rounded-2xl bg-white p-4"
-  >
-    <div class="mb-4 flex items-start gap-3">
-      <div
-        class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
-        :class="
-          audioPlayed
-            ? 'bg-slate-100 text-slate-500'
-            : isAnotherAudioPlaying
-              ? 'bg-slate-100 text-slate-400'
-              : 'bg-blue-50 text-blue-600'
-        "
-      >
-        <v-icon size="17">
-          {{
-            audioPlayed
-              ? mdiCheck
-              : isAnotherAudioPlaying
-                ? mdiVolumeOff
-                : mdiHeadphones
-          }}
-        </v-icon>
-      </div>
+    <v-sheet class="w-100 pa-4" rounded="xl">
+        <div class="d-flex align-start ga-3 mb-4">
+            <v-avatar
+                size="32"
+                :color="
+                    audioPlayed
+                        ? 'surface-variant'
+                        : isAnotherAudioPlaying
+                            ? 'surface-variant'
+                            : 'primary'
+                "
+                variant="tonal"
+            >
+                <v-icon size="17">
+                    {{
+                        audioPlayed
+                            ? mdiCheck
+                            : isAnotherAudioPlaying
+                                ? mdiVolumeOff
+                                : mdiHeadphones
+                    }}
+                </v-icon>
+            </v-avatar>
 
-      <div class="min-w-0 flex-1">
-        <div
-          class="text-sm font-medium"
-          :class="
-            audioPlayed
-              ? 'text-slate-500'
-              : isAnotherAudioPlaying
-                ? 'text-slate-500'
-                : 'text-slate-800'
-          "
-        >
-          {{
-            audioPlayed
-              ? 'Прослушано'
-              : isAnotherAudioPlaying
-                ? 'Аудио недоступно'
-                : 'Однократное прослушивание'
-          }}
+            <div class="flex-grow-1" style="min-width: 0;">
+                <div
+                    class="text-body-medium font-weight-medium"
+                    :class="
+                        audioPlayed || isAnotherAudioPlaying
+                            ? 'text-medium-emphasis'
+                            : 'text-high-emphasis'
+                    "
+                >
+                    {{
+                        audioPlayed
+                            ? 'Прослушано'
+                            : isAnotherAudioPlaying
+                                ? 'Аудио недоступно'
+                                : 'Однократное прослушивание'
+                    }}
+                </div>
+
+                <div
+                    v-if="isAnotherAudioPlaying && !audioPlayed"
+                    class="d-flex align-center ga-2 mt-1 text-body-small text-medium-emphasis"
+                >
+                    <v-icon
+                        icon="mdi-circle"
+                        size="8"
+                        color="primary"
+                    />
+                    Сейчас воспроизводится другая запись
+                </div>
+
+                <div
+                    v-else-if="!audioPlayed"
+                    class="text-body-small text-medium-emphasis mt-1"
+                >
+                    Не закрывайте и не перезагружайте страницу до окончания прослушивания.
+                </div>
+
+                <div
+                    v-else
+                    class="text-body-small text-medium-emphasis mt-1"
+                >
+                    Аудиозапись больше не доступна.
+                </div>
+            </div>
         </div>
 
-        <div
-          v-if="isAnotherAudioPlaying && ! audioPlayed"
-          class="mt-0.5 flex items-center gap-1.5 text-xs text-slate-400"
+        <audio
+            v-if="url"
+            ref="audioRef"
+            :src="url"
+            preload="auto"
+            @timeupdate="onTimeUpdate"
+            @loadedmetadata="onLoaded"
+            @ended="onEnded"
+        />
+
+        <v-sheet
+            class="d-flex align-center ga-3 px-3 py-3"
+            color="surface-variant"
+            rounded="lg"
         >
-          <span
-            class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-blue-400"
-          />
+            <v-btn
+                icon
+                variant="flat"
+                color="primary"
+                size="40"
+                :disabled="audioPlayed || isAnotherAudioPlaying || isCurrentAudioPlaying"
+                class="flex-shrink-0"
+                @click="togglePlay"
+            >
+                <v-icon size="20">
+                    {{ isCurrentAudioPlaying ? '' : mdiPlay }}
+                </v-icon>
+            </v-btn>
 
-          Сейчас воспроизводится другая запись
-        </div>
+            <div
+                class="flex-grow-1"
+                :class="{ 'opacity-50': isAnotherAudioPlaying || audioPlayed }"
+                style="min-width: 0;"
+            >
+                <div
+                    class="position-relative overflow-hidden rounded-pill"
+                    style="height: 6px; background-color: rgba(var(--v-theme-on-surface), 0.12);"
+                >
+                    <div
+                        class="position-absolute rounded-pill bg-primary"
+                        style="top: 0; bottom: 0; left: 0; transition: width 100ms;"
+                        :style="{ width: `${playedTime}%` }"
+                    />
+                </div>
 
-        <div
-          v-else-if="!audioPlayed"
-          class="mt-0.5 text-xs leading-4 text-slate-400"
-        >
-          Не закрывайте и не перезагружайте страницу до окончания
-          прослушивания.
-        </div>
-
-        <div
-          v-else-if="audioPlayed"
-          class="mt-0.5 text-xs leading-4 text-slate-400"
-        >
-          Аудиозапись больше не доступна.
-        </div>
-      </div>
-    </div>
-
-    <audio
-      ref="audioRef"
-      :src="url"
-      preload="auto"
-      v-if="url"
-      @timeupdate="onTimeUpdate"
-      @loadedmetadata="onLoaded"
-      @ended="onEnded"
-    />
-
-    <div
-      class="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all"
-      :class="
-        audioPlayed || isAnotherAudioPlaying
-          ? 'bg-slate-50'
-          : 'bg-slate-50'
-      "
-    >
-
-      <v-btn
-        icon
-        variant="flat"
-        size="40"
-        :disabled="audioPlayed || isAnotherAudioPlaying || isCurrentAudioPlaying"
-        class="!shrink-0 !rounded-full transition-all"
-        :class="
-          isAnotherAudioPlaying
-            ? '!bg-slate-200 !text-slate-400'
-            : '!bg-slate-900 !text-white'
-        "
-        @click="togglePlay"
-      >
-        <v-icon size="20">
-          {{ isCurrentAudioPlaying ? '' : mdiPlay }}
-        </v-icon>
-      </v-btn>
-
-      <div
-        class="min-w-0 flex-1"
-        :class="{ 'opacity-50': isAnotherAudioPlaying || audioPlayed }"
-      >
-        <div
-          class="relative h-1.5 w-full overflow-hidden rounded-full bg-slate-200"
-        >
-          <div
-            class="absolute inset-y-0 left-0 rounded-full bg-blue-500 transition-[width] duration-100"
-            :style="{ width: `${playedTime}%` }"
-          />
-        </div>
-
-        <div
-          class="mt-1.5 flex justify-between text-[11px] font-medium text-slate-400"
-        >
-          <span>{{ format(currentTime) }}</span>
-          <span>{{ format(duration) }}</span>
-        </div>
-      </div>
-    </div>
-  </div>
+                <div class="d-flex justify-space-between mt-2 text-caption text-medium-emphasis font-weight-medium">
+                    <span>{{ format(currentTime) }}</span>
+                    <span>{{ format(duration) }}</span>
+                </div>
+            </div>
+        </v-sheet>
+    </v-sheet>
 </template>

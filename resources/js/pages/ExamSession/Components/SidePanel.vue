@@ -23,35 +23,35 @@ const solved = computed(
 )
 </script>
 
+
 <template>
-    <div class="p-4">
-        
-        <div class="flex items-center justify-center">
+    <div class="pa-4">
+        <div class="d-flex justify-center">
             <Timer />
         </div>
 
-        <div class="my-4 border-t border-gray-200" />
+        <v-divider class="my-4" />
 
         <div>
-            <div class="text-sm font-semibold leading-snug text-high-emphasis">
+            <div class="text-title-small text-high-emphasis">
                 {{ attempt.examName }}
             </div>
 
-            <div class="mt-1 text-xs leading-relaxed text-medium-emphasis">
+            <div class="text-body-small text-medium-emphasis mt-1">
                 {{ attempt.foreignNational.fullName }}
             </div>
         </div>
 
-        <div class="my-4 border-t border-gray-200" />
+        <v-divider class="my-4" />
 
-        <div class="mb-2 flex items-center justify-between">
-            <div class="text-xs font-medium text-medium-emphasis">
+        <div class="d-flex align-center justify-space-between mb-2">
+            <span class="text-body-small font-weight-medium text-medium-emphasis">
                 Задания
-            </div>
+            </span>
 
-            <div class="text-xs font-medium text-medium-emphasis">
+            <span class="text-body-small font-weight-medium text-medium-emphasis">
                 {{ solved }} / {{ attempt.tasks.length }}
-            </div>
+            </span>
         </div>
 
         <v-progress-linear
@@ -63,12 +63,15 @@ const solved = computed(
         />
 
         <TaskSideList :tasks="attempt.tasks" />
-        <div class="text-center mt-4">
-            <v-btn
-                color="primary"
-                :disabled="! canFinish"
-                @click="emit('finish')"
-            >Завершить</v-btn>
-        </div>
+
+        <v-btn
+            block
+            color="primary"
+            class="mt-5"
+            :disabled="!canFinish"
+            @click="emit('finish')"
+        >
+            Завершить
+        </v-btn>
     </div>
 </template>

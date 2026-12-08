@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { Head, router, setLayoutProps, usePoll } from '@inertiajs/vue3'
+import { Head, setLayoutProps, usePoll } from '@inertiajs/vue3'
 import EmployeeLayout from '@layouts/EmployeeLayout.vue';
 import { computed, onMounted, onUnmounted, ref} from 'vue';
 import { DateFormatter } from '@helpers/DateFormatter';
 import { ExamConduct } from '@/interfaces/Exam';
-import { mdiAlertCircle, mdiCancel, mdiCheckCircle, mdiMagnify, mdiMinus } from '@mdi/js'
+import {  mdiCancel, mdiCheckCircle, mdiCommentTextOutline, mdiMagnify, mdiMinus } from '@mdi/js'
 import ExamLayout from '@/layouts/ExamLayout.vue';
 import EnrollmentConductActions from './Components/EnrollmentConductActions.vue';
+import ProtocolCommentDrawer from './Components/ProtocolCommentDrawer.vue';
 
 defineOptions({
   layout: [EmployeeLayout, ExamLayout]
@@ -66,47 +67,64 @@ onUnmounted(()=>{
 })
 
 const search = ref<string>('')
+
+const protocolCommentDrawer = ref(false)
+
 </script>
+
 
 <template>
     <Head>
-        <title>{{ exam.data.shortName }} {{ new DateFormatter(exam?.data.beginTime).format('d.m.Y') }}</title>
+        <title>
+            {{ exam.data.shortName }}
+            {{ new DateFormatter(exam?.data.beginTime).format('d.m.Y') }}
+        </title>
     </Head>
 
     <v-container>
-        <v-card class="max-w-6xl m-auto">
-            <v-card-text class="d-flex justify-space-between align-center py-4 ">
-                <div class="min-w-0">
-                    <div class="d-flex align-center ga-2 flex-wrap">
-                        <v-chip 
-                            color="green"
-                            text="В процессе"
-                            size="small"
-                            v-if="isPolling"
-                        />
-                    </div>
+        <v-card class="mx-auto" style="max-width: 72rem;">
+            <v-card-text class="d-flex align-center justify-space-between flex-wrap ga-4 pa-4">
+                <div class="d-flex align-center ga-3">
+                    <v-chip
+                        v-if="isPolling"
+                        color="success"
+                        text="В процессе"
+                        size="small"
+                        variant="tonal"
+                    />
 
-                    <div class="text-caption text-medium-emphasis mt-1">
-
-                        <span v-if="isPolling" class="ml-2">
-                            · автообновление каждые {{ pollFrequency / 1000 }} с
-                        </span>
+                    <div
+                        v-if="isPolling"
+                        class="text-body-small text-medium-emphasis"
+                    >
+                        Автообновление каждые {{ pollFrequency / 1000 }} с
                     </div>
                 </div>
 
-                <v-btn
+                <!-- <v-btn
                     variant="outlined"
-                    rounded="lg"
                     @click="router.visit(comment.url)"
                     :disabled="comment.availability.disabled"
                 >
-                    Комментарий 
+                    Комментарий
+                </v-btn> -->
+                <v-btn
+                    color="primary"
+                    variant="tonal"
+                    :disabled="comment.availability.disabled"
+                    @click="protocolCommentDrawer = true"
+                >
+                    <v-icon
+                        :icon="mdiCommentTextOutline"
+                        start
+                    />
+                    Комментарий
                 </v-btn>
             </v-card-text>
 
             <v-divider />
 
-            <v-card-text class="d-flex justify-space-between align-center py-3">
+            <v-card-text class="pa-4">
                 <v-text-field
                     v-model="search"
                     density="compact"
@@ -114,10 +132,13 @@ const search = ref<string>('')
                     :prepend-inner-icon="mdiMagnify"
                     hide-details
                     max-width="320"
+                    clearable
                 />
             </v-card-text>
 
             <v-divider />
+
+            <!-- Таблица -->
             <v-data-table
                 :items="exam.data.enrollments"
                 :headers="headers"
@@ -133,11 +154,11 @@ const search = ref<string>('')
                 </template>
 
                 <template #item.foreignNational.fullName="{ item }">
-                    <div class="flex items-center gap-2">
-                        <span>
+                    <div class="d-flex align-center ga-2">
+                        <span class="text-body-medium">
                             {{ item.foreignNational.fullName }}
                         </span>
-                        
+
                         <v-tooltip text="Попытка аннулирована">
                             <template #activator="{ props }">
                                 <v-icon
@@ -147,38 +168,29 @@ const search = ref<string>('')
                                     color="error"
                                     size="18"
                                 />
-
-                                
                             </template>
                         </v-tooltip>
-
-                        <!-- <v-icon
-                            v-if="item.foreignNational.needFillData.needFill"
-                            v-bind="props"
-                            :icon="mdiAlertCircle"
-                            color="error"
-                            size="18"
-                            v-tooltip="'Не все обязательные поля заполнены'"
-                        /> -->
                     </div>
-
-                    
                 </template>
 
                 <template #item.startedAt="{ item }">
-                    {{ new DateFormatter(item.attempt?.startedAt ?? '').format('H:i') }}
+                    <span class="text-body-medium">
+                        {{ new DateFormatter(item.attempt?.startedAt ?? '').format('H:i') }}
+                    </span>
                 </template>
 
                 <template #item.finishedAt="{ item }">
-                    {{ new DateFormatter(item.attempt?.finishedAt ?? '').format('H:i') }}
+                    <span class="text-body-medium">
+                        {{ new DateFormatter(item.attempt?.finishedAt ?? '').format('H:i') }}
+                    </span>
                 </template>
 
                 <template #item.speaking="{ item }">
                     <v-icon
+                        v-if="item.attempt?.speakingFinishedAt"
                         :icon="mdiCheckCircle"
                         color="success"
                         size="18"
-                        v-if="item.attempt?.speakingFinishedAt"
                     />
 
                     <v-icon
@@ -191,4 +203,11 @@ const search = ref<string>('')
             </v-data-table>
         </v-card>
     </v-container>
+
+    <ProtocolCommentDrawer
+        v-model="protocolCommentDrawer"
+        :exam="exam.data"
+        :edit-ttl-days="7"
+        :update-url="comment.url"
+    />
 </template>

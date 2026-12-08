@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
-import { useHttp } from '@inertiajs/vue3';
+import { Head, useHttp } from '@inertiajs/vue3';
 import { RedirectUrl } from '@/interfaces/Interfaces';
 import { 
     mdiCalendarOutline, 
     mdiConsole, 
+    mdiDeleteOutline, 
     mdiDownload, 
     mdiFileDocumentOutline, 
     mdiOpenInNew, 
@@ -46,263 +47,232 @@ const audit = () => {
 </script>
 
 
+
 <template>
-    <v-container class="mx-auto max-w-4xl py-6 sm:py-10">
-        <!-- Заголовок -->
-        <div class="mb-6">
-            <div class="mb-2 flex items-center gap-3">
-                <div
-                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
-                >
-                    <v-icon :icon="mdiConsole" size="24" />
-                </div>
+    <Head title="Логи" />
+    <v-container>
+        <div class="mx-auto w-100 py-4 py-sm-6" style="max-width: 56rem;">
+            <div class="mb-6">
+                <h1 class="text-headline-medium text-high-emphasis">
+                    Системные инструменты
+                </h1>
 
-                <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-high-emphasis">
-                        Системные инструменты
-                    </h1>
-
-                    <p class="mt-1 text-sm text-medium-emphasis">
-                        Логи, аудит и параметры системы
-                    </p>
-                </div>
+                <p class="text-body-small text-medium-emphasis mt-1">
+                    Логи, аудит и параметры системы
+                </p>
             </div>
-        </div>
 
-        <!-- Логи -->
-        <v-card
-            class="overflow-hidden rounded-2xl border border-gray-200"
-            elevation="0"
-        >
-            <v-card-text class="space-y-6 p-4 sm:p-6">
-                <!-- Заголовок секции -->
-                <div class="flex items-start gap-3">
-                    <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-                    >
-                        <v-icon :icon="mdiFileDocumentOutline" size="22" />
-                    </div>
-
-                    <div class="min-w-0">
-                        <h2 class="text-base font-semibold text-high-emphasis">
+            <v-card>
+                <v-card-text class="pa-4 pa-sm-6">
+                    <div class="mb-4">
+                        <h2 class="text-title-large">
                             Журналы системы
                         </h2>
 
-                        <p class="mt-1 text-sm leading-relaxed text-medium-emphasis">
+                        <p class="text-body-small text-medium-emphasis mt-1">
                             Выберите дату и тип данных для выгрузки
                         </p>
                     </div>
-                </div>
 
-                <v-divider />
+                    <v-divider class="mb-5" />
 
-                <!-- Лог за день -->
-                <section class="space-y-3">
-                    <div class="flex items-center gap-2">
-                        <v-icon
-                            :icon="mdiCalendarOutline"
-                            size="18"
-                            color="medium-emphasis"
-                        />
+                    <section class="mb-5">
+                        <div class="d-flex align-center ga-2 mb-3">
+                            <v-icon
+                                :icon="mdiCalendarOutline"
+                                size="small"
+                                color="medium-emphasis"
+                            />
 
-                        <h3 class="text-sm font-semibold text-gray-800">
-                            Лог за день
-                        </h3>
-                    </div>
-
-                    <div class="grid grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-                        <v-text-field
-                            v-model="http.date"
-                            :error-messages="http.errors.date"
-                            type="date"
-                            label="Дата"
-                            variant="outlined"
-                            density="comfortable"
-                            prepend-inner-icon="mdi-calendar"
-                            hide-details="auto"
-                        />
-
-                        <v-btn
-                            color="primary"
-                            variant="flat"
-                            size="large"
-                            :disabled="!http.date || http.processing"
-                            :loading="http.processing"
-                            class="!h-11 w-full sm:w-auto"
-                            @click="getLog"
-                        >
-                            <v-icon :icon="mdiDownload" start />
-                            Выгрузить лог
-                        </v-btn>
-                    </div>
-                </section>
-
-                <v-divider />
-
-                <!-- Аудит -->
-                <section
-                    class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-                >
-                    <div class="flex min-w-0 items-start gap-3">
-                        <div
-                            class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
-                        >
-                            <v-icon :icon="mdiShieldSearch" size="22" />
+                            <h3 class="text-title-small">
+                                Лог за день
+                            </h3>
                         </div>
 
-                        <div class="min-w-0">
-                            <h3 class="text-sm font-semibold text-high-emphasis">
+                        <v-row align="start">
+                            <v-col cols="12" sm>
+                                <v-text-field
+                                    v-model="http.date"
+                                    :error-messages="http.errors.date"
+                                    type="date"
+                                    label="Дата"
+                                    variant="outlined"
+                                    density="comfortable"
+                                    prepend-inner-icon="mdi-calendar"
+                                    hide-details="auto"
+                                />
+                            </v-col>
+
+                            <v-col cols="12" sm="auto">
+                                <v-btn
+                                    color="primary"
+                                    variant="flat"
+                                    size="large"
+                                    :disabled="!http.date || http.processing"
+                                    :loading="http.processing"
+                                    block
+                                    @click="getLog"
+                                >
+                                    <v-icon :icon="mdiDownload" start />
+                                    Выгрузить лог
+                                </v-btn>
+                            </v-col>
+                        </v-row>
+                    </section>
+
+                    <v-divider class="mb-5" />
+
+                    <section class="d-flex flex-column flex-sm-row align-sm-center justify-space-between ga-3 mb-5">
+                        <div>
+                            <h3 class="text-title-small">
                                 Аудит
                             </h3>
 
-                            <p class="mt-1 text-sm leading-relaxed text-medium-emphasis">
+                            <p class="text-body-small text-medium-emphasis mt-1">
                                 Записи аудита за выбранную дату
                             </p>
                         </div>
-                    </div>
 
-                    <v-btn
-                        color="primary"
-                        variant="tonal"
-                        :disabled="!http.date || http.processing"
-                        :loading="http.processing"
-                        class="w-full shrink-0 sm:w-auto"
-                        @click="audit"
-                    >
-                        <v-icon :icon="mdiDownload" start />
-                        Выгрузить
-                    </v-btn>
-                </section>
-
-                <v-divider />
-
-                <!-- Git -->
-                <section
-                    class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-                >
-                    <div class="flex min-w-0 items-start gap-3">
-                        <div
-                            class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600"
+                        <v-btn
+                            color="primary"
+                            variant="tonal"
+                            :disabled="!http.date || http.processing"
+                            :loading="http.processing"
+                            @click="audit"
                         >
-                            <v-icon :icon="mdiSourceBranch" size="22" />
-                        </div>
+                            <v-icon :icon="mdiDownload" start />
+                            Выгрузить
+                        </v-btn>
+                    </section>
 
-                        <div class="min-w-0">
-                            <h3 class="text-sm font-semibold text-high-emphasis">
+                    <v-divider class="mb-5" />
+
+                    <section class="d-flex flex-column flex-sm-row align-sm-center justify-space-between ga-3">
+                        <div>
+                            <h3 class="text-title-small">
                                 Git log
                             </h3>
 
-                            <p class="mt-1 text-sm leading-relaxed text-medium-emphasis">
+                            <p class="text-body-small text-medium-emphasis mt-1">
                                 История изменений исходного кода
                             </p>
                         </div>
-                    </div>
 
+                        <v-btn
+                            color="primary"
+                            variant="tonal"
+                            :disabled="http.processing"
+                            :loading="http.processing"
+                            @click="gitLog"
+                        >
+                            <v-icon :icon="mdiOpenInNew" start />
+                            Открыть
+                        </v-btn>
+                    </section>
+                </v-card-text>
+
+                <v-divider />
+
+                <v-card-actions class="pa-4 pa-sm-6">
                     <v-btn
-                        color="primary"
-                        variant="tonal"
+                        color="error"
+                        variant="text"
                         :disabled="http.processing"
-                        :loading="http.processing"
-                        class="w-full shrink-0 sm:w-auto"
-                        @click="gitLog"
+                        @click="http.delete('/admin/logs/deploy')"
                     >
-                        <v-icon :icon="mdiOpenInNew" start />
-                        Открыть
+                        <v-icon :icon="mdiDeleteOutline" start />
+                        Очистить лог деплоя
                     </v-btn>
-                </section>
-            </v-card-text>
+                </v-card-actions>
+            </v-card>
 
-            <v-card-text>
-                <v-btn @click="http.delete('/admin/logs/deploy')">Очистить лог деплоя</v-btn>
-            </v-card-text>
-        </v-card>
-
-        <!-- Параметры времени -->
-        <v-card
-            class="mt-5 overflow-hidden rounded-2xl border border-gray-200"
-            elevation="0"
-        >
-            <v-card-text class="p-4 sm:p-6">
-                <div class="mb-5 flex items-start gap-3">
-                    <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
-                    >
-                        <v-icon :icon="mdiTimerCogOutline" size="22" />
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-semibold text-high-emphasis">
+            <v-card class="mt-5">
+                <v-card-text class="pa-4 pa-sm-6">
+                    <div class="mb-5">
+                        <h2 class="text-title-large">
                             Временные параметры
                         </h2>
 
-                        <p class="mt-1 text-sm text-medium-emphasis">
+                        <p class="text-body-small text-medium-emphasis mt-1">
                             Минимальные временные интервалы системы
                         </p>
                     </div>
-                </div>
 
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div
-                        class="rounded-xl border border-gray-200 bg-gray-50/70 p-4"
-                    >
-                        <div class="text-sm text-medium-emphasis">
-                            Попытка
-                        </div>
+                    <v-row>
+                        <v-col cols="12" sm="4">
+                            <v-card variant="tonal" color="surface" class="h-100">
+                                <v-card-text>
+                                    <div class="text-body-small text-medium-emphasis">
+                                        Попытка
+                                    </div>
 
-                        <div class="mt-2 flex items-baseline gap-1">
-                            <span class="text-2xl font-bold tracking-tight text-high-emphasis">
-                                {{ attemptMinDurationMin }}
-                            </span>
+                                    <div class="d-flex align-baseline ga-1 mt-2">
+                                        <span class="text-h4 font-weight-medium text-high-emphasis">
+                                            {{ attemptMinDurationMin }}
+                                        </span>
 
-                            <span class="text-sm text-medium-emphasis">мин</span>
-                        </div>
+                                        <span class="text-body-small text-medium-emphasis">
+                                            мин
+                                        </span>
+                                    </div>
 
-                        <div class="mt-1 text-xs text-gray-400">
-                            Минимальная длительность
-                        </div>
-                    </div>
+                                    <div class="text-body-small text-medium-emphasis mt-1">
+                                        Минимальная длительность
+                                    </div>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
 
-                    <div
-                        class="rounded-xl border border-gray-200 bg-gray-50/70 p-4"
-                    >
-                        <div class="text-sm text-medium-emphasis">
-                            Экзамен
-                        </div>
+                        <v-col cols="12" sm="4">
+                            <v-card variant="tonal" color="surface" class="h-100">
+                                <v-card-text>
+                                    <div class="text-body-small text-medium-emphasis">
+                                        Экзамен
+                                    </div>
 
-                        <div class="mt-2 flex items-baseline gap-1">
-                            <span class="text-2xl font-bold tracking-tight text-high-emphasis">
-                                {{ examMinTimeBefore }}
-                            </span>
+                                    <div class="d-flex align-baseline ga-1 mt-2">
+                                        <span class="text-h4 font-weight-medium text-high-emphasis">
+                                            {{ examMinTimeBefore }}
+                                        </span>
 
-                            <span class="text-sm text-medium-emphasis">мин</span>
-                        </div>
+                                        <span class="text-body-small text-medium-emphasis">
+                                            мин
+                                        </span>
+                                    </div>
 
-                        <div class="mt-1 text-xs text-gray-400">
-                            Время до экзамена
-                        </div>
-                    </div>
+                                    <div class="text-body-small text-medium-emphasis mt-1">
+                                        Время до экзамена
+                                    </div>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
 
-                    <div
-                        class="rounded-xl border border-gray-200 bg-gray-50/70 p-4"
-                    >
-                        <div class="text-sm text-medium-emphasis">
-                            Запись
-                        </div>
+                        <v-col cols="12" sm="4">
+                            <v-card variant="tonal" color="surface" class="h-100">
+                                <v-card-text>
+                                    <div class="text-body-small text-medium-emphasis">
+                                        Запись
+                                    </div>
 
-                        <div class="mt-2 flex items-baseline gap-1">
-                            <span class="text-2xl font-bold tracking-tight text-high-emphasis">
-                                {{ enrollmentMinTimeBefore }}
-                            </span>
+                                    <div class="d-flex align-baseline ga-1 mt-2">
+                                        <span class="text-h4 font-weight-medium text-high-emphasis">
+                                            {{ enrollmentMinTimeBefore }}
+                                        </span>
 
-                            <span class="text-sm text-medium-emphasis">мин</span>
-                        </div>
+                                        <span class="text-body-small text-medium-emphasis">
+                                            мин
+                                        </span>
+                                    </div>
 
-                        <div class="mt-1 text-xs text-gray-400">
-                            Время до записи
-                        </div>
-                    </div>
-                </div>
-            </v-card-text>
-        </v-card>
+                                    <div class="text-body-small text-medium-emphasis mt-1">
+                                        Время до записи
+                                    </div>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
+                    </v-row>
+                </v-card-text>
+            </v-card>
+        </div>
     </v-container>
 </template>

@@ -15,84 +15,113 @@ const props = defineProps<{
     <div>
         <div
             v-if="exam?.cancelledAt"
-            class="grid grid-cols-1 gap-2 border-b border-red-100 bg-red-50 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6"
+            class="px-5 py-4"
+            style="background-color: rgb(var(--v-theme-error), 0.08);"
         >
-            <div class="flex items-center gap-2 text-sm font-medium text-error">
-                <v-icon
-                    :icon="mdiAlertCircleOutline"
-                    size="18"
-                />
-                <span>Причина отмены</span>
-            </div>
+            <v-row>
+                <v-col cols="12" sm="auto" style="min-width: 180px;">
+                    <div class="d-flex align-center ga-2 text-body-small font-weight-medium text-error">
+                        <v-icon
+                            :icon="mdiAlertCircleOutline"
+                            size="18"
+                        />
+                        <span>Причина отмены</span>
+                    </div>
+                </v-col>
 
-            <div class="break-words text-sm text-error">
-                {{ exam?.cancelledReason ?? '—' }}
-            </div>
+                <v-col cols="12" sm="auto" class="flex-grow-1">
+                    <div class="text-body-small text-error text-break">
+                        {{ exam?.cancelledReason ?? '—' }}
+                    </div>
+                </v-col>
+            </v-row>
         </div>
 
-        <div class="grid grid-cols-1 gap-1 border-b  px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <div class="flex items-center gap-2 text-sm font-medium text-medium-emphasis">
-                <v-icon
-                    :icon="mdiPound"
-                    size="18"
-                />
-                <span>Сессия / группа</span>
-                
-            </div>
+        <div class="px-5 py-4 border-b">
+            <v-row align="center">
+                <v-col cols="12" sm="auto" style="min-width: 180px;">
+                    <div class="d-flex align-center ga-2 text-body-small font-weight-medium text-medium-emphasis">
+                        <v-icon
+                            :icon="mdiPound"
+                            size="18"
+                        />
+                        <span>Сессия / группа</span>
+                    </div>
+                </v-col>
 
-            <div class="text-sm font-medium text-high-emphasis">
-                <session-and-group-change
-                    :session="exam.sessionNumber"
-                    :group="exam.group"
-                    :update-url="updateCountersUrl"
-                />
-            </div>
+                <v-col cols="12" sm="auto" class="flex-grow-1">
+                    <div class="text-body-small font-weight-medium text-high-emphasis">
+                        <session-and-group-change
+                            :session="exam.sessionNumber"
+                            :group="exam.group"
+                            :update-url="updateCountersUrl"
+                        />
+                    </div>
+                </v-col>
+            </v-row>
         </div>
 
-        <!-- Адрес -->
-        <div class="grid grid-cols-1 gap-1 border-b border-gray-100 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <div class="flex items-center gap-2 text-sm font-medium text-medium-emphasis">
-                <v-icon
-                    :icon="mdiMapMarkerOutline"
-                    size="18"
-                />
-                <span>Адрес</span>
-            </div>
+        <div class="px-5 py-4 border-b">
+            <v-row>
+                <v-col cols="12" sm="auto" style="min-width: 180px;">
+                    <div class="d-flex align-center ga-2 text-body-small font-weight-medium text-medium-emphasis">
+                        <v-icon
+                            :icon="mdiMapMarkerOutline"
+                            size="18"
+                        />
+                        <span>Адрес</span>
+                    </div>
+                </v-col>
 
-            <div class="break-words text-sm font-medium leading-relaxed text-high-emphasis">
-                {{ exam?.address ?? '—' }}
-            </div>
+                <v-col cols="12" sm="auto" class="flex-grow-1">
+                    <div class="text-body-small font-weight-medium text-high-emphasis">
+                        {{ exam?.address ?? '—' }}
+                    </div>
+                </v-col>
+            </v-row>
         </div>
 
-        <div class="grid grid-cols-1 gap-1 border-b border-gray-100 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-            <div class="flex items-center gap-2 text-sm font-medium text-medium-emphasis">
-                <v-icon
-                    :icon="mdiAccountGroupOutline"
-                    size="18"
-                />
-                <span>Экзаменаторы</span>
-            </div>
+        <div class="px-5 py-4 border-b">
+            <v-row>
+                <v-col cols="12" sm="auto" style="min-width: 180px;">
+                    <div class="d-flex align-center ga-2 text-body-small font-weight-medium text-medium-emphasis">
+                        <v-icon
+                            :icon="mdiAccountGroupOutline"
+                            size="18"
+                        />
+                        <span>Экзаменаторы</span>
+                    </div>
+                </v-col>
 
-            <div class="break-words text-sm font-medium leading-relaxed text-high-emphasis">
-                {{ exam.examiners || '—' }}
-            </div>
+                <v-col cols="12" sm="auto" class="flex-grow-1">
+                    <div class="text-body-small font-weight-medium text-high-emphasis">
+                        {{ exam.examiners || '—' }}
+                    </div>
+                </v-col>
+            </v-row>
         </div>
 
         <div
             v-if="exam?.comment"
-            class="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6"
+            class="px-5 py-4"
         >
-            <div class="flex items-center gap-2 text-sm font-medium text-medium-emphasis">
-                <v-icon
-                    :icon="mdiMessageTextOutline"
-                    size="18"
-                />
-                <span>Комментарий</span>
-            </div>
+            <v-row>
+                <v-col cols="12" sm="auto" style="min-width: 180px;">
+                    <div class="d-flex align-center ga-2 text-body-small font-weight-medium text-medium-emphasis">
+                        <v-icon
+                            :icon="mdiMessageTextOutline"
+                            size="18"
+                        />
+                        <span>Комментарий</span>
+                    </div>
+                </v-col>
 
-            <div class="whitespace-pre-wrap break-words text-sm leading-relaxed text-high-emphasis">
-                {{ exam.comment }}
-            </div>
+                <v-col cols="12" sm="auto" class="flex-grow-1">
+                    <div class="text-body-small text-high-emphasis" style="white-space: pre-wrap;">
+                        {{ exam.comment }}
+                    </div>
+                </v-col>
+            </v-row>
         </div>
     </div>
 </template>

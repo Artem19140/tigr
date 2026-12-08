@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Web\Report;
 
 use App\Http\Requests\Report\FlatTableRequest;
+use App\Http\Resources\ExamType\ExamTypeCompactResource;
+use App\Models\ExamType;
 use App\Modules\Report\EnsureFlatTableAvailable;
 use App\Modules\Report\FlatTableGenerator;
 use Carbon\Carbon;
@@ -34,7 +36,8 @@ class FlatTableController
 
         $this->ensureGenerationAvailable->execute(
             $dateFrom,
-            $dateTo
+            $dateTo,
+            $request->validated('examTypeId')
         );
 
         $fileName = "Плоская_таблица_{$dateFrom->format('d.m.Y')}_{$dateTo->format('d.m.Y')}.csv";
@@ -42,11 +45,13 @@ class FlatTableController
         return response()->streamDownload(function () use (
             $flatTableGenerator,
             $dateFrom,
-            $dateTo
+            $dateTo,
+            $request
         ) {
             $flatTableGenerator->execute(
                 $dateFrom,
-                $dateTo
+                $dateTo,
+                $request->validated('examTypeId')
             );
         },
             $fileName,
@@ -61,13 +66,15 @@ class FlatTableController
     ): JsonResponse {
         $this->ensureGenerationAvailable->execute(
             Carbon::parse($request->input('dateFrom')),
-            Carbon::parse($request->input('dateTo'))
+            Carbon::parse($request->input('dateTo')),
+            $request->input('examTypeId')
         );
 
         return response()->json([
             'redirectUrl' => route('reports.flat-table.download', [
                 'dateFrom' => $request->validated('dateFrom'),
                 'dateTo' => $request->validated('dateTo'),
+                'examTypeId' => $request->validated('examTypeId')
             ]),
         ]);
     }
@@ -77,6 +84,7 @@ class FlatTableController
     {
         return Inertia::render('Report/FlatTable', [
             'availabilityUrl' => route('reports.flat-table.availability'),
+            'examTypes' => ExamTypeCompactResource::collection(ExamType::all())
         ]);
     }
 }

@@ -73,6 +73,9 @@ return [
         Permission::CentersEdit->value,
         Permission::CentersView->value,
         Permission::CountersUpdate->value,
+
+        Permission::MemorandumSecurity->value,
+        Permission::MemorandumSecurityViceRector->value
     ],
 
     EmployeeRole::CenterAdmin->value => [

@@ -66,6 +66,8 @@ class HandleInertiaRequests extends Middleware
                 ? $this->resolveNavigation($user)
                 : null,
             'warningIsProduction' => app()->isProduction() && auth()->user()?->isPlatformAdmin(),
+            'serverNow' => now()->format('s:H:i m.d.Y')
+            
         ]);
     }
 

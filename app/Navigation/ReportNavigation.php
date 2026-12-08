@@ -23,9 +23,13 @@ class ReportNavigation
                 'url' => route('reports.ministry-education', [], false),
                 'can' => $employee->can('reports.ministry-education'),
             ],
-        ])->filter(function ($item) {
-            return $item['can'];
-        })->map(function (array $item, $key) {
+            'memorandums' => [
+                'url' => route('memorandums.index'),
+                'can' => $employee->can('memorandums-security') || $employee->can('memorandums-security-vice-rector')
+            ]
+        ])
+        ->filter(fn (array $item) => $item['can'])
+        ->map(function (array $item, $key) {
             unset($item['can']);
 
             $item['label'] = __("navigation.reports.$key");

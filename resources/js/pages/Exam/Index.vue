@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import EmployeeLayout from '@layouts/EmployeeLayout.vue';
 import { ExamIndex } from '@/interfaces/Exam';
-import { Paginated } from '@/interfaces/Interfaces';
+import { Endpoint, Paginated } from '@/interfaces/Interfaces';
 import { Head, router } from '@inertiajs/vue3';
-import BasePaginatedTable from '@/components/BaseComponents/BasePaginatedTable/BasePaginatedTable.vue';
 import TableFilters from './Components/TableFilters.vue';
 import { ref } from 'vue';
+import AppPaginator from '@/components/UI/AppPaginator/AppPaginator.vue';
 import { mdiCancel } from '@mdi/js';
 
 defineOptions({
@@ -14,12 +14,14 @@ defineOptions({
 
 const props = defineProps<{
   exams: Paginated<ExamIndex>,
-  createUrl: string,
-  indexUrl:string
+  actions:{
+    create: Endpoint,
+    index: Endpoint
+  }
 }>()
 
 const headers = [
-  {title : "Название",sortable: false, key: 'shortName', align: 'center' },
+  {title : "Название",sortable: false, key: 'shortName' },
   {title : "Дата",sortable: false, key: 'beginTime' },
   {title : "Запись",sortable: false, key: 'enrollmentsCount' },
 ]
@@ -27,69 +29,90 @@ const headers = [
 const loading = ref<boolean>(false)
 </script>
 
-<template> 
-    <Head>
-        <title>Экзамены</title>
-    </Head>
+
+<template>
+    <Head title="Экзамены" />
+
     <v-container>
-        <div
-            class="max-w-4xl m-auto"
-        >
-            <BasePaginatedTable
-                :headers="headers"
-                :elements="exams"
-                title="Экзамены"
-                :loading="loading"
-                @row-click="(item) => router.visit(item.show.url, {
-                    method:item.show.method
-                })"
-            >
-                <template #header-left>
-                    <TableFilters
-                        v-model="loading"
-                        :url="indexUrl"
-                    />
-                </template>
-                
-                <template #header-actions>
-                    <v-btn
-                        color="create"
-                        @click="() => router.visit(createUrl)"
-                        v-if="createUrl"
-                    >Добавить</v-btn>
-                </template>
+        <div class="mx-auto w-100" style="max-width: 56rem;">
+            <div class="d-flex align-center flex-wrap ga-2 mb-4">
+                <h1 class="text-title-large text-high-emphasis">
+                    Экзамены
+                </h1>
 
-                <template #item.enrollmentsCount="{ item }">
-                    <span
-                        :class="item?.enrollmentsCount >= item?.capacity
-                        ? 'text-red-500 px-2 py-1'
-                        : ''"
-                    >
-                        {{ `${item?.enrollmentsCount} / ${item?.capacity}` }}
-                    </span>
-                </template>
+                <TableFilters
+                    v-model="loading"
+                    :url="actions.index.url"
+                />
 
-                <template #item.shortName="{ item }">
-                    <div class="d-flex  items-center justify-center">
+                <v-spacer />
 
-                        <span>{{item.shortName }} </span>
+                <v-btn
+                    v-if="actions.create"
+                    color="create"
+                    variant="flat"
+                    @click="router.visit(actions.create?.url, {
+                        method: actions.create?.method,
+                        replace: true
+                    })"
+                >
+                    Добавить
+                </v-btn>
+            </div>
 
-                        <v-icon 
-                            v-tooltip="'Отменен'"
-                            :icon="mdiCancel"
-                            color="error"
-                            size="18"
-                            
-                            v-if="item.isCancelled"
+            <v-card>
+                <v-data-table
+                    :items="exams.data"
+                    :headers="headers"
+                    :loading="loading"
+                    hover
+                    @click:row="(event: Event, { item }: any) => router.visit(item.show.url, {
+                        method: item.show.method
+                    })"
+                >
+
+                    <template #item.shortName="{ item }">
+                        <div class="d-flex align-center ga-2">
+                            <span>{{ item.shortName }}</span>
+
+                            <v-tooltip
+                                v-if="item.isCancelled"
+                                text="Экзамен отменён"
+                            >
+                                <template #activator="{ props }">
+                                    <v-icon
+                                        v-bind="props"
+                                        :icon="mdiCancel"
+                                        color="error"
+                                        size="18"
+                                    />
+                                </template>
+                            </v-tooltip>
+                        </div>
+                    </template>
+
+                    <template #item.enrollmentsCount="{ item }">
+                        <v-chip
+                            :color="item.enrollmentsCount >= item.capacity ? 'error' : 'default'"
+                            :variant="item.enrollmentsCount >= item.capacity ? 'tonal' : 'text'"
+                            size="small"
+                        >
+                            {{ `${item.enrollmentsCount} / ${item.capacity}` }}
+                        </v-chip>
+                    </template>
+
+                    <template #bottom>
+                        <v-divider />
+
+                        <AppPaginator
+                            v-if="exams.data"
+                            :meta="exams.meta"
+                            :links="exams.links"
+                            :loading="loading"
                         />
-                    </div>
-                </template>
-
-                <template #item.beginTime="{ item }">
-                    {{item.beginTime }}
-                </template>
-
-            </BasePaginatedTable>
+                    </template>
+                </v-data-table>
+            </v-card>
         </div>
     </v-container>
 </template>

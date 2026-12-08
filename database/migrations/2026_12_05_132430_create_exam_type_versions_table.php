@@ -1,0 +1,36 @@
+<?php
+
+use App\Models\ExamType;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('exam_type_versions', function (Blueprint $table) {
+            $table->id();
+
+            $table->unsignedBigInteger('amount');
+            $table->unsignedSmallInteger('duration');
+            $table->foreignIdFor(ExamType::class);
+
+            $table->dateTime('valid_from');
+            $table->dateTime('valid_to');
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('exam_type_versions');
+    }
+};

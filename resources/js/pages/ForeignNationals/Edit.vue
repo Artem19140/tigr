@@ -64,24 +64,23 @@ const update = () => {
 }
 </script>
 
+
 <template>
     <Head title="Редактирование ИГ" />
 
     <v-container>
-        <div class="mx-auto max-w-4xl space-y-5">
+        <div class="mx-auto w-100 d-flex flex-column ga-5" style="max-width: 56rem;">
             <div>
-                <div class="text-2xl font-semibold tracking-tight text-high-emphasis">
+                <h1 class="text-headline-medium text-high-emphasis">
                     Редактирование ИГ
-                </div>
+                </h1>
 
-                <div class="mt-1 flex items-center gap-2 text-sm text-medium-emphasis">
+                <div class="d-flex align-center flex-wrap ga-2 mt-1 text-body-small text-medium-emphasis">
                     <span>{{ foreignNational.fullName }}</span>
-                    <span class="text-gray-300">•</span>
+                    <span>•</span>
                     <span>ID {{ foreignNational.id }}</span>
-                    <span class="text-gray-300">•</span>
-                    <span>
-                        {{foreignNational.citizenship }}
-                    </span>
+                    <span>•</span>
+                    <span>{{ foreignNational.citizenship }}</span>
                 </div>
             </div>
 
@@ -91,20 +90,17 @@ const update = () => {
                 :loading="form.processing"
             />
 
-            <div class="flex justify-between">
+            <div class="d-flex flex-column-reverse flex-sm-row align-sm-center justify-space-between ga-3 pb-6">
                 <div
                     v-if="form.hasErrors"
-                    class="text-sm text-red-600"
+                    class="text-body-small text-error"
                 >
                     Есть ошибки. Проверьте заполненные поля.
                 </div>
 
-                <div
-                    v-else
-                    class="flex-1"
-                />
-           
-                <div class="flex justify-end gap-2 pb-6">
+                <v-spacer v-else />
+
+                <div class="d-flex justify-end flex-wrap ga-2">
                     <v-btn
                         variant="text"
                         :disabled="form.processing"
@@ -115,10 +111,13 @@ const update = () => {
 
                     <v-btn
                         color="primary"
+                        variant="flat"
                         :loading="form.processing"
                         :disabled="form.processing || !form.isDirty"
                         @click="update"
-                    >Сохранить</v-btn>
+                    >
+                        Сохранить
+                    </v-btn>
                 </div>
             </div>
         </div>

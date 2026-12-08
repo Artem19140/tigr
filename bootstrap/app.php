@@ -51,13 +51,14 @@ return Application::configure(basePath: dirname(__DIR__))
             $translator = new CodeTranslator;
 
             $message = $translator->translate(
-                $e->reasonCode,
-                $e->params
+                $e->getBusinessCode(),
+                $e->getParams(),
+                $e->getContext()
             );
 
             $body = [
                 'message' => $message,
-                'code' => $e->reasonCode,
+                'code' => $e->getBusinessCode(),
             ];
 
             if ($request->expectsJson()) {

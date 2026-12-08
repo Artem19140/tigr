@@ -46,26 +46,31 @@ const loading = defineModel<boolean>({default:false})
         <v-text-field
             v-model="form.surname"
             label="Фамилия"
+            hide-details="auto"
             :error-messages="form.errors.surname"
         />
         <v-text-field
             v-model="form.name"
             :error-messages="form.errors.name"
             label="Имя"
+            hide-details="auto"
         />
         <v-text-field
             v-model="form.patronymic"
             label="Отчество"
+            hide-details="auto"
         />
         <v-text-field
             v-model="form.passportSeries"
             :error-messages="form.errors.passportSeries"
             label="Серия"
+            hide-details="auto"
         />
         <v-text-field
             v-model="form.passportNumber"
             :error-messages="form.errors.passportNumber"
             label="Номер"
+            hide-details="auto"
         />
         <v-number-input  
             label="ID" 
@@ -73,6 +78,7 @@ const loading = defineModel<boolean>({default:false})
             :error-messages="form.errors.id"
             v-model="form.id"  
             :min="0"  
+            hide-details="auto"
         />
     </BaseFilter>
 </template>

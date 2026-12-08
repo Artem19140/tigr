@@ -82,47 +82,45 @@ const groupedTasks =  computed(() =>{
 const updatingId = ref<number | null>(null)
 </script>
 
-<template>
-    <div 
-        class="flex flex-column gap-10"
-        v-if="tasks?.length > 0"
-    >
-        <div
-            v-for="(tasks, index) in groupedTasks"
-            :key="index"
-        >   
-            <v-card>
-                <div
-                    v-for="task in tasks"
-                    :key="task.id"
-                    :id="`task-${task.id}`"
-                >
-                    <TaskHeader
-                        :order="task.order"
-                        :saving="task.id === updatingId"
-                    />
 
-                    <component 
-                        :key="task.id"
-                        :is="resolveTaskComponent(task.type)"
-                        :task="task"
-                        @update-answer="update"
-                    />
-                    
-                    <v-card-text v-if="checking">
-                        
+<template>
+    <div
+        v-if="tasks?.length > 0"
+        class="d-flex flex-column ga-6"
+    >
+        <section
+            v-for="(group, index) in groupedTasks"
+            :key="index"
+            class="d-flex flex-column ga-4"
+        >
+            <v-card
+                v-for="task in group"
+                :key="task.id"
+                :id="`task-${task.id}`"
+            >
+                <TaskHeader
+                    :order="task.order"
+                    :saving="task.id === updatingId"
+                />
+
+                <component
+                    :is="resolveTaskComponent(task.type)"
+                    :task="task"
+                    @update-answer="update"
+                />
+
+                <template v-if="checking">
+                    <v-divider />
+
+                    <v-card-text>
                         <task-rating-block
                             :task="task"
                             :readonly="false"
                         />
                     </v-card-text>
-
-                    <v-divider
-                        v-if="index !== tasks.length - 1"
-                    />
-                </div>
+                </template>
             </v-card>
-        </div>
+        </section>
     </div>
 
     <v-empty-state
@@ -130,5 +128,6 @@ const updatingId = ref<number | null>(null)
         :icon="mdiClipboardTextOffOutline"
         title="Заданий нет"
         text="Пока что здесь ничего не появилось"
+        class="py-12"
     />
 </template>

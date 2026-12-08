@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Answer extends Model
 {
@@ -24,5 +26,15 @@ class Answer extends Model
     public function taskVariant(): BelongsTo
     {
         return $this->belongsTo(TaskVariant::class, 'task_variant_id');
+    }
+
+    public function versions(): HasMany 
+    {
+        return $this->hasMany(AnswerVersion::class);
+    }
+    
+    public function version(): HasOne
+    {
+        return $this->hasOne(AnswerVersion::class);
     }
 }

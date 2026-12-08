@@ -11,22 +11,31 @@ const dateFrom = defineModel<string | null>('dateFrom', {default:null})
 const dateTo = defineModel<string | null>('dateTo', {default:null})
 </script>
 
+
 <template>
-  <div class="flex flex-column ga-1">
-    <span class="text-caption text-medium-emphasis">Период</span>
-    <div class="flex ga-2 max-sm:flex-col">
-      <div class="flex-1">
-        <v-date-input
-          v-model="dateFrom"
-          :error-messages="props.errors?.dateFrom"
-        />
-      </div>
-      <div class="flex-1">
-        <v-date-input
-          v-model="dateTo"
-          :error-messages="props.errors?.dateTo"
-        />
-      </div>
+    <div class="d-flex flex-column ga-1">
+        <span class="text-body-small text-medium-emphasis">
+            Период
+        </span>
+
+        <div class="d-flex flex-column flex-sm-row ga-2">
+            <div class="flex-grow-1" style="min-width: 0;">
+                <v-date-input
+                    v-model="dateFrom"
+                    label="Дата начала"
+                    :error-messages="props.errors?.dateFrom"
+                    hide-details="auto"
+                />
+            </div>
+
+            <div class="flex-grow-1" style="min-width: 0;">
+                <v-date-input
+                    v-model="dateTo"
+                    label="Дата окончания"
+                    :error-messages="props.errors?.dateTo"
+                    hide-details="auto"
+                />
+            </div>
+        </div>
     </div>
-  </div>
 </template>

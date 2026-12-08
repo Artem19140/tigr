@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, useForm } from '@inertiajs/vue3'
 import AppPasswordInput from '@/components/UI/AppPasswordInput/AppPasswordInput.vue';
+import { mdiLockReset } from '@mdi/js';
 
 const props=defineProps<{
   token:string,
@@ -42,42 +43,52 @@ const change = () => {
         <title>Смена пароля</title>
     </Head>
 
-    <v-container class="min-h-screen d-flex align-center justify-center">
-        <v-card 
-            class="w-100 max-w-md mx-auto"
+    <v-container class="d-flex align-center justify-center py-6 min-h-screen">
+        <v-card
+            class="w-100 mx-auto"
+            max-width="440"
         >
-            <v-card-text>
+            <v-card-text class="pa-6">
                 <div class="text-center">
-                    <h1 class="text-xl font-semibold tracking-tight text-high-emphasis">
+                    <v-avatar
+                        color="primary"
+                        variant="tonal"
+                        size="56"
+                        class="mb-4"
+                    >
+                        <v-icon :icon="mdiLockReset" size="28" />
+                    </v-avatar>
+
+                    <h1 class="text-headline-small text-high-emphasis">
                         Смена пароля
                     </h1>
 
-                    <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-medium-emphasis">
+                    <p class="text-body-medium text-medium-emphasis mt-2">
                         Временный пароль необходимо заменить.
                         Новый пароль должен содержать не менее 8 символов.
                     </p>
                 </div>
 
-                <form
-                    class="mt-6 space-y-5"
+                <v-form
+                    class="d-flex flex-column ga-4 mt-6"
                     @submit.prevent="change"
                 >
-                    <div >
-                        <AppPasswordInput
-                            v-model="form.password"
-                            :error-messages="form.errors.password"
-                        />
+                    <AppPasswordInput
+                        v-model="form.password"
+                        :error-messages="form.errors.password"
+                    />
 
-                        <AppPasswordInput
-                            v-model="form.password_confirmation"
-                            :error-messages="form.errors.password_confirmation"
-                        />
-                    </div>
+                    <AppPasswordInput
+                        v-model="form.password_confirmation"
+                        :error-messages="form.errors.password_confirmation"
+                    />
 
                     <v-btn
                         type="submit"
                         color="primary"
+                        size="large"
                         block
+                        class="mt-2"
                         :loading="form.processing"
                         :disabled="
                             !form.password ||
@@ -87,7 +98,7 @@ const change = () => {
                     >
                         Сменить пароль
                     </v-btn>
-                </form>
+                </v-form>
             </v-card-text>
         </v-card>
     </v-container>

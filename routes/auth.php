@@ -1,7 +1,22 @@
 <?php
 
+use App\Modules\Shared\ExamSettings;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+
+Route::get('login', function(){
+    return Inertia::render('Auth/Login', [
+            'loginUrl' => route('login.store', [], false),
+            'codesVerificationUrl' => route('exams-codes.verification', [], false),
+            'codesLength' => ExamSettings::codesLength(),
+            'forgotPassword' => [
+                'url' => route('password.request'),
+                'method' => 'get',
+            ],
+    ]);
+})
+->middleware(['guest:web,foreignNationals'])
+->name('login');
 
 Route::get('auth/two-factor-settings', function(Request $request){
     $twoFactorIsEnabled = $request->user()->hasEnabledTwoFactorAuthentication();

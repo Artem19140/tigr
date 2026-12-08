@@ -19,35 +19,36 @@ const deleteAddress = async () => {
 }
 </script>
 
-<template>
-    <v-card
-        :class="address.isActive ? 'border-gray-200' : 'border-red-200'"
-    >
-        <div class="px-5 py-4">
-            <div class="flex items-start justify-between gap-4">
 
-                <div class="min-w-0 flex-1">
-                    <div class="truncate text-base font-semibold text-high-emphasis">
+<template>
+    <v-card>
+        <v-card-text class="pa-5">
+            <div class="d-flex align-start justify-space-between ga-4">
+                <div class="flex-grow-1" style="min-width: 0;">
+                    <div class="text-title-medium text-high-emphasis text-truncate">
                         {{ address.address }}
                     </div>
 
-                    <div class="mt-1 text-sm text-medium-emphasis">
+                    <div class="mt-1 text-body-small text-medium-emphasis">
                         Вместимость:
-                        <span class="font-medium text-medium-emphasis">
+                        <span class="font-weight-medium">
                             {{ address.capacity }}
                         </span>
                         человек
                     </div>
 
-                    <div
+                    <v-chip
                         v-if="!address.isActive"
-                        class="mt-3 inline-flex items-center rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-600"
+                        color="error"
+                        variant="tonal"
+                        size="small"
+                        class="mt-3"
                     >
                         Адрес неактивен
-                    </div>
+                    </v-chip>
                 </div>
 
-                <div class="flex shrink-0 items-center gap-1">
+                <div class="d-flex align-center ga-1 flex-shrink-0">
                     <v-tooltip
                         v-if="address.editUrl"
                         text="Редактировать"
@@ -59,11 +60,8 @@ const deleteAddress = async () => {
                                 :icon="mdiPencil"
                                 variant="text"
                                 density="comfortable"
-                                color="grey-darken-1"
-                                :disabled="
-                                    form.processing ||
-                                    !address.isActive
-                                "
+                                color="secondary"
+                                :disabled="form.processing || !address.isActive"
                                 @click="router.visit(address.editUrl)"
                             />
                         </template>
@@ -82,16 +80,13 @@ const deleteAddress = async () => {
                                 density="comfortable"
                                 color="error"
                                 :loading="form.processing"
-                                :disabled="
-                                    form.processing ||
-                                    !address.isActive
-                                "
+                                :disabled="form.processing || !address.isActive"
                                 @click="deleteAddress"
                             />
                         </template>
                     </v-tooltip>
                 </div>
             </div>
-        </div>
+        </v-card-text>
     </v-card>
 </template>

@@ -7,11 +7,12 @@ import AppNoNetworkBanner from '@/components/UI/AppNoNetworkBanner/AppNoNetworkB
 </script>
 
 
+
 <template>
     <v-app>
         <slot name="navigation" />
 
-        <v-main class="app-main bg-background">
+        <v-main class="min-h-screen bg-background">
             <div class="app-bg" />
             <slot />
         </v-main>
@@ -22,11 +23,3 @@ import AppNoNetworkBanner from '@/components/UI/AppNoNetworkBanner/AppNoNetworkB
         <app-no-network-banner />
     </v-app>
 </template>
-
-
-<style scoped lang="css">
-.app-main {
-    min-height: 100vh;
-    position: relative;
-}
-</style>

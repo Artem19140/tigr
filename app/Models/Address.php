@@ -21,6 +21,14 @@ class Address extends Model
         'address',
         'capacity',
         'creator_id',
+        'region',
+        'city',
+        'street',
+        'house',
+        'building',
+        'floor',
+        'room',
+        'room_type',
     ];
 
     protected $casts = [
@@ -39,5 +47,17 @@ class Address extends Model
     public function exams(): HasMany
     {
         return $this->hasMany(Exam::class, 'address_id');
+    }
+
+    public function fullName():string
+    {
+        return 
+            "$this->region,
+            г. $this->city,
+            ул. $this->street,
+            д. $this->house,
+            ,
+
+            ";
     }
 }

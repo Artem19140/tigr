@@ -6,7 +6,7 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
-use App\Modules\Shared\ExamSettings;
+use App\Modules\Employee\EmployeeRouteResolver;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -35,7 +35,9 @@ class FortifyServiceProvider extends ServiceProvider
         $this->app->instance(LoginResponse::class, new class implements LoginResponse {
             public function toResponse($request)
                 {
-                    return redirect()->route($request->user()->resolveRedirect());
+                    $route = app(EmployeeRouteResolver::class)->resolve($request->user());
+
+                    return redirect()->route($route);
                 }
             });
     }
@@ -47,16 +49,6 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Fortify::loginView(fn () => Inertia::render('Auth/Login', [
-            'loginUrl' => route('login.store', [], false),
-            'codesVerificationUrl' => route('exams-codes.verification', [], false),
-            'codesLength' => ExamSettings::codesLength(),
-            'forgotPassword' => [
-                'url' => route('password.request'),
-                'method' => 'get',
-            ],
-        ]));
-
         Fortify::resetPasswordView(function ($request) {
             return Inertia::render('Auth/ChangePassword', [
                 'token' => $request->route('token'),

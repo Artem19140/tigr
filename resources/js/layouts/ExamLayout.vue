@@ -16,12 +16,12 @@ const activeItem = ref(page.url ?? '')
 
 <template>
     <v-container>
-        <div>
-            <div class="border-b border-gray-200 max-w-6xl m-auto">
-                <div class="flex items-start justify-between gap-6 py-4 max-sm:flex-col">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <h1 class="truncate text-xl font-semibold tracking-tight">
+        <div class="mx-auto" style="max-width: 72rem;">
+            <div class="py-4">
+                <v-row align="start" justify="space-between">
+                    <v-col cols="12" sm="auto" class="flex-grow-1">
+                        <div class="d-flex align-center ga-2">
+                            <h1 class="text-title-large text-high-emphasis text-truncate">
                                 {{ exam.shortName }}
                             </h1>
 
@@ -35,37 +35,37 @@ const activeItem = ref(page.url ?? '')
                             </v-chip>
                         </div>
 
-                        <div class="mt-1 text-sm ">
+                        <div class="mt-1 text-body-small text-medium-emphasis">
                             {{ new DateFormatter(exam.beginTime ?? '').format('H:i · d.m.Y') }}
                         </div>
-                    </div>
+                    </v-col>
 
-                    <div class="shrink-0">
+                    <v-col cols="12" sm="auto" class="flex-shrink-0">
                         <slot name="header-actions" />
-                    </div>
-                </div>
-
-                <v-tabs
-                    v-model="activeItem"
-                    color="primary"
-                    density="comfortable"
-                >
-                    <v-tab
-                        v-for="(tab, key) in menu"
-                        :key="key"
-                        :value="tab.url"
-                        class="text-sm"
-                        @click="router.visit(tab.url, {replace:true})"
-                    >
-                        {{ tab.label }}
-                    </v-tab>
-                </v-tabs>
+                    </v-col>
+                </v-row>
             </div>
+
+            <v-tabs
+                v-model="activeItem"
+                color="primary"
+                density="comfortable"
+            >
+                <v-tab
+                    v-for="(tab, key) in menu"
+                    :key="key"
+                    :value="tab.url"
+                    @click="router.visit(tab.url, { replace: true })"
+                >
+                    {{ tab.label }}
+                </v-tab>
+            </v-tabs>
+
+            <v-divider />
         </div>
     </v-container>
 
     <div>
         <slot />
     </div>
-        
 </template>

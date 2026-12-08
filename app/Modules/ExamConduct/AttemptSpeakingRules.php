@@ -48,7 +48,7 @@ class AttemptSpeakingRules
         return RuleResult::success();
     }
 
-    public function get(Attempt $attempt): RuleResult
+    public function receiving(Attempt $attempt): RuleResult
     {
         $failed = $this->baseCheck($attempt);
 
@@ -84,7 +84,7 @@ class AttemptSpeakingRules
 
     protected function hasNoSpeaking(Attempt $attempt): bool
     {
-        return ! $attempt->exam->hasSpeaking();
+        return ! $attempt->enrollment->exam->hasSpeaking();
     }
 
     protected function isNotToday(Attempt $attempt): bool

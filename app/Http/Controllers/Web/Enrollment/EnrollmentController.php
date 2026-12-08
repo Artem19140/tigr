@@ -102,6 +102,10 @@ class EnrollmentController
             'creator',
         ]);
 
+        $enrollment->exam->load([
+            'type.version' => fn($q) => $q->validAt($enrollment->exam->begin_time),
+        ]);
+
         $statementPdf = Pdf::loadView('pdf.enrollment.statement', [
             'enrollment' => $enrollment,
             'center' => new CenterData,

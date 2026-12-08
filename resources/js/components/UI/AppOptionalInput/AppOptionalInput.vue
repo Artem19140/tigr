@@ -16,12 +16,13 @@ watch(() => checkbox.value, () => {
 </script>
 
 <template>
-    <div class="flex flex-column pag-0">
+    <div class="d-flex flex-column pa-0">
         <v-text-field
-            :disabled="checkbox"
             v-model="input"
+            :disabled="checkbox"
             v-bind="inputAttr"
         />
+
         <v-checkbox
             v-model="checkbox"
             v-bind="checkboxAttr"

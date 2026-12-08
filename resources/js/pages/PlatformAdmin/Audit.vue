@@ -15,8 +15,7 @@ import {
     mdiContentCopy,
     mdiClipboardTextOutline,
     mdiClose,
-    mdiSwapHorizontal,
-    mdiCheckCircleOutline,
+    mdiSwapHorizontal
 } from '@mdi/js'
 
 defineOptions({
@@ -278,61 +277,62 @@ async function copyJson(value: unknown) {
 }
 </script>
 
+
 <template>
-    <v-container fluid>
-        <!-- Header -->
-        <v-row align="center" class="mb-6">
-            <v-col>
+    <Head title="Журнал аудита" />
+
+    <v-container fluid class="py-5 py-sm-6">
+        <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-6">
+            <div>
                 <div class="text-overline text-medium-emphasis">
-                    PLATFORM / MONITORING
+                    МОНИТОРИНГ / СИСТЕМА
                 </div>
 
-                <div class="text-h4 font-weight-bold">
-                    Audit log
+                <h1 class="text-headline-medium text-high-emphasis">
+                    Журнал аудита
+                </h1>
+
+                <div class="text-body-small text-medium-emphasis mt-1">
+                    История действий пользователей и изменений в системе
                 </div>
+            </div>
 
-                <div class="text-body-2 text-medium-emphasis mt-1">
-                    Track and review activity across your platform.
-                </div>
-            </v-col>
+            <v-btn
+                color="primary"
+                variant="tonal"
+                :prepend-icon="mdiRefresh"
+                :loading="loading"
+                @click="refresh"
+            >
+                Обновить
+            </v-btn>
+        </div>
 
-            <v-col cols="auto">
-                <v-btn
-                    :prepend-icon="mdiRefresh"
-                    :loading="loading"
-                    @click="refresh"
-                >
-                    Refresh
-                </v-btn>
-            </v-col>
-        </v-row>
-
-        <!-- Statistics -->
         <v-row class="mb-4">
             <v-col cols="12" sm="6" md="3">
-                <v-card>
+                <v-card height="100%">
                     <v-card-text>
-                        <div class="text-body-2 text-medium-emphasis">
-                            Total events
+                        <div class="text-body-small text-medium-emphasis">
+                            Всего событий
                         </div>
 
-                        <div class="text-h4 font-weight-bold mt-2">
-                            {{ items.total.toLocaleString() }}
+                        <div class="text-headline-medium font-weight-bold mt-2">
+                            {{ items.total.toLocaleString('ru-RU') }}
                         </div>
                     </v-card-text>
                 </v-card>
             </v-col>
 
             <v-col cols="12" sm="6" md="3">
-                <v-card>
+                <v-card height="100%">
                     <v-card-text>
-                        <div class="text-body-2 text-medium-emphasis">
-                            Current page
+                        <div class="text-body-small text-medium-emphasis">
+                            Текущая страница
                         </div>
 
-                        <div class="text-h4 font-weight-bold mt-2">
+                        <div class="text-headline-medium font-weight-bold mt-2">
                             {{ items.current_page }}
-                            <span class="text-medium-emphasis text-body-1">
+                            <span class="text-body-medium text-medium-emphasis">
                                 / {{ items.last_page }}
                             </span>
                         </div>
@@ -341,124 +341,126 @@ async function copyJson(value: unknown) {
             </v-col>
         </v-row>
 
-        <!-- Filters -->
         <v-card class="mb-5">
-            <v-card-title class="d-flex align-center ga-2">
-                <v-icon :icon="mdiFilterOutline" />
+            <v-card-text class="pa-4 pa-sm-5">
+                <div class="d-flex align-center ga-2 mb-4">
+                    <v-icon :icon="mdiFilterOutline" color="primary" />
 
-                <span class="text-subtitle-1">
-                    Filters
-                </span>
+                    <div class="text-title-medium">
+                        Фильтры
+                    </div>
 
-                <v-chip
-                    v-if="activeFiltersCount"
-                    size="x-small"
-                    color="primary"
-                    variant="tonal"
-                >
-                    {{ activeFiltersCount }}
-                </v-chip>
+                    <v-chip
+                        v-if="activeFiltersCount"
+                        size="small"
+                        color="primary"
+                        variant="tonal"
+                    >
+                        {{ activeFiltersCount }}
+                    </v-chip>
 
-                <v-spacer />
+                    <v-spacer />
 
-                <v-btn
-                    v-if="hasFilters"
-                    variant="text"
-                    size="small"
-                    :prepend-icon="mdiClose"
-                    @click="clearFilters"
-                >
-                    Clear filters
-                </v-btn>
-            </v-card-title>
+                    <v-btn
+                        v-if="hasFilters"
+                        variant="text"
+                        color="secondary"
+                        size="small"
+                        :prepend-icon="mdiClose"
+                        @click="clearFilters"
+                    >
+                        Сбросить
+                    </v-btn>
+                </div>
 
-            <v-divider />
-
-            <v-card-text>
                 <v-row>
                     <v-col cols="12" sm="6" md="4">
                         <v-text-field
                             v-model="filters.action"
-                            label="Action"
-                            placeholder="Search action..."
+                            label="Действие"
+                            placeholder="Поиск по действию"
                             :prepend-inner-icon="mdiMagnify"
                             density="comfortable"
                             clearable
+                            hide-details="auto"
                         />
                     </v-col>
 
                     <v-col cols="12" sm="6" md="4">
                         <v-text-field
                             v-model="filters.causer_id"
-                            label="Causer ID"
-                            placeholder="Enter causer ID..."
+                            label="ID пользователя"
+                            placeholder="Введите ID"
                             :prepend-inner-icon="mdiAccountOutline"
                             density="comfortable"
                             clearable
+                            hide-details="auto"
                         />
                     </v-col>
 
                     <v-col cols="12" sm="6" md="4">
                         <v-autocomplete
                             v-model="filters.causer_type"
-                            label="Causer Type"
-                            placeholder="All causer types"
+                            label="Тип пользователя"
+                            placeholder="Все типы"
                             :items="causerTypes"
                             density="comfortable"
                             clearable
                             item-title="title"
                             item-value="value"
+                            hide-details="auto"
                         />
                     </v-col>
 
                     <v-col cols="12" sm="6" md="4">
                         <v-text-field
                             v-model="filters.subject_id"
-                            label="Subject ID"
-                            placeholder="Enter subject ID..."
+                            label="ID объекта"
+                            placeholder="Введите ID"
                             :prepend-inner-icon="mdiDatabaseOutline"
                             density="comfortable"
                             clearable
+                            hide-details="auto"
                         />
                     </v-col>
 
                     <v-col cols="12" sm="6" md="4">
                         <v-autocomplete
                             v-model="filters.subject_type"
-                            label="Subject Type"
-                            placeholder="All subject types"
+                            label="Тип объекта"
+                            placeholder="Все типы"
                             :items="subjectTypes"
                             density="comfortable"
                             clearable
                             item-title="title"
                             item-value="value"
+                            hide-details="auto"
                         />
                     </v-col>
                 </v-row>
             </v-card-text>
         </v-card>
 
-        <!-- Activity table -->
         <v-card>
-            <v-card-title class="d-flex align-center justify-space-between py-4">
+            <v-card-text class="d-flex align-center justify-space-between ga-3 pa-4 pa-sm-5">
                 <div>
-                    <div class="text-h6">
-                        Activity history
+                    <div class="text-title-medium">
+                        История активности
                     </div>
 
-                    <div class="text-caption text-medium-emphasis">
-                        Detailed record of platform events
+                    <div class="text-body-small text-medium-emphasis mt-1">
+                        Подробная информация о событиях системы
                     </div>
                 </div>
 
                 <v-chip
                     size="small"
+                    color="primary"
                     variant="tonal"
-                    color="success"
                 >
-                    {{ items.total }} events
+                    {{ items.total }} событий
                 </v-chip>
-            </v-card-title>
+            </v-card-text>
 
             <v-divider />
 
@@ -469,18 +471,16 @@ async function copyJson(value: unknown) {
                 :items-per-page="-1"
                 item-value="id"
                 show-expand
-                v-model:expanded="expanded"
+                
                 hide-default-footer
                 hover
             >
-                <!-- ID -->
                 <template #item.id="{ item }">
-                    <span class="text-caption text-medium-emphasis">
+                    <span class="text-body-small text-medium-emphasis">
                         #{{ item.id }}
                     </span>
                 </template>
 
-                <!-- Event -->
                 <template #item.event="{ item }">
                     <div class="d-flex flex-column align-start ga-1">
                         <v-chip
@@ -500,7 +500,6 @@ async function copyJson(value: unknown) {
                     </div>
                 </template>
 
-                <!-- Causer -->
                 <template #item.causer="{ item }">
                     <div class="d-flex align-center ga-2">
                         <v-avatar
@@ -512,8 +511,8 @@ async function copyJson(value: unknown) {
                         </v-avatar>
 
                         <div>
-                            <div class="text-body-2 font-weight-medium">
-                                {{ item.causer.label || 'System' }}
+                            <div class="text-body-small font-weight-medium">
+                                {{ item.causer.label || 'Система' }}
                             </div>
 
                             <div class="text-caption text-medium-emphasis">
@@ -527,7 +526,6 @@ async function copyJson(value: unknown) {
                     </div>
                 </template>
 
-                <!-- Subject -->
                 <template #item.subject="{ item }">
                     <div class="d-flex align-center ga-2">
                         <v-avatar
@@ -539,7 +537,7 @@ async function copyJson(value: unknown) {
                         </v-avatar>
 
                         <div>
-                            <div class="text-body-2 font-weight-medium">
+                            <div class="text-body-small font-weight-medium">
                                 {{ item.subject.label || '—' }}
                             </div>
 
@@ -554,21 +552,18 @@ async function copyJson(value: unknown) {
                     </div>
                 </template>
 
-                <!-- Log name -->
                 <template #item.log_name="{ item }">
                     <v-chip size="small" variant="outlined">
                         {{ item.log_name || 'default' }}
                     </v-chip>
                 </template>
 
-                <!-- Date -->
                 <template #item.created_at="{ item }">
-                    <span class="text-body-2 text-medium-emphasis">
+                    <span class="text-body-small text-medium-emphasis">
                         {{ formatDate(item.created_at) }}
                     </span>
                 </template>
 
-                <!-- Expand button -->
                 <template #item.data-table-expand="{ internalItem, isExpanded, toggleExpand }">
                     <v-btn
                         :icon="isExpanded(internalItem) ? mdiChevronDown : mdiCodeJson"
@@ -578,54 +573,52 @@ async function copyJson(value: unknown) {
                     />
                 </template>
 
-                <!-- Expanded row -->
                 <template #expanded-row="{ columns, item }">
                     <tr>
-                        <td :colspan="columns.length" class="pa-4">
-                            <v-card variant="tonal">
-                                <v-card-title class="text-subtitle-1">
-                                    Activity details
-                                </v-card-title>
+                        <td :colspan="columns.length" class="pa-2 pa-sm-4">
+                            <v-card variant="flat">
+                                <v-card-text class="pa-3 pa-sm-5">
+                                    <div class="text-title-medium mb-4">
+                                        Подробности события
+                                    </div>
 
-                                <v-card-text>
-                                    <!-- Metadata -->
                                     <v-row>
                                         <v-col cols="12" sm="6" md="3">
                                             <div class="text-caption text-medium-emphasis">
-                                                ACTIVITY ID
+                                                ID СОБЫТИЯ
                                             </div>
 
-                                            <div class="text-body-2 font-weight-medium">
+                                            <div class="text-body-medium font-weight-medium">
                                                 #{{ item.id }}
                                             </div>
                                         </v-col>
 
                                         <v-col cols="12" sm="6" md="3">
                                             <div class="text-caption text-medium-emphasis">
-                                                CAUSER TYPE
+                                                ТИП ПОЛЬЗОВАТЕЛЯ
                                             </div>
 
-                                            <div class="text-body-2">
+                                            <div class="text-body-small">
                                                 {{ item.causer.type || '—' }}
                                             </div>
                                         </v-col>
 
                                         <v-col cols="12" sm="6" md="3">
                                             <div class="text-caption text-medium-emphasis">
-                                                SUBJECT TYPE
+                                                ТИП ОБЪЕКТА
                                             </div>
 
-                                            <div class="text-body-2">
+                                            <div class="text-body-small">
                                                 {{ item.subject.type || '—' }}
                                             </div>
                                         </v-col>
 
                                         <v-col cols="12" sm="6" md="3">
                                             <div class="text-caption text-medium-emphasis">
-                                                LOG NAME
+                                                ЖУРНАЛ
                                             </div>
 
-                                            <div class="text-body-2">
+                                            <div class="text-body-small">
                                                 {{ item.log_name || 'default' }}
                                             </div>
                                         </v-col>
@@ -633,115 +626,109 @@ async function copyJson(value: unknown) {
 
                                     <v-divider class="my-4" />
 
-                                    <!-- Attribute changes -->
                                     <div class="d-flex align-center ga-2 mb-4">
                                         <v-icon
                                             :icon="mdiSwapHorizontal"
                                             color="primary"
                                         />
 
-                                        <span class="text-subtitle-1 font-weight-bold">
-                                            Attribute changes
-                                        </span>
+                                        <div class="text-title-medium">
+                                            Изменения атрибутов
+                                        </div>
 
-                                        <v-chip
-                                            size="x-small"
-                                            variant="tonal"
-                                        >
+                                        <v-chip size="x-small" variant="tonal">
                                             {{ getAttributeChanges(item).length }}
                                         </v-chip>
                                     </div>
 
                                     <template v-if="getAttributeChanges(item).length">
-                                        <v-table density="comfortable">
-                                            <thead>
-                                                <tr>
-                                                    <th class="text-left">
-                                                        Attribute
-                                                    </th>
+                                        <div class="overflow-x-auto">
+                                            <v-table density="comfortable">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="text-left">
+                                                            Атрибут
+                                                        </th>
 
-                                                    <th class="text-left">
-                                                        Old value
-                                                    </th>
+                                                        <th class="text-left">
+                                                            Старое значение
+                                                        </th>
 
-                                                    <th class="text-center">
-                                                        <v-icon
-                                                            :icon="mdiSwapHorizontal"
-                                                            size="small"
-                                                        />
-                                                    </th>
+                                                        <th class="text-center">
+                                                            <v-icon
+                                                                :icon="mdiSwapHorizontal"
+                                                                size="small"
+                                                            />
+                                                        </th>
 
-                                                    <th class="text-left">
-                                                        New value
-                                                    </th>
-                                                </tr>
-                                            </thead>
+                                                        <th class="text-left">
+                                                            Новое значение
+                                                        </th>
+                                                    </tr>
+                                                </thead>
 
-                                            <tbody>
-                                                <tr
-                                                    v-for="change in getAttributeChanges(item)"
-                                                    :key="change.key"
-                                                >
-                                                    <td>
-                                                        <span class="font-weight-medium">
-                                                            {{ change.key }}
-                                                        </span>
-                                                    </td>
+                                                <tbody>
+                                                    <tr
+                                                        v-for="change in getAttributeChanges(item)"
+                                                        :key="change.key"
+                                                    >
+                                                        <td>
+                                                            <span class="text-body-small font-weight-medium">
+                                                                {{ change.key }}
+                                                            </span>
+                                                        </td>
 
-                                                    <td>
-                                                        <v-sheet
-                                                            rounded
-                                                            color="error"
-                                                            class="pa-2"
-                                                            style="background-color: rgba(var(--v-theme-error), 0.08)"
-                                                        >
-                                                            <pre class="text-body-2 text-error text-wrap">{{ change.hasOld ? formatValue(change.oldValue) : '—' }}</pre>
-                                                        </v-sheet>
-                                                    </td>
+                                                        <td>
+                                                            <v-sheet
+                                                                color="error"
+                                                                variant="tonal"
+                                                                class="pa-2 rounded"
+                                                            >
+                                                                <pre class="text-body-small text-error text-wrap">{{ change.hasOld ? formatValue(change.oldValue) : '—' }}</pre>
+                                                            </v-sheet>
+                                                        </td>
 
-                                                    <td class="text-center">
-                                                        <v-icon
-                                                            :icon="mdiSwapHorizontal"
-                                                            color="medium-emphasis"
-                                                            size="small"
-                                                        />
-                                                    </td>
+                                                        <td class="text-center">
+                                                            <v-icon
+                                                                :icon="mdiSwapHorizontal"
+                                                                color="medium-emphasis"
+                                                                size="small"
+                                                            />
+                                                        </td>
 
-                                                    <td>
-                                                        <v-sheet
-                                                            rounded
-                                                            color="success"
-                                                            class="pa-2"
-                                                            style="background-color: rgba(var(--v-theme-success), 0.08)"
-                                                        >
-                                                            <pre class="text-body-2 text-success text-wrap">{{ change.hasNew ? formatValue(change.newValue) : '—' }}</pre>
-                                                        </v-sheet>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </v-table>
+                                                        <td>
+                                                            <v-sheet
+                                                                color="success"
+                                                                variant="tonal"
+                                                                class="pa-2 rounded"
+                                                            >
+                                                                <pre class="text-body-small text-success text-wrap">{{ change.hasNew ? formatValue(change.newValue) : '—' }}</pre>
+                                                            </v-sheet>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </v-table>
+                                        </div>
                                     </template>
 
                                     <v-alert
                                         v-else
                                         type="info"
                                         variant="tonal"
-                                        density="compact"
-                                        class="mb-4"
+                                        density="comfortable"
                                     >
-                                        No attribute changes recorded for this activity.
+                                        Для этого события нет записанных изменений атрибутов.
                                     </v-alert>
 
                                     <v-divider class="my-4" />
 
-                                    <!-- Properties JSON -->
-                                    <div class="d-flex align-center justify-space-between mb-3">
+                                    <div class="d-flex flex-wrap align-center justify-space-between ga-2 mb-3">
                                         <div class="d-flex align-center ga-2">
                                             <v-icon :icon="mdiCodeJson" />
 
-                                            <span class="text-subtitle-2 font-weight-bold">
-                                                Raw properties
-                                            </span>
+                                            <div class="text-title-small">
+                                                Исходные данные
+                                            </div>
                                         </div>
 
                                         <v-btn
@@ -750,7 +737,7 @@ async function copyJson(value: unknown) {
                                             :prepend-icon="mdiContentCopy"
                                             @click="copyJson(item.properties)"
                                         >
-                                            Copy JSON
+                                            Копировать JSON
                                         </v-btn>
                                     </div>
 
@@ -758,9 +745,9 @@ async function copyJson(value: unknown) {
                                         rounded="lg"
                                         border
                                         color="surface"
-                                        class="pa-4"
+                                        class="pa-3 pa-sm-4"
                                     >
-                                        <pre class="text-body-2 overflow-x-auto">{{ formatJson(item.properties) }}</pre>
+                                        <pre class="text-body-small overflow-x-auto">{{ formatJson(item.properties) }}</pre>
                                     </v-sheet>
                                 </v-card-text>
                             </v-card>
@@ -768,20 +755,20 @@ async function copyJson(value: unknown) {
                     </tr>
                 </template>
 
-                <!-- Empty state -->
                 <template #no-data>
                     <v-empty-state
-                        title="No activity found"
-                        text="There are no events matching your filters."
+                        title="Записи не найдены"
+                        text="Нет событий, соответствующих выбранным фильтрам."
                         :icon="mdiClipboardTextOutline"
                     >
                         <template #actions>
                             <v-btn
                                 v-if="hasFilters"
-                                variant="outlined"
+                                variant="tonal"
+                                color="primary"
                                 @click="clearFilters"
                             >
-                                Clear filters
+                                Сбросить фильтры
                             </v-btn>
                         </template>
                     </v-empty-state>
@@ -790,24 +777,27 @@ async function copyJson(value: unknown) {
 
             <v-divider />
 
-            <!-- Pagination -->
-            <v-card-text class="d-flex flex-wrap align-center justify-space-between ga-4">
-                <div class="text-caption text-medium-emphasis">
-                    Showing
-                    <strong>{{ items.from ?? 0 }}–{{ items.to ?? 0 }}</strong>
-                    of
-                    <strong>{{ items.total }}</strong>
+            <v-card-text class="d-flex flex-wrap align-center justify-space-between ga-4 pa-4">
+                <div class="text-body-small text-medium-emphasis">
+                    Показано
+                    <span class="font-weight-medium text-high-emphasis">
+                        {{ items.from ?? 0 }}–{{ items.to ?? 0 }}
+                    </span>
+                    из
+                    <span class="font-weight-medium text-high-emphasis">
+                        {{ items.total }}
+                    </span>
                 </div>
 
-                <div class="d-flex flex-wrap align-center ga-4">
+                <div class="d-flex flex-wrap align-center ga-3">
                     <v-select
                         v-model="perPage"
                         :items="[10, 20, 50, 100]"
-                        label="Per page"
+                        label="На странице"
                         density="compact"
                         variant="outlined"
                         hide-details
-                        style="width: 110px"
+                        style="width: 130px"
                         @update:model-value="changePerPage"
                     />
 

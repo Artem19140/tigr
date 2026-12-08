@@ -41,11 +41,9 @@ class FinishManualReview
     {
         $notAllManualReviewTypes = $attempt->attemptAnswers()
             ->whereNull('reviewed_at')
-            ->whereHas('taskVariant', function (Builder $query) {
-                $query->whereHas('task', function (Builder $q) {
-                    $q->manualReview();
-                });
-            })
+            ->whereHas('taskVariant.task', 
+                fn (Builder $q)  => $q->manualReview()
+            )
             ->exists();
         if ($notAllManualReviewTypes) {
             throw new BusinessException(

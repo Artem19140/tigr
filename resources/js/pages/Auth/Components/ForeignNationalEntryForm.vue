@@ -20,8 +20,8 @@ const submit = () => {
 
 <template>
     <v-form @submit.prevent="submit">
-        <div class="space-y-5">
-            <div class="">
+        <div class="d-flex flex-column ga-5">
+            <div>
                 <v-otp-input
                     v-model="form.code"
                     type="number"
@@ -43,29 +43,34 @@ const submit = () => {
                     </template>
                 </v-otp-input>
 
-                <div class="text-center text-grey">Введите код из {{ codesLength }} цифр</div>
+                <div class="text-body-small text-medium-emphasis text-center mt-2">
+                    Введите код из {{ codesLength }} цифр
+                </div>
             </div>
 
-            
-
-            <div
+            <v-alert
                 v-if="form.errors.code"
-                class="rounded-lg bg-red-50 px-4 py-3 text-center text-sm text-red-600"
+                type="error"
+                variant="tonal"
+                density="comfortable"
+                class="text-center"
             >
                 {{ form.errors.code }}
-            </div>
+            </v-alert>
 
             <v-btn
                 color="primary"
                 type="submit"
                 block
+                size="large"
                 :loading="form.processing"
                 :disabled="
                     form.processing ||
                     (form.code?.length ?? 0) < 6
                 "
-                class="w-full"
-            >Войти</v-btn>
+            >
+                Войти
+            </v-btn>
         </div>
     </v-form>
 </template>

@@ -19,21 +19,17 @@ const props = defineProps<{
   examTypes:ExamType[]
 }>()
 
-function required (v:any) {
-  return !!v || 'Поле обязательно'
-}
-
 const rules = useValidationRules()
 </script>
 
 <template>
-    <div class="space-y-6">
-        <div>
-            <div class="mb-4 text-sm font-semibold text-text-secondary">
+    <div class="d-flex flex-column ga-6">
+        <section>
+            <div class="text-title-small mb-4">
                 Основные параметры
             </div>
 
-            <div class="space-y-5">
+            <div class="d-flex flex-column ga-5">
                 <v-autocomplete
                     v-model="form.examTypeId"
                     label="Тип экзамена"
@@ -47,24 +43,28 @@ const rules = useValidationRules()
                     :prepend-inner-icon="mdiSchoolOutline"
                 />
 
-                <div class="grid grid-cols-1 items-start gap-5 sm:grid-cols-2">
-                    <v-date-input
-                        v-model="form.date"
-                        label="Дата"
-                        :rules="[...rules.required]"
-                        :disabled="hasEnrollment"
-                        :error-messages="form.errors.date"
-                    />
+                <v-row dense>
+                    <v-col cols="12" sm="6">
+                        <v-date-input
+                            v-model="form.date"
+                            label="Дата"
+                            :rules="[...rules.required]"
+                            :disabled="hasEnrollment"
+                            :error-messages="form.errors.date"
+                        />
+                    </v-col>
 
-                    <v-text-field
-                        v-model="form.time"
-                        type="time"
-                        label="Время"
-                        :rules="[...rules.required]"
-                        :disabled="hasEnrollment"
-                        :error-messages="form.errors.time"
-                    />
-                </div>
+                    <v-col cols="12" sm="6">
+                        <v-text-field
+                            v-model="form.time"
+                            type="time"
+                            label="Время"
+                            :rules="[...rules.required]"
+                            :disabled="hasEnrollment"
+                            :error-messages="form.errors.time"
+                        />
+                    </v-col>
+                </v-row>
 
                 <v-number-input
                     v-model="form.capacity"
@@ -73,16 +73,19 @@ const rules = useValidationRules()
                     :min="0"
                     :error-messages="form.errors.capacity"
                     :prepend-inner-icon="mdiAccountGroupOutline"
-                    control-variant="hidden"                
+                    control-variant="hidden"
                 />
             </div>
-        </div>
-        <div>
-            <div class="mb-4 text-sm font-semibold text-text-secondary">
+        </section>
+
+        <v-divider />
+
+        <section>
+            <div class="text-title-small mb-4">
                 Место и экзаменаторы
             </div>
 
-            <div class="space-y-5">
+            <div class="d-flex flex-column ga-5">
                 <v-autocomplete
                     v-model="form.addressId"
                     label="Адрес"
@@ -93,8 +96,6 @@ const rules = useValidationRules()
                     :disabled="hasEnrollment"
                     :error-messages="form.errors.addressId"
                     clearable
-                    variant="outlined"
-                    density="comfortable"
                     :prepend-inner-icon="mdiMapMarkerOutline"
                 />
 
@@ -110,15 +111,15 @@ const rules = useValidationRules()
                     chips
                     closable-chips
                     clearable
-                    variant="outlined"
-                    density="comfortable"
                     :prepend-inner-icon="mdiAccountTieOutline"
                 />
             </div>
-        </div>
+        </section>
 
-        <div>
-            <div class="mb-4 text-sm font-semibold text-text-secondary">
+        <v-divider />
+
+        <section>
+            <div class="text-title-small mb-4">
                 Дополнительно
             </div>
 
@@ -131,18 +132,22 @@ const rules = useValidationRules()
                 counter
                 rows="2"
                 auto-grow
-                variant="outlined"
-                density="comfortable"
                 :prepend-inner-icon="mdiTextBoxOutline"
             />
 
-            <div
+            <v-alert
                 v-if="hasEnrollment"
-                class="mt-4 rounded-lg bg-gray-50 px-4 py-3 text-sm leading-relaxed text-text-secondary"
+                class="mt-4"
+                type="info"
+                variant="tonal"
+                density="comfortable"
             >
-                Тип экзамена, дата, время и адрес нельзя изменить после
-                первой записи на экзамен.
-            </div>
-        </div>
+                <span class="text-body-small">
+                    Тип экзамена, дата, время и адрес нельзя изменить
+                    после первой записи на экзамен.
+                </span>
+            </v-alert>
+        </section>
+
     </div>
 </template>

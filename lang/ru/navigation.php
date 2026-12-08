@@ -12,9 +12,10 @@ return [
     ],
 
     'reports' => [
-        'frdo' => 'Фрдо',
+        'frdo' => 'ФИС ФРДО',
         'flatTable' => 'Плоская таблица',
         'ministryEducation' => 'МинОбрНауки',
+        'memorandums' => 'Служебные записки'
     ],
 
     'centers' => [

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\Employee;
+use App\Modules\Employee\EmployeeRouteResolver;
 use Carbon\Carbon;
 use Database\Seeders\RolesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,6 +12,7 @@ use Tests\TestCase;
 class RedirectResolverTest extends TestCase
 {
     use RefreshDatabase;
+    protected EmployeeRouteResolver $routeResolver;
 
     protected function setUp(): void
     {
@@ -19,6 +21,7 @@ class RedirectResolverTest extends TestCase
         Carbon::setTestNow(
             Carbon::now()
         );
+        $this->routeResolver = app(EmployeeRouteResolver::class);
     }
 
     protected function tearDown(): void
@@ -32,7 +35,7 @@ class RedirectResolverTest extends TestCase
         $employee = Employee::factory()
             ->operator()
             ->create();
-        $this->assertEquals(route('foreign-nationals.index'), $employee->resolveRedirect());
+        $this->assertEquals(route('foreign-nationals.index'), $this->routeResolver->resolve($employee));
     }
 
     public function test_examiner(): void
@@ -40,7 +43,7 @@ class RedirectResolverTest extends TestCase
         $employee = Employee::factory()
             ->examiner()
             ->create();
-        $this->assertEquals(route('exams.index'), $employee->resolveRedirect());
+        $this->assertEquals(route('exams.index'), $this->routeResolver->resolve($employee));
     }
 
     public function test_director(): void
@@ -48,6 +51,6 @@ class RedirectResolverTest extends TestCase
         $employee = Employee::factory()
             ->director()
             ->create();
-        $this->assertEquals(route('foreign-nationals.index'), $employee->resolveRedirect());
+        $this->assertEquals(route('foreign-nationals.index'), $this->routeResolver->resolve($employee));
     }
 }

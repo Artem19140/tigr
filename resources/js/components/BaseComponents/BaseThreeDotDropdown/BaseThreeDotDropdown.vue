@@ -16,11 +16,11 @@ import { mdiDotsVertical } from '@mdi/js'
             />
         </template>
 
-        <v-card
-            min-width="220"
-            rounded="lg"
-        >
-            <v-list density="compact" nav>
+        <v-card min-width="220">
+            <v-list
+                density="compact"
+                nav
+            >
                 <slot />
             </v-list>
         </v-card>

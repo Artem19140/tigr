@@ -64,6 +64,11 @@ class Exam extends Model
         return $this->belongsTo(ExamType::class, 'exam_type_id');
     }
 
+    public function typeNew(): BelongsTo
+    {
+        return $this->belongsTo(ExamType::class, 'exam_type_id');
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(Employee::class, 'creator_id');
@@ -85,9 +90,9 @@ class Exam extends Model
             return $query;
         }
 
-        return $query->whereHas('examiners', function (Builder $q) use ($employee) {
-            $q->where('examiner_id', $employee->id);
-        });
+        return $query->whereHas('examiners', fn (Builder $q) =>
+            $q->where('examiner_id', $employee->id)
+        );
     }
 
     public function foreignNationals(): BelongsToMany
@@ -99,12 +104,13 @@ class Exam extends Model
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class)
-            ->whereNull('cancelled_at');
+            ->whereNull('cancelled_at')
+            ->chaperone();
     }
 
     public function attempts(): HasMany
     {
-        return $this->hasMany(Attempt::class, 'exam_id');
+        return $this->hasMany(Attempt::class, 'exam_id')->chaperone();
     }
 
     public function address(): BelongsTo
@@ -114,12 +120,12 @@ class Exam extends Model
 
     public function duration(): int
     {
-        return $this->type->duration;
+        return $this->type->version->duration;
     }
 
     public function tasksCount(): int
     {
-        return $this->type->tasks_count;
+        return $this->type->tasksCount();
     }
 
     public function isPending(): bool
@@ -134,13 +140,19 @@ class Exam extends Model
 
     public function hasSpeaking(): bool
     {
-        return $this->type->has_speaking_tasks;
+        return $this->type->hasSpeakingTasks();
     }
 
     public function needHumanReview(): bool
     {
-        return $this->type->need_human_review;
+        return $this->type->needHumanReview();
     }
+
+    public function minMark(): int 
+    {
+        return $this->type->minMark();
+    }
+    
 
     public function addressName(): string
     {
@@ -169,7 +181,7 @@ class Exam extends Model
 
     public function amount(): int
     {
-        return $this->type->amount;
+        return $this->type->version->amount;
     }
 
     public function timeZone(): string
@@ -209,9 +221,7 @@ class Exam extends Model
             return $query;
         }
 
-        return $query->whereHas('examiners', function (Builder $q) use ($employee) {
-            $q->where('examiner_id', $employee->id);
-        });
+        return $this->examiner($employee);
     }
 
     public function needPolling(): bool
@@ -270,6 +280,11 @@ class Exam extends Model
         return $this->active_attempts_exists;
     }
 
+    public function canStartNewAttempt(): bool 
+    {
+        return $this->enrollments_with_no_attempts_exists && ! $this->codesTtlExpired();
+    }
+    
     public function protocolCommentEditTtlPast(): bool
     {
         return $this->begin_time->addDays(

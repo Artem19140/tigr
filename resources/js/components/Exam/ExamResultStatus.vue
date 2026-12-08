@@ -11,15 +11,20 @@ const statuses = {
 } as const
 </script>
 
+
 <template>
-  <span
-    v-if="props.status"
-    class="inline-flex items-center gap-1.5 text-[13px]"
-  >
-    <span
-      class="size-1.5 rounded-full"
-      :class="statuses[props.status].class"
-    />
-    {{ statuses[props.status].text }}
-  </span>
+    <div
+        v-if="props.status"
+        class="d-inline-flex align-center ga-2 text-body-small"
+    >
+        <span
+            class="rounded-circle flex-shrink-0"
+            :class="statuses[props.status].class"
+            style="width: 6px; height: 6px;"
+        />
+
+        <span class="text-medium-emphasis">
+            {{ statuses[props.status].text }}
+        </span>
+    </div>
 </template>

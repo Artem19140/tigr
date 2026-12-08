@@ -26,8 +26,7 @@ const form = useForm({
     certificatesIssueAddress: props.center.data.certificatesIssueAddress,
     directorFio: props.center.data.directorFio,
     commissionChairman: props.center.data.commissionChairman,
-    nameGenitive: props.center.data.nameGenitive,
-    timeZone: props.center.data.timeZone
+    nameGenitive: props.center.data.nameGenitive
 })
 
 const cancel = async () => {
@@ -41,23 +40,24 @@ const cancel = async () => {
 }
 </script>
 
+
 <template>
     <Head title="Редактирование центра" />
 
     <v-container max-width="700">
-        <v-card class="overflow-hidden rounded-xl">
-            <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-high-emphasis">
+        <v-card>
+            <v-card-text class="px-4 px-sm-6 pt-5 pt-sm-6">
+                <div class="text-title-large text-high-emphasis">
                     Редактирование данных центра
                 </div>
 
-                <div class="mt-1 text-sm text-medium-emphasis">
+                <div class="mt-1 text-body-small text-medium-emphasis">
                     Измените нужные поля и нажмите «Сохранить».
                 </div>
             </v-card-text>
 
-            <v-card-text class="px-6">
-                <div class="space-y-5">
+            <v-card-text class="px-4 px-sm-6">
+                <div class="d-flex flex-column ga-5">
                     <v-textarea
                         v-model="form.name"
                         label="Название"
@@ -69,9 +69,8 @@ const cancel = async () => {
 
                     <v-textarea
                         v-model="form.shortName"
-                        label="Сокращенное азвание"
-                        placeholder="Введите сокращенное название центра"
-
+                        label="Сокращённое название"
+                        placeholder="Введите сокращённое название центра"
                         auto-grow
                         rows="1"
                         :error-messages="form.errors.shortName"
@@ -139,35 +138,30 @@ const cancel = async () => {
                         rows="1"
                         :error-messages="form.errors.nameGenitive"
                     />
-
-                    <v-autocomplete
-                        v-model="form.timeZone"
-                        :items="timeZones"
-                        label="Временная зона"
-                        placeholder="Выберите временную зону работы центра"
-                        :error-messages="form.errors.timeZone"
-                    />
                 </div>
             </v-card-text>
 
-            <v-card-text class="px-6 pb-6">
-                <div class="flex justify-end gap-2">
-                    <v-btn
-                        variant="text"
-                        :disabled="form.processing"
-                        @click="cancel"
-                    >
-                        Отмена
-                    </v-btn>
+            <v-divider />
 
-                    <v-btn
-                        color="primary"
-                        :loading="form.processing"
-                        :disabled="form.processing || !form.isDirty"
-                        @click="form.put(updateUrl)"
-                    >Сохранить</v-btn>
-                </div>
-            </v-card-text>
+            <v-card-actions class="justify-end flex-wrap ga-2 px-4 px-sm-6 py-4">
+                <v-btn
+                    variant="text"
+                    :disabled="form.processing"
+                    @click="cancel"
+                >
+                    Отмена
+                </v-btn>
+
+                <v-btn
+                    color="primary"
+                    :loading="form.processing"
+                    :disabled="form.processing || !form.isDirty"
+                    @click="form.put(updateUrl)"
+                    variant="flat"
+                >
+                    Сохранить
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-container>
 </template>

@@ -9,64 +9,73 @@ const props = defineProps<{
 }>();
 </script>
 
+
 <template>
-    <div class="overflow-hidden">
+    <div>
         <div
-            v-for="enrollment in enrollments"
+            v-for="(enrollment, index) in enrollments"
             :key="enrollment.id"
-            class="flex items-center justify-between gap-4 border-b border-gray-100 py-4 last:border-b-0"
         >
-            <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2">
-                    <div class="truncate text-sm font-semibold text-high-emphasis">
-                        {{ enrollment.exam.shortName }}
+            <div class="d-flex align-start justify-space-between ga-3 py-4">
+                <div class="flex-grow-1" style="min-width: 0;">
+                    <div class="d-flex flex-wrap align-center ga-2">
+                        <div class="text-body-medium font-weight-medium text-high-emphasis">
+                            {{ enrollment.exam.shortName }}
+                        </div>
+
+                        <v-chip
+                            v-if="enrollment.exam.cancelledAt !== null"
+                            color="error"
+                            variant="tonal"
+                            size="x-small"
+                        >
+                            Отменён
+                        </v-chip>
                     </div>
 
-                    <span
-                        v-if="enrollment.exam.cancelledAt !== null"
-                        class="text-xs font-medium text-red-600"
-                    >
-                        Отменён
-                    </span>
+                    <div class="d-flex flex-wrap align-center ga-3 mt-1 text-body-small text-medium-emphasis">
+                        <span>
+                            {{ new DateFormatter(enrollment.exam.beginTime).format('H:i · d.m.Y') }}
+                        </span>
+
+                        <span
+                            v-if="!enrollment.hasPayment"
+                            class="d-inline-flex align-center ga-1 text-error font-weight-medium"
+                        >
+                            <v-icon
+                                :icon="mdiAlertCircleOutline"
+                                size="14"
+                            />
+                            Нет оплаты
+                        </span>
+                    </div>
                 </div>
 
-                <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-medium-emphasis">
-                    <span>
-                        {{ new DateFormatter(enrollment.exam.beginTime).format('H:i • d.m.Y') }}
-                    </span>
-
-                    <span
-                        v-if="! enrollment.hasPayment"
-                        class="font-medium text-red-600"
-                    >
-                        Нет оплаты
-                    </span>
-                </div>
-            </div>
-
-            <div
-                class="flex shrink-0 items-center gap-2"
-                @click.stop
-            >
-                <ExamResultStatus
-                    :status="enrollment.examResult"
-                    v-if="! enrollment.cancelledAt"
-                />
-
-                <span
-                    v-if="enrollment.cancelledAt"
-                    class="inline-flex items-center gap-1.5 text-[13px]"
+                <div
+                    class="d-flex align-center flex-shrink-0 ga-2"
+                    @click.stop
                 >
-                    <span
-                        class="size-1.5 rounded-full bg-red"
+                    <ExamResultStatus
+                        v-if="!enrollment.cancelledAt"
+                        :status="enrollment.examResult"
                     />
-                    Отказался
-                </span>
 
-                <EnrollmentDropDown
-                    :enrollment="enrollment"
-                />
+                    <v-chip
+                        v-if="enrollment.cancelledAt"
+                        color="error"
+                        variant="tonal"
+                        size="small"
+                    >
+                        Отказался
+                    </v-chip>
+
+                    <EnrollmentDropDown
+                        :enrollment="enrollment"
+                    />
+                </div>
             </div>
+
+            <v-divider v-if="index !== enrollments.length - 1" />
         </div>
     </div>
 </template>

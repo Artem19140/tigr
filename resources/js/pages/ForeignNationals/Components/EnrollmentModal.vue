@@ -6,7 +6,6 @@ import { router, useHttp } from '@inertiajs/vue3';
 import { useConfirm } from '@composables/useConfirm';
 import { useFileViewer } from '@/composables/useFileViewer';
 
-
 const props = defineProps<{
     foreignNationalId: number,
     enrollUrl: string
@@ -55,6 +54,7 @@ const close  = async () => {
 }
 </script>
 
+
 <template>
     <v-dialog
         v-model="isOpen"
@@ -62,17 +62,17 @@ const close  = async () => {
         persistent
     >
         <v-card>
-            <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-high-emphasis">
+            <v-card-text class="pa-4 pa-sm-6 pb-3">
+                <div class="text-title-large">
                     Запись на экзамен
                 </div>
 
-                <div class="mt-1 text-sm text-medium-emphasis">
+                <p class="text-body-small text-medium-emphasis mt-1">
                     Выберите экзамен и укажите информацию об оплате.
-                </div>
+                </p>
             </v-card-text>
 
-            <v-card-text class="px-6">
+            <v-card-text class="px-4 px-sm-6 py-3">
                 <ExamEnrollment
                     v-model:exam-id="http.examId"
                     v-model:has-payment="http.hasPayment"
@@ -80,24 +80,27 @@ const close  = async () => {
                 />
             </v-card-text>
 
-            <v-card-text class="px-6 pb-6">
-                <div class="flex justify-end gap-2">
-                    <v-btn
-                        variant="text"
-                        :disabled="http.processing"
-                        @click="close"
-                    >
-                        Отмена
-                    </v-btn>
+            <v-divider />
 
-                    <v-btn
-                        color="primary"
-                        :loading="http.processing"
-                        :disabled="http.processing || !http.examId"
-                        @click="enroll"
-                    >Записать</v-btn>
-                </div>
-            </v-card-text>
+            <v-card-actions class="justify-end flex-wrap ga-2 pa-4 pa-sm-6">
+                <v-btn
+                    variant="text"
+                    :disabled="http.processing"
+                    @click="close"
+                >
+                    Отмена
+                </v-btn>
+
+                <v-btn
+                    color="primary"
+                    variant="flat"
+                    :loading="http.processing"
+                    :disabled="http.processing || !http.examId"
+                    @click="enroll"
+                >
+                    Записать
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>

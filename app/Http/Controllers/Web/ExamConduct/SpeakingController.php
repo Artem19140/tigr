@@ -31,7 +31,7 @@ class SpeakingController
     public function show(
         Attempt $attempt
     ) {
-        $result = $this->attemptSpeakingRules->get($attempt);
+        $result = $this->attemptSpeakingRules->receiving($attempt);
 
         if ($result->isNotAvailable()) {
             throw new BusinessException($result->code());

@@ -23,165 +23,123 @@ const begin = () => {
 }
 </script>
 
+
 <template>
     <Head title="Информация об экзамене" />
 
     <v-form @submit.prevent="begin">
-        <v-container
-            fluid
-            class="fill-height bg-grey-lighten-5 pa-4 pa-sm-8"
-        >
-            <v-row
-                align="center"
-                justify="center"
-                class="fill-height"
-            >
-                <v-col
-                    cols="12"
-                    sm="10"
-                    md="8"
-                    lg="6"
-                    xl="5"
-                >
-                    <v-card
-                        class="mx-auto"
-                        max-width="640"
-                    >
+        <v-container fluid class="fill-height py-8">
+            <v-row align="center" justify="center" class="fill-height">
+                <v-col cols="12" sm="10" md="8" lg="6" xl="5">
+                    <v-card class="mx-auto" max-width="640">
                         <v-card-text class="pa-5 pa-sm-8">
-                            <div class="mb-8 text-center">
+                            <div class="d-flex flex-column align-center text-center mb-8">
                                 <v-avatar
-                                    color="primary-lighten-5"
-                                    size="56"
-                                    class="mb-4"
+                                    color="primary"
+                                    variant="tonal"
+                                    size="64"
+                                    class="mb-5"
                                 >
                                     <v-icon
                                         :icon="mdiClipboardTextOutline"
-                                        color="primary"
-                                        size="28"
+                                        size="32"
                                     />
                                 </v-avatar>
 
-                                <div class="text-h5 font-weight-medium text-high-emphasis">
+                                <h1 class="text-headline-medium text-high-emphasis">
                                     Добро пожаловать, {{ fullName }}
+                                </h1>
+
+                                <p class="text-body-medium text-medium-emphasis mt-3">
+                                    Перед началом проверьте параметры экзамена
+                                </p>
+                            </div>
+
+                            <div class="mb-8">
+                                <div class="d-flex align-start justify-space-between ga-4 py-3">
+                                    <span class="text-body-medium text-medium-emphasis flex-shrink-0">
+                                        Экзамен
+                                    </span>
+                                    <span class="text-body-medium font-weight-medium text-high-emphasis text-end">
+                                        {{ exam.name }}
+                                    </span>
                                 </div>
 
-                                <div class="text-body-2 text-medium-emphasis mt-2">
-                                    Перед началом проверьте параметры экзамена
+                                <v-divider />
+
+                                <div class="d-flex align-center justify-space-between ga-4 py-3">
+                                    <span class="text-body-medium text-medium-emphasis">
+                                        Количество заданий
+                                    </span>
+                                    <span class="text-body-medium font-weight-medium text-high-emphasis">
+                                        {{ exam.tasksCount }}
+                                    </span>
+                                </div>
+
+                                <v-divider />
+
+                                <div class="d-flex align-center justify-space-between ga-4 py-3">
+                                    <span class="text-body-medium text-medium-emphasis">
+                                        Время
+                                    </span>
+                                    <span class="text-body-medium font-weight-medium text-high-emphasis">
+                                        {{ exam.duration }} мин
+                                    </span>
+                                </div>
+
+                                <v-divider />
+
+                                <div class="d-flex align-center justify-space-between ga-4 py-3">
+                                    <span class="text-body-medium text-medium-emphasis">
+                                        Минимальный балл
+                                    </span>
+                                    <span class="text-body-medium font-weight-medium text-high-emphasis">
+                                        {{ exam.minMark }}
+                                    </span>
+                                </div>
+
+                                <v-divider />
+
+                                <div class="d-flex align-center justify-space-between ga-4 py-3">
+                                    <span class="text-body-medium text-medium-emphasis">
+                                        Попытки
+                                    </span>
+                                    <span class="text-body-medium font-weight-medium text-high-emphasis">
+                                        1
+                                    </span>
+                                </div>
+
+                                <v-divider />
+
+                                <div class="d-flex align-center justify-space-between ga-4 py-3">
+                                    <span class="text-body-medium text-medium-emphasis">
+                                        Мин. время прохождения
+                                    </span>
+                                    <span class="text-body-medium font-weight-medium text-high-emphasis">
+                                        {{ exam.minTimeFromStartToFinish }} мин
+                                    </span>
                                 </div>
                             </div>
 
-                            <v-list
-                                class="pa-0 mb-8"
-                                bg-color="transparent"
-                                lines="two"
-                            >
-                                <v-list-item class="px-0">
-                                    <v-list-item-title class="text-body-2 text-medium-emphasis">
-                                        Экзамен
-                                    </v-list-item-title>
-
-                                    <template #append>
-                                        <span class="text-body-2 font-weight-medium text-grey-darken-4 text-end">
-                                            {{ exam.name }}
-                                        </span>
-                                    </template>
-                                </v-list-item>
-
-                                <v-divider />
-
-                                <v-list-item class="px-0">
-                                    <v-list-item-title class="text-body-2 text-medium-emphasis">
-                                        Количество заданий
-                                    </v-list-item-title>
-
-                                    <template #append>
-                                        <span class="text-body-2 font-weight-medium text-grey-darken-4">
-                                            {{ exam.tasksCount }}
-                                        </span>
-                                    </template>
-                                </v-list-item>
-
-                                <v-divider />
-
-                                <v-list-item class="px-0">
-                                    <v-list-item-title class="text-body-2 text-medium-emphasis">
-                                        Время
-                                    </v-list-item-title>
-
-                                    <template #append>
-                                        <span class="text-body-2 font-weight-medium text-grey-darken-4">
-                                            {{ exam.duration }} мин
-                                        </span>
-                                    </template>
-                                </v-list-item>
-
-                                <v-divider />
-
-                                <v-list-item class="px-0">
-                                    <v-list-item-title class="text-body-2 text-medium-emphasis">
-                                        Минимальный балл
-                                    </v-list-item-title>
-
-                                    <template #append>
-                                        <span class="text-body-2 font-weight-medium text-grey-darken-4">
-                                            {{ exam.minMark }}
-                                        </span>
-                                    </template>
-                                </v-list-item>
-
-                                <v-divider />
-
-                                <v-list-item class="px-0">
-                                    <v-list-item-title class="text-body-2 text-medium-emphasis">
-                                        Попытки
-                                    </v-list-item-title>
-
-                                    <template #append>
-                                        <span class="text-body-2 font-weight-medium text-grey-darken-4">
-                                            1
-                                        </span>
-                                    </template>
-                                </v-list-item>
-
-                                <v-divider />
-
-                                <v-list-item class="px-0">
-                                    <v-list-item-title class="text-body-2 text-medium-emphasis">
-                                        Мин. время прохождения
-                                    </v-list-item-title>
-
-                                    <template #append>
-                                        <span class="text-body-2 font-weight-medium text-grey-darken-4">
-                                            {{ exam.minTimeFromStartToFinish }} мин
-                                        </span>
-                                    </template>
-                                </v-list-item>
-                            </v-list>
-
-                            <!-- Предупреждение -->
                             <v-alert
                                 type="warning"
                                 variant="tonal"
-                                rounded="lg"
+                                density="comfortable"
                                 class="mb-8"
                                 :icon="mdiAlertCircleOutline"
                             >
-                                <div class="text-body-2 font-weight-medium mb-1">
+                                <div class="text-title-small mb-1">
                                     Внимание
                                 </div>
 
-                                <div class="text-body-2">
+                                <div class="text-body-small">
                                     Нарушение правил экзамена ведёт к автоматическому
                                     завершению попытки без возможности пересдачи.
                                 </div>
                             </v-alert>
 
-                            <v-row
-                                align="center"
-                                justify="center"
-                                density="compact"
-                            >
-                                <v-col cols="auto">
+                            <v-row align="center" justify="space-between" class="ga-2">
+                                <v-col cols="auto" class="pa-0">
                                     <v-btn
                                         variant="text"
                                         color="secondary"
@@ -194,12 +152,11 @@ const begin = () => {
                                     </v-btn>
                                 </v-col>
 
-                                <v-col cols="auto">
+                                <v-col cols="auto" class="pa-0">
                                     <v-btn
                                         type="submit"
                                         color="primary"
                                         size="large"
-                                        rounded="lg"
                                         :disabled="form.processing"
                                         :loading="form.processing"
                                     >

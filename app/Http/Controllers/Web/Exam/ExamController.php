@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web\Exam;
 
 use App\Enums\BusinessCode;
 use App\Enums\ExamDateOption;
+use App\Enums\HttpMethod;
 use App\Exceptions\BusinessException;
 use App\Http\Requests\Exam\ExamIndexRequest;
 use App\Http\Requests\Exam\ExamPostRequest;
@@ -23,6 +24,7 @@ use App\Modules\Exam\ExamViewBuilder;
 use App\Modules\Exam\GetExams;
 use App\Modules\Exam\UpdateExam;
 use App\Modules\ExamDocument\ExamDocumentBuilder;
+use App\Modules\Shared\Endpoint;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,6 +49,7 @@ class ExamController
         ExamIndexRequest $request,
         GetExams $getExams
     ): Response {
+        
         $employee = $request->user();
         $dto = $request->toDto();
 
@@ -64,11 +67,13 @@ class ExamController
         ]);
 
         return Inertia::render('Exam/Index', [
-            'createUrl' => $employee->can('create', Exam::class)
-                ? route('exams.create', [], false)
-                : null,
             'exams' => ExamIndexResource::collection($exams),
-            'indexUrl' => route('exams.index', [], false),
+            'actions' => [
+                'create' => $employee->can('create', Exam::class)
+                    ?   Endpoint::get(route('exams.create'))->toArray()
+                    :   null,
+                'index' => Endpoint::get(route('exams.index'))->toArray()
+            ]
         ]);
     }
 
@@ -79,7 +84,6 @@ class ExamController
         Exam $exam,
         ExamViewBuilder $builder
     ): Response {
-
         $employee = $request->user();
 
         $exam = $builder->execute($exam, $employee);
@@ -142,8 +146,15 @@ class ExamController
             'addresses' => AddressResource::collection($createData['addresses']),
             'examTypes' => ExamTypeResource::collection($createData['examTypes']),
             'examiners' => EmployeeResource::collection($createData['examiners']),
-            'backUrl' => url()->previous(route('exams.index', [], false)),
-            'storeUrl' => route('exams.store', [], false),
+            'actions' => [
+                'back' => new Endpoint(
+                    url: url()->previous(route('exams.index', [], false)),
+                )->toArray(),
+                'store' => new Endpoint(
+                    url: route('exams.store', [], false),
+                    method: HttpMethod::POST
+                )->toArray(),
+            ]
         ]);
     }
 
@@ -168,6 +179,15 @@ class ExamController
             'updateUrl' => route('exams.update', [
                 'exam' => $exam,
             ], false),
+            'actions' => [
+                'back' => new Endpoint(
+                    url:  route('exams.show', ['exam' => $exam]),
+                )->toArray(),
+                'update' => new Endpoint(
+                    url: route('exams.update', ['exam' => $exam]),
+                    method: HttpMethod::PUT
+                )->toArray(),
+            ]
         ]);
     }
 

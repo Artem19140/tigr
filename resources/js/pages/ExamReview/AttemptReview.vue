@@ -26,40 +26,42 @@ const finishChecking = async () => {
 }
 </script>
 
+
 <template>
     <Head>
         <title>Проверка</title>
     </Head>
-    
+
     <AttemptCheckHeader :attempt="attempt.data" />
 
-    <v-container class="py-6">
-        <div class="mx-auto max-w-7xl">
+    <v-container fluid class="py-6">
+        <div class="mx-auto" style="max-width: 1800px;">
             <div class="mb-4">
                 <v-btn
                     variant="text"
                     size="small"
                     :prepend-icon="mdiArrowLeft"
-                    class="-ml-2 text-gray-600"
                     @click="router.visit(backUrl)"
                 >
                     Список
                 </v-btn>
             </div>
 
-            <div class="flex items-start gap-5">
-                <main class="min-w-0 flex-1">
+            <v-row align="start">
+                <v-col cols="12" lg="9">
                     <TasksList
                         :tasks="attempt.data.tasks"
                         :checking="true"
                         class="mb-5"
                     />
 
+                    <v-divider class="mb-5" />
+
                     <div
                         v-if="attempt.data.reviewedAt === null"
-                        class="flex flex-col items-center gap-3 border-t border-gray-200 pt-5"
+                        class="d-flex flex-column align-center ga-3"
                     >
-                        <div class="text-center text-sm text-medium-emphasis">
+                        <div class="text-body-small text-medium-emphasis text-center">
                             После завершения изменения будут недоступны.
                         </div>
 
@@ -68,25 +70,47 @@ const finishChecking = async () => {
                             :loading="form.processing"
                             :disabled="form.processing || attempt.data.reviewedAt"
                             @click="finishChecking"
-                        >Завершить проверку</v-btn>
+                        >
+                            Завершить проверку
+                        </v-btn>
                     </div>
-
 
                     <div
                         v-else
-                        class="flex justify-end border-t border-gray-200 pt-5"
+                        class="d-flex justify-end"
                     >
                         <v-btn
                             color="primary"
                             @click="router.visit(backUrl)"
-                        >Список</v-btn>
+                        >
+                            Список
+                        </v-btn>
                     </div>
-                </main>
+                </v-col>
 
-                <AttemptCheckingSidePanel
-                    :attempt="attempt.data"
-                />
-            </div>
+                <v-col cols="12" lg="3">
+                    <div
+                        class="d-none d-lg-block position-fixed"
+                        style="
+                            top: 100px;
+                            right: 24px;
+                            width: min(22vw, 420px);
+                            max-height: calc(100dvh - 48px);
+                            overflow-y: auto;
+                        "
+                    >
+                        <AttemptCheckingSidePanel
+                            :attempt="attempt.data"
+                        />
+                    </div>
+
+                    <div class="d-lg-none">
+                        <AttemptCheckingSidePanel
+                            :attempt="attempt.data"
+                        />
+                    </div>
+                </v-col>
+            </v-row>
         </div>
     </v-container>
 </template>

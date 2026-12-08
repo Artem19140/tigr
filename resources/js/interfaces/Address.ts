@@ -20,3 +20,15 @@ export interface AddressCreate extends Omit<Address, 'isActive' | 'examsExists' 
     storeUrl: string,
     backUrl: string
 }
+
+export interface AddressForm {
+    region: string | undefined
+    city: string | undefined
+    street: string | undefined
+    house: string | undefined
+    building: string | undefined
+    floor: string | undefined
+    room_type: string | undefined
+    room: string | undefined
+    capacity: number | undefined
+}

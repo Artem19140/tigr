@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { useConfirm } from '@/composables/useConfirm';
-import { HttpUrl } from '@/interfaces/Interfaces';
+import { Endpoint } from '@/interfaces/Interfaces';
 import { useHttp } from '@inertiajs/vue3';
 import { mdiContentCopy, mdiEyeOutline, mdiInformationOutline, mdiKeyboardOffOutline, mdiKeyChainVariant, mdiRefresh } from '@mdi/js';
 import { ref } from 'vue';
 
 const props = defineProps<{
-    recoveryCodes: HttpUrl | null,
-    recoveryCodesRegenerate: HttpUrl | null,
+    recoveryCodes: Endpoint | null,
+    recoveryCodesRegenerate: Endpoint | null,
     twoFactorIsEnabled: boolean
 }>()
 
@@ -53,9 +53,9 @@ const copyRecoveryCodes = async () => {
 </script>
 
 <template>
-    <v-card v-if="twoFactorIsEnabled" >
+    <v-card v-if="twoFactorIsEnabled">
         <v-card-text class="pa-5">
-            <div class="d-flex align-center ga-3 mb-3">
+            <div class="d-flex align-center ga-3 mb-4">
                 <v-avatar
                     color="secondary"
                     variant="tonal"
@@ -65,12 +65,12 @@ const copyRecoveryCodes = async () => {
                     <v-icon :icon="mdiKeyChainVariant" />
                 </v-avatar>
 
-                <div>
-                    <div class="text-subtitle-1 font-weight-medium">
+                <div class="flex-grow-1" style="min-width: 0;">
+                    <div class="text-title-medium text-high-emphasis">
                         Коды восстановления
                     </div>
 
-                    <div class="text-body-2 text-medium-emphasis">
+                    <div class="text-body-small text-medium-emphasis mt-1">
                         Для доступа к аккаунту при потере второго фактора
                     </div>
                 </div>
@@ -78,19 +78,23 @@ const copyRecoveryCodes = async () => {
 
             <v-alert
                 variant="tonal"
-                color="info"
-                density="compact"
+                type="info"
+                density="comfortable"
                 :icon="mdiInformationOutline"
                 class="mb-4"
             >
-                Храните коды в безопасном месте. Каждый код можно
-                использовать только один раз.
+                Храните коды в безопасном месте. Каждый код можно использовать только один раз.
             </v-alert>
 
-            <div v-if="recoveryCodesList.length">
-                <div class="d-flex align-center justify-space-between mb-3">
-                    <div class="text-body-2 text-medium-emphasis">
-                        Доступные коды
+            <template v-if="recoveryCodesList.length">
+                <div class="d-flex align-center justify-space-between flex-wrap ga-2 mb-3">
+                    <div>
+                        <div class="text-body-medium font-weight-medium text-high-emphasis">
+                            Доступные коды
+                        </div>
+                        <div class="text-body-small text-medium-emphasis">
+                            {{ recoveryCodesList.length }} шт.
+                        </div>
                     </div>
 
                     <div class="text-end">
@@ -104,66 +108,86 @@ const copyRecoveryCodes = async () => {
                             Копировать все
                         </v-btn>
 
-                        <div class="text-success text-caption" style="min-height: 18px">
+                        <div class="text-success text-caption" style="min-height: 18px;">
                             {{ isCopied ? 'Скопировано' : '\u00A0' }}
                         </div>
                     </div>
                 </div>
 
-                <div class="d-grid"
-                    style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"
+                <v-sheet
+                    color="surface-variant"
+                    rounded="lg"
+                    class="pa-3"
                 >
-                    <div
-                        v-for="(code, index) in recoveryCodesList"
-                        :key="code"
-                        class="d-flex align-center ga-2"
-                    >
-                        <span class="text-caption text-medium-emphasis">
-                            {{ index + 1 }}.
-                        </span>
+                    <v-row dense>
+                        <v-col
+                            v-for="(code, index) in recoveryCodesList"
+                            :key="code"
+                            cols="12"
+                            sm="6"
+                        >
+                            <div class="d-flex align-center ga-2 py-1">
+                                <span class="text-body-small text-medium-emphasis" style="min-width: 20px;">
+                                    {{ index + 1 }}.
+                                </span>
 
-                        <span class="text-body-2 font-weight-medium font-monospace">
-                            {{ code }}
-                        </span>
-                    </div>
-                </div>
-            </div>
+                                <span class="text-body-medium font-weight-medium font-monospace text-high-emphasis">
+                                    {{ code }}
+                                </span>
+                            </div>
+                        </v-col>
+                    </v-row>
+                </v-sheet>
+            </template>
 
             <div
                 v-else
-                class="text-center py-5"
+                class="d-flex flex-column align-center text-center py-6"
             >
-                <v-icon
-                    :icon="mdiKeyboardOffOutline"
-                    size="32"
-                    color="medium-emphasis"
-                    class="mb-2"
-                />
+                <v-avatar
+                    color="secondary"
+                    variant="tonal"
+                    size="48"
+                    class="mb-3"
+                >
+                    <v-icon
+                        :icon="mdiKeyboardOffOutline"
+                        size="24"
+                    />
+                </v-avatar>
 
-                <div class="text-body-2 text-medium-emphasis">
-                    Коды восстановления ещё не загружены
+                <div class="text-body-medium font-weight-medium text-high-emphasis">
+                    Коды не отображаются
+                </div>
+
+                <div class="text-body-small text-medium-emphasis mt-1">
+                    Загрузите коды, чтобы просмотреть и сохранить их.
                 </div>
             </div>
 
             <v-divider class="my-4" />
 
-            <div class="d-flex flex-wrap ga-2">
+            <div class="d-flex flex-column flex-sm-row flex-wrap ga-2">
                 <v-btn
                     v-if="recoveryCodes"
-                    variant="outlined"
                     color="primary"
+                    variant="tonal"
                     :loading="recoveryCodesApi.processing"
+                    :disabled="recoveryCodesRegenerateApi.processing"
                     @click="getCodes"
                 >
                     <v-icon start :icon="mdiEyeOutline" />
                     {{ recoveryCodesList.length ? 'Обновить список' : 'Показать коды' }}
                 </v-btn>
 
+                <v-spacer class="d-none d-sm-flex" />
+
                 <v-btn
                     v-if="recoveryCodesRegenerate"
-                    variant="text"
                     color="error"
+                    variant="text"
                     :loading="recoveryCodesRegenerateApi.processing"
+                    :disabled="recoveryCodesApi.processing"
                     @click="regenerateRecoveryCodes"
                 >
                     <v-icon start :icon="mdiRefresh" />

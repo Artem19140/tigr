@@ -1,11 +1,19 @@
+
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { Head } from '@inertiajs/vue3'
 import { router } from '@inertiajs/vue3'
-import { mdiAlertCircle, mdiServerOff, mdiFileQuestion, mdiLockAlert, mdiAlert } from '@mdi/js'
+import {
+    mdiAlertCircle,
+    mdiServerOff,
+    mdiFileQuestion,
+    mdiLockAlert,
+    mdiAlert,
+} from '@mdi/js'
 
 const props = defineProps<{
-  status: number
-  message: string
+    status: number
+    message: string
 }>()
 
 const config = computed(() => {
@@ -16,7 +24,7 @@ const config = computed(() => {
                 description:
                     'Извините, сейчас проводятся технические работы. Попробуйте немного позже.',
                 icon: mdiServerOff,
-                iconClass: 'bg-violet-50 text-violet-600',
+                color: 'secondary',
             }
 
         case 500:
@@ -24,7 +32,7 @@ const config = computed(() => {
                 title: '500: Ошибка сервера',
                 description: 'Упс! Что-то пошло не так на сервере.',
                 icon: mdiAlertCircle,
-                iconClass: 'bg-red-50 text-red-600',
+                color: 'error',
             }
 
         case 404:
@@ -33,7 +41,7 @@ const config = computed(() => {
                 description:
                     'Страница, которую вы ищете, не существует или была перемещена.',
                 icon: mdiFileQuestion,
-                iconClass: 'bg-blue-50 text-blue-600',
+                color: 'info',
             }
 
         case 403:
@@ -42,7 +50,7 @@ const config = computed(() => {
                 description:
                     'У вас недостаточно прав для просмотра этой страницы.',
                 icon: mdiLockAlert,
-                iconClass: 'bg-amber-50 text-amber-600',
+                color: 'warning',
             }
 
         default:
@@ -50,7 +58,7 @@ const config = computed(() => {
                 title: 'Ошибка',
                 description: 'Произошла неизвестная ошибка.',
                 icon: mdiAlert,
-                iconClass: 'bg-gray-100 text-gray-600',
+                color: 'secondary',
             }
     }
 })
@@ -73,34 +81,38 @@ const home = () => {
         <title>{{ config.title }}</title>
     </Head>
 
-    <v-container class="flex min-h-screen items-center justify-center px-4 py-8">
-        <div class="w-full max-w-xl">
+    <v-container class="d-flex align-center justify-center px-4 py-8" style="min-height: 100vh;">
+        <div class="w-100" style="max-width: 36rem;">
             <div class="text-center">
-                <div
-                    class="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl"
-                    :class="config.iconClass"
+                <v-avatar
+                    :color="config.color"
+                    variant="tonal"
+                    size="80"
+                    class="mb-6"
                 >
                     <v-icon
                         :icon="config.icon"
                         size="40"
                     />
-                </div>
+                </v-avatar>
 
-                <div class="mt-6 text-2xl font-semibold tracking-tight text-high-emphasis">
+                <div class="text-headline-medium font-weight-semibold text-high-emphasis">
                     {{ config.title }}
                 </div>
 
-                <div class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-medium-emphasis">
+                <div class="mx-auto mt-2 text-body-medium text-medium-emphasis" style="max-width: 28rem;">
                     {{ config.description }}
                 </div>
 
-                <div class="mt-7 flex justify-center">
+                <div class="d-flex justify-center mt-7">
                     <v-btn
                         color="primary"
                         :loading="loading"
                         :disabled="loading"
                         @click="home"
-                    >В систему</v-btn>
+                    >
+                        В систему
+                    </v-btn>
                 </div>
             </div>
         </div>

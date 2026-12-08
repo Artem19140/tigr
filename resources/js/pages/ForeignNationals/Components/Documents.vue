@@ -54,27 +54,32 @@ const clear = () => {
 </script>
 
 <template>
-    <v-list class="bg-transparent">
+    <v-list class="bg-transparent pa-0">
         <div
             v-for="doc in documents"
             :key="doc.id"
-            class="border-b border-gray-100 last:border-0"
         >
             <v-list-item class="px-0 py-3">
                 <template #prepend>
-                    <div class="mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-medium-emphasis">
+                    <v-avatar
+                        color="surface-variant"
+                        rounded="lg"
+                        size="40"
+                        class="mr-3"
+                    >
                         <v-icon
                             :icon="mdiFileDocumentOutline"
                             size="20"
+                            color="medium-emphasis"
                         />
-                    </div>
+                    </v-avatar>
                 </template>
 
-                <v-list-item-title class="text-sm font-medium text-high-emphasis">
+                <v-list-item-title class="text-body-medium font-weight-medium text-high-emphasis">
                     {{ getLabel(doc.type) }}
                 </v-list-item-title>
 
-                <v-list-item-subtitle class="mt-0.5 text-xs text-medium-emphasis">
+                <v-list-item-subtitle class="text-body-small mt-1">
                     {{ doc.updatedAt }}
                 </v-list-item-subtitle>
 
@@ -86,7 +91,6 @@ const clear = () => {
                         />
 
                         <v-list-item
-                            v-if="doc"
                             @click="updatedId = doc.id"
                             title="Заменить"
                         />
@@ -94,48 +98,60 @@ const clear = () => {
                 </template>
             </v-list-item>
 
-            <div
+            <v-card
                 v-if="updatedId === doc.id"
-                class="mb-3 rounded-xl border border-gray-200 bg-gray-50 p-4"
+                class="mb-3"
+                color="surface-variant"
+                variant="tonal"
             >
-                <div class="mb-3 text-sm font-medium text-medium-emphasis">
-                    Заменить документ
-                </div>
+                <v-card-text>
+                    <div class="text-title-small mb-3">
+                        Заменить документ
+                    </div>
 
-                <div class="rounded-lg bg-gray-50 px-4 py-3 text-sm text-medium-emphasis">
-                    Допустимы файлы формата
-                    <span class="font-medium text-medium-emphasis">{{ allowedMimes?.join().toUpperCase() }}</span>.
-                    Максимальный размер —
-                    <span class="font-medium text-medium-emphasis">{{ maxSizeMb }} MB</span>.
-                </div>
+                    <div class="text-body-small text-medium-emphasis mb-3">
+                        Допустимые форматы:
+                        <span class="font-weight-medium text-high-emphasis">
+                            {{ allowedMimes?.join().toUpperCase() }}
+                        </span>.
+                        Максимальный размер —
+                        <span class="font-weight-medium text-high-emphasis">
+                            {{ maxSizeMb }} MB
+                        </span>.
+                    </div>
 
-                <v-file-upload
-                    v-model="form.document"
-                    density="compact"
-                    :error-messages="form.errors.document"
-                    :readonly="form.processing"
-                    clearable
-                    accept=".pdf,application/pdf"
-                    class="mb-4"
-                />
+                    <v-file-upload
+                        v-model="form.document"
+                        density="compact"
+                        :error-messages="form.errors.document"
+                        :readonly="form.processing"
+                        clearable
+                        accept=".pdf,application/pdf"
+                        class="mb-4"
+                    />
 
-                <div class="flex justify-end gap-2">
-                    <v-btn
-                        variant="text"
-                        :disabled="form.processing"
-                        @click="clear"
-                    >
-                        Отмена
-                    </v-btn>
+                    <div class="d-flex justify-end flex-wrap ga-2">
+                        <v-btn
+                            variant="text"
+                            :disabled="form.processing"
+                            @click="clear"
+                        >
+                            Отмена
+                        </v-btn>
 
-                    <v-btn
-                        color="primary"
-                        :loading="form.processing"
-                        :disabled="form.processing || !form.document"
-                        @click="update(doc.actions.updateUrl)"
-                    >Загрузить</v-btn>
-                </div>
-            </div>
+                        <v-btn
+                            color="primary"
+                            :loading="form.processing"
+                            :disabled="form.processing || !form.document"
+                            @click="update(doc.actions.updateUrl)"
+                        >
+                            Загрузить
+                        </v-btn>
+                    </div>
+                </v-card-text>
+            </v-card>
+
+            <v-divider />
         </div>
     </v-list>
 </template>

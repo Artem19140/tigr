@@ -138,18 +138,6 @@ class Employee extends Authenticatable
         });
     }
 
-    public function resolveRedirect(): string
-    {
-        return match (true) {
-            $this->hasRole(EmployeeRole::Operator->value) => route('foreign-nationals.index'),
-            $this->hasRole(EmployeeRole::Director->value) => route('foreign-nationals.index'),
-            $this->hasRole(EmployeeRole::Examiner->value) => route('exams.index'),
-            $this->hasRole(EmployeeRole::CenterAdmin->value) => route('employees.index'),
-            $this->hasRole(EmployeeRole::PlatformAdmin->value) => route('exams.index'),
-            default => abort(403)
-        };
-    }
-
     public function hasPermission(
         Permission $permission
     ): bool {
@@ -166,5 +154,5 @@ class Employee extends Authenticatable
                 $permissions[$role->name->value]
             )
         );
-    }
+    }   
 }

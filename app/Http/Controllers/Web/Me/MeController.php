@@ -2,16 +2,30 @@
 
 namespace App\Http\Controllers\Web\Me;
 
-use App\Http\RedirectResolver;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Spatie\RouteAttributes\Attributes\Get;
+use App\Http\Controllers\Web\ForeignNational\ForeignNationalRouteResolver;
+use App\Models\Employee;
+use App\Modules\Employee\EmployeeRouteResolver;
 
-#[Middleware('auth')]
+#[Middleware('auth:web,foreignNationals')]
 class MeController
 {
+    public function __construct(
+        protected EmployeeRouteResolver $employeeRouteResolver,
+        protected ForeignNationalRouteResolver $foreignNationalRouteResolver
+    ){}
+    
     #[Get('me', 'me')]
-    public function me(RedirectResolver $resolver)
+    public function me(Request $request)
     {
-        return redirect($resolver->execute());
+        $actor = $request->user();
+
+        $route = $actor instanceof Employee 
+            ?   $this->employeeRouteResolver->resolve($actor)
+            :   $this->foreignNationalRouteResolver->resolve($actor);
+        
+        return redirect($route);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\ForeignNational;
 
+use App\Modules\Shared\Endpoint;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -17,10 +18,12 @@ class ForeignNationalIndexResource extends JsonResource
         return [
             'id' => $this->resource->id,
             'fullName' => $this->resource->surname.' '.$this->resource->name,
-            'showUrl' => route('foreign-nationals.show', [
-                'foreign_national' => $this->resource,
-            ], false),
             'dateBirth' => $this->resource->formattedDateBirth(),
+            'actions' => [
+                'show' => Endpoint::get(route('foreign-nationals.show', [
+                    'foreign_national' => $this->resource,
+                ], false))->toArray()
+            ]
         ];
     }
 }

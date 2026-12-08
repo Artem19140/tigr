@@ -40,6 +40,7 @@ class FlatTableRequest extends FormRequest
                 Rule::date()->format('Y-m-d'),
                 'before_or_equal:today',
             ],
+            'examTypeId' => ['required', 'integer', 'min:1', 'exists:exam_types,id']
         ];
     }
 }

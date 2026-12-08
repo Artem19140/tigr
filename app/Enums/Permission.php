@@ -60,6 +60,9 @@ enum Permission: string
 
     case Statistics = 'statistics';
 
+    case MemorandumSecurity = 'memorandum.security';
+    case MemorandumSecurityViceRector = 'memorandum.vice-rector-security';
+
     public function label(): string
     {
         return __("permissions.$this->value");

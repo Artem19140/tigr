@@ -59,8 +59,9 @@ onUnmounted(() => {
 })
 </script>
 
+
 <template>
-    <div class="space-y-5">
+    <div class="d-flex flex-column ga-5">
         <div>
             <v-autocomplete
                 v-model="examDatesApi.examTypeId"
@@ -74,15 +75,19 @@ onUnmounted(() => {
                 hide-details="auto"
                 clearable
             />
+
             <v-btn
-                v-if="! examTypesApi.processing && ! examTypesApi.wasSuccessful "
+                v-if="!examTypesApi.processing && !examTypesApi.wasSuccessful"
                 variant="text"
                 density="compact"
                 :prepend-icon="mdiRefresh"
-                @click="loadExamTypes"
                 color="error"
-            >Не удалось загрузить типы экзаменов</v-btn>
-        </div> 
+                class="mt-1"
+                @click="loadExamTypes"
+            >
+                Не удалось загрузить типы экзаменов
+            </v-btn>
+        </div>
 
         <div>
             <v-autocomplete
@@ -93,31 +98,44 @@ onUnmounted(() => {
                 label="Дата и время"
                 :error-messages="examValidationErrors"
                 :loading="examDatesApi.processing"
-                :disabled="examDatesApi.processing || examTypesApi.processing || !examDatesApi.examTypeId"
+                :disabled="
+                    examDatesApi.processing ||
+                    examTypesApi.processing ||
+                    !examDatesApi.examTypeId
+                "
                 hide-details="auto"
             />
+
             <v-btn
-                v-if="! examDatesApi.processing && ! examDatesApi.wasSuccessful && examDatesApi.examTypeId"
+                v-if="
+                    !examDatesApi.processing &&
+                    !examDatesApi.wasSuccessful &&
+                    examDatesApi.examTypeId
+                "
                 variant="text"
                 density="compact"
                 :prepend-icon="mdiRefresh"
-                @click="loadExamDates"
                 color="error"
-            >Не удалось загрузить список доступных экзаменов</v-btn>
-        </div>
-        <div>
-            <v-checkbox
-                v-model="hasPayment"
-                label="Есть оплата"
-                density="comfortable"
-                hide-details
-            />
+                class="mt-1"
+                @click="loadExamDates"
+            >
+                Не удалось загрузить список доступных экзаменов
+            </v-btn>
         </div>
 
-        <div
-          class="text-center bg-gray-50 p-4 rounded-lg border text-disabled"
+        <v-checkbox
+            v-model="hasPayment"
+            label="Есть оплата"
+            density="comfortable"
+            hide-details
+        />
+
+        <v-alert
+            type="info"
+            variant="tonal"
+            density="comfortable"
         >
-          Запись заканчивается за 10 минут до начала экзамена
-        </div>
+            Запись заканчивается за 10 минут до начала экзамена.
+        </v-alert>
     </div>
 </template>

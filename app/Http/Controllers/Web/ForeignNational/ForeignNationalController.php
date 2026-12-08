@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web\ForeignNational;
 
+use App\Enums\HttpMethod;
 use App\Http\Requests\ForeignNational\ForeignNationalIndexRequest;
 use App\Http\Requests\ForeignNational\ForeignNationalPostRequest;
 use App\Http\Requests\ForeignNational\ForeignNationalUpdateRequest;
@@ -16,6 +17,7 @@ use App\Modules\ForeignNational\CreateForeignNationalWithEnrollment;
 use App\Modules\ForeignNational\ForeignNationalViewBuilder;
 use App\Modules\ForeignNational\GetForeignNationals;
 use App\Modules\ForeignNational\UpdateForeignNational;
+use App\Modules\Shared\Endpoint;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,10 +53,16 @@ class ForeignNationalController
 
         return Inertia::render('ForeignNationals/Index', [
             'foreignNationals' => ForeignNationalIndexResource::collection($foreignNationals),
-            'createUrl' => $employee->can('create', ForeignNational::class)
-                ? route('foreign-nationals.create', [], false)
-                : null,
-            'indexUrl' => route('foreign-nationals.index', [], false),
+            'actions' => [
+                'create' => $employee->can('create', ForeignNational::class)
+                    ?   Endpoint::get(
+                        route('foreign-nationals.create')
+                    )->toArray()
+                    :   null,
+                'index' => Endpoint::get(
+                    route('foreign-nationals.index')
+                )->toArray()
+            ]
         ]);
     }
 
@@ -137,6 +145,18 @@ class ForeignNationalController
             'documentConstraints' => [
                 'mimes' => ForeignNationalDocument::allowedMimes(),
                 'maxSizeMb' => ForeignNationalDocument::MAX_SIZE_MB,
+            ],
+            'actions' => [
+                'enroll' => new Endpoint(
+                    url:  route('enrollments.store'),
+                    method: HttpMethod::POST
+                )->toArray(),
+
+                'edit' => new Endpoint(
+                    url:  route('foreign-nationals.edit', [
+                        'foreign_national' => $foreignNational,
+                    ])
+                )->toArray(),
             ],
             'redirectUrl' => $request->input('redirectUrl'),
             //'needFillData' => $cheker->check($buildedForeignNational)->toArray()

@@ -19,7 +19,7 @@
 
         .bordered-table th, .bordered-table td {
             border: 1px solid black;
-            text-align:center;
+            /* text-align:center; */
         }
 
         .border-black{
@@ -39,12 +39,20 @@
             font-size: 10px;
         }
 
+        .red-line {
+            text-indent: 1.5em;
+        }
+
         .text-xs {
             font-size: 9px;
         }
 
         .text-center {
             text-align: center;
+        }
+
+        .text-left {
+            text-align: left;
         }
 
         .center{

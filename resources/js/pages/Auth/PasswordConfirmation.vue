@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import AppPasswordInput from '@/components/UI/AppPasswordInput/AppPasswordInput.vue';
-import { HttpUrl } from '@/interfaces/Interfaces';
+import { Endpoint } from '@/interfaces/Interfaces';
 import { Form, router } from '@inertiajs/vue3';
 import { mdiLockCheckOutline } from '@mdi/js';
 
 const props = defineProps<{
-    confirm: HttpUrl,
-    back: HttpUrl
+    confirm: Endpoint,
+    back: Endpoint
 }>()
 </script>
 

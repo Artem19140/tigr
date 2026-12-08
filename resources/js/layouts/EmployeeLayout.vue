@@ -22,6 +22,7 @@ import {
     mdiMenuOpen,
     mdiKeyOutline,
 } from '@mdi/js'
+import ThemeSwitcher from './ThemeSwitcher.vue'
 
 
 const page = usePage<any>()
@@ -106,13 +107,13 @@ type MenuKey = keyof typeof menuProps
 type ProfileKey = keyof typeof profileProps
 </script>
 
+
 <template>
     <BaseLayout>
-
         <v-app-bar
             density="compact"
             flat
-            class="border-b border-gray-200 bg-background pr-4"
+            class="border-b pr-4"
         >
             <v-app-bar-nav-icon
                 v-if="mobile"
@@ -120,53 +121,57 @@ type ProfileKey = keyof typeof profileProps
                 aria-label="Открыть меню"
                 @click="drawer = !drawer"
             />
-            
-            <div class="d-flex align-center justify-end pa-2">
-                <v-app-bar-nav-icon
-                    v-if="!mobile"
-                    icon
-                    size="small"
-                    variant="text"
-                    :title="rail ? 'Закрепить меню' : 'Открепить меню'"
-                    @click="rail = !rail"
-                >
-                    <v-icon
-                        :icon="rail ? mdiMenu : mdiMenuOpen"
-                    />
-                </v-app-bar-nav-icon>
-            </div>
 
-            <div class="flex items-center gap-2 font-semibold text-base">
-                <v-icon :icon="mdiPaw" size="22" color="grey" />
-                <span>Тигр</span>
+            <v-app-bar-nav-icon
+                v-if="!mobile"
+                size="small"
+                variant="text"
+                :title="rail ? 'Закрепить меню' : 'Открепить меню'"
+                @click="rail = !rail"
+            >
+                <v-icon :icon="rail ? mdiMenu : mdiMenuOpen" />
+            </v-app-bar-nav-icon>
+
+            <div class="d-flex align-center ga-2 ml-2">
+                <v-icon
+                    :icon="mdiPaw"
+                    size="22"
+                    color="medium-emphasis"
+                />
+
+                <span class="text-title-medium text-high-emphasis">
+                    Тигр
+                </span>
             </div>
 
             <v-spacer />
 
+            <ThemeSwitcher />
+            
             <v-menu location="bottom end">
                 <template #activator="{ props }">
                     <v-btn
                         v-bind="props"
                         variant="text"
-                        class="normal-case"
+                        class="text-none"
                         :append-icon="mdiChevronDown"
                     >
                         {{ employeeName }}
                     </v-btn>
                 </template>
+
                 <v-card>
-                    <v-list  min-width="180">
+                    <v-list min-width="200" density="compact">
                         <template
-                            v-for="(item, key, index) in navigation.profile"
+                            v-for="(item, key) in navigation.profile"
                             :key="key"
-                            
                         >
-                            <v-divider v-if="key==='logout'" />
+                            <v-divider v-if="key === 'logout'" />
 
                             <v-list-item
                                 :prepend-icon="profileProps[key as ProfileKey]?.icon"
-                                @click="router.visit(item.url, {method:item.method})"
                                 :title="item.label"
+                                @click="router.visit(item.url, { method: item.method })"
                             />
                         </template>
                     </v-list>
@@ -182,11 +187,7 @@ type ProfileKey = keyof typeof profileProps
             :expand-on-hover="!mobile && rail"
             :scrim="mobile"
         >
-            <div class="flex h-full flex-col">
-                
-                <div class="px-3">
-                    <div class="border-t border-gray-200" />
-                </div>
+            <div class="d-flex flex-column h-100">
 
                 <v-list
                     v-model:selected="activeItem"
@@ -207,11 +208,9 @@ type ProfileKey = keyof typeof profileProps
                                 <v-list-item
                                     v-bind="props"
                                     :title="item.label"
-                                    :prepend-icon="
-                                        menuProps[key as MenuKey]?.icon
-                                    "
-                                    class="mb-1 rounded-lg"
+                                    :prepend-icon="menuProps[key as MenuKey]?.icon"
                                     color="primary"
+                                    class="mb-1 rounded-lg"
                                 />
                             </template>
 
@@ -220,8 +219,8 @@ type ProfileKey = keyof typeof profileProps
                                 :key="subItem.url"
                                 :value="subItem.url"
                                 :title="subItem.label"
-                                class="mb-1 rounded-lg"
                                 color="primary"
+                                class="mb-1 rounded-lg"
                                 @click.stop="visit(subItem.url)"
                             />
                         </v-list-group>
@@ -230,11 +229,9 @@ type ProfileKey = keyof typeof profileProps
                             v-else
                             :value="item.url"
                             :title="item.label"
-                            :prepend-icon="
-                                menuProps[key as MenuKey]?.icon
-                            "
-                            class="mb-1 rounded-lg"
+                            :prepend-icon="menuProps[key as MenuKey]?.icon"
                             color="primary"
+                            class="mb-1 rounded-lg"
                             @click="visit(item.url)"
                         />
                     </template>
@@ -245,6 +242,7 @@ type ProfileKey = keyof typeof profileProps
         <ProductionBadge
             v-if="page.props.warningIsProduction"
         />
+
         <slot />
     </BaseLayout>
 

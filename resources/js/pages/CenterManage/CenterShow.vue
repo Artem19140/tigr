@@ -28,50 +28,66 @@ const centerData = [
 ]
 </script>
 
+
 <template>
     <Head title="Данные центра" />
 
     <v-container max-width="700">
-        <v-card class="overflow-hidden rounded-xl">
-            <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-high-emphasis">
+        <v-card>
+            <v-card-text class="px-4 px-sm-6 pt-5 pt-sm-6">
+                <div class="text-title-large text-high-emphasis">
                     Данные центра
                 </div>
 
-                <div class="mt-1 text-sm text-medium-emphasis">
+                <div class="mt-1 text-body-small text-medium-emphasis">
                     Основная информация об экзаменационном центре.
                 </div>
             </v-card-text>
 
-            <v-card-text class="px-6">
-                <div class="overflow-hidden rounded-xl ">
-                    <div
+            <v-card-text class="px-4 px-sm-6">
+                <v-list
+                    class=""
+                    bg-color="surface"
+                    lines="two"
+                >
+                    <template
                         v-for="(data, index) in centerData"
                         :key="index"
-                        class="grid grid-cols-1 gap-1 px-4 py-4 sm:grid-cols-[180px_1fr] sm:gap-6"
-                        :class="{
-                            'border-b border-gray-200': index !== centerData.length - 1
-                        }"
                     >
-                        <div class="text-sm font-medium text-medium-emphasis">
-                            {{ data.label }}
-                        </div>
+                        <v-list-item class="px-4 py-3">
+                            <div class="d-flex flex-column flex-sm-row ga-1 ga-sm-6">
+                                <div
+                                    class="text-body-small font-weight-medium text-medium-emphasis flex-shrink-0"
+                                    style="width: 180px;"
+                                >
+                                    {{ data.label }}
+                                </div>
 
-                        <div class="whitespace-pre-wrap break-words text-sm font-medium text-high-emphasis">
-                            {{ data.value || '—' }}
-                        </div>
-                    </div>
-                </div>
+                                <div
+                                    class="text-body-medium font-weight-medium text-high-emphasis"
+                                    style="white-space: pre-wrap; overflow-wrap: anywhere;"
+                                >
+                                    {{ data.value || '—' }}
+                                </div>
+                            </div>
+                        </v-list-item>
+
+                        <v-divider v-if="index !== centerData.length - 1" />
+                    </template>
+                </v-list>
             </v-card-text>
 
-            <v-card-text class="px-6 pb-6">
-                <div class="flex justify-end">
-                    <v-btn
-                        color="primary"
-                        @click="router.visit(editUrl)"
-                    >Редактировать</v-btn>
-                </div>
-            </v-card-text>
+            <v-divider />
+
+            <v-card-actions class="justify-end px-4 px-sm-6 py-4">
+                <v-btn
+                    color="primary"
+                    variant="flat"
+                    @click="router.visit(editUrl)"
+                >
+                    Редактировать
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-container>
 </template>

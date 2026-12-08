@@ -8,23 +8,17 @@ class CodeTranslator
 {
     public function translate(
         ?BusinessCode $code,
-        array $params = []
+        array $params = [],
+        ?string $context = null,
     ): ?string {
         if (! $code) {
             return null;
         }
 
-        if ($code instanceof BusinessCode) {
-            return $this->translationKey($code->value, $params);
-        }
+        $key = $context
+            ? "business_codes.{$context}.{$code->value}"
+            : "business_codes.{$code->value}";
 
-        return $this->translationKey($code, $params);
-    }
-
-    protected function translationKey(
-        string $key,
-        array $params = []
-    ): string {
-        return __("business_codes.{$key}", $params);
+        return __($key, $params);
     }
 }

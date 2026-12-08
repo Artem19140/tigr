@@ -7,6 +7,7 @@ import { router, useForm } from '@inertiajs/vue3';
 import ExamCreateForm from './Components/ExamCreateForm.vue';
 import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
 import { useConfirm } from '@/composables/useConfirm.js';
+import { Endpoint } from '@/interfaces/Interfaces.js';
 
 const props = defineProps<{
     exam:{
@@ -21,8 +22,10 @@ const props = defineProps<{
     examTypes:{
         data:ExamType[]
     },
-    backUrl: string,
-    updateUrl: string
+    actions: {
+        back: Endpoint,
+        update: Endpoint
+    }
 }>()
 
 defineOptions({
@@ -46,17 +49,26 @@ const cancel = async () => {
         if(!ok) return
     }   
     form.resetAndClearErrors()
-    router.visit(props.backUrl, {replace:true})
+
+    router.visit(props.actions.back.url, {
+        method:props.actions.back.method,
+        replace:true
+    })
+}
+
+const update = () => {
+    form.submit(
+        props.actions.update.method, 
+        props.actions.update.url
+    )
 }
 </script>
 
 <template>
     <v-container>
         <div class="mx-auto max-w-2xl">
-            <v-card
-                title="Редактирование экзамена"
-                subtitle="Измените параметры экзамена и сохраните изменения."
-            >
+            <h1 class="text-headline-medium mb-8">Редактирование экзамена</h1>
+            <v-card>
                 <v-card-text>
                     <div
                         v-if="exam.data.hasEnrollment"
@@ -75,7 +87,8 @@ const cancel = async () => {
                     />
                 </v-card-text>
 
-                <v-card-text>
+                <v-card-actions class="pa-4">
+                    <v-spacer />
                     <div class="flex justify-end gap-2">
                         <v-btn
                             variant="text"
@@ -87,12 +100,13 @@ const cancel = async () => {
 
                         <v-btn
                             color="primary"
+                            variant="flat"
                             :disabled="!form.isDirty || form.processing"
                             :loading="form.processing"
-                            @click="form.put(updateUrl)"
+                            @click="update"
                         >Сохранить</v-btn>
                     </div>
-                </v-card-text>
+                </v-card-actions>
             </v-card>
         </div>
     </v-container>

@@ -18,13 +18,13 @@ class ExamTypeResource extends JsonResource
         return [
             'id' => $this->resource->id,
             'name' => $this->resource->name,
-            'amount' => $this->amount,
-            'amountInWords' => Number::spell($this->amount, 'ru'),
-            'minMark' => $this->min_mark,
-            'tasksCount' => $this->tasks_count,
-            'blocksUrl' => route('blocks.index', [
-                'exam_type' => $this->resource,
-            ]),
+            // 'amount' => $this->amount,
+            // 'amountInWords' => Number::spell($this->amount, 'ru'),
+            // 'minMark' => $this->minMark(),
+            //'tasksCount' => $this->tasksCount(),
+            // 'blocksUrl' => route('blocks.index', [
+            //     'exam_type' => $this->resource,
+            // ]),
         ];
     }
 }

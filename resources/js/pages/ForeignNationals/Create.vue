@@ -100,24 +100,21 @@ const cancel = async () => {
 
 </script>
 
+
 <template>
     <Head title="Создание ИГ" />
-    
+
     <v-container>
-        <div class="mx-auto max-w-4xl space-y-5">
-            
-            <v-card>
-                <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-high-emphasis">
-                        Экзамен
-                    </div>
+        <div class="mx-auto" style="max-width: 56rem;">
+            <div class="mb-4">
+                <h1 class="text-headline-medium">Экзамен</h1>
+                <div class="mt-1 text-body-small text-medium-emphasis">
+                    Выберите экзамен, на который необходимо записать иностранного гражданина.
+                </div>
+            </div>
 
-                    <div class="mt-1 text-sm text-medium-emphasis">
-                        Выберите экзамен, на который необходимо записать иностранного гражданина.
-                    </div>
-                </v-card-text>
-
-                <v-card-text class="px-6 pb-6">
+            <v-card class="mb-5">
+                <v-card-text>
                     <ExamEnrollment
                         v-model:exam-id="form.examId"
                         v-model:has-payment="form.hasPayment"
@@ -125,7 +122,17 @@ const cancel = async () => {
                     />
                 </v-card-text>
             </v-card>
-            
+
+            <div class="mb-4">
+                <div class="text-headline-medium">
+                    Данные иностранного гражданина
+                </div>
+
+                <div class="text-body-small text-medium-emphasis mt-1">
+                    Укажите данные в соответствии с нотариальным переводом и паспортом.
+                </div>
+            </div>
+
             <ForeignNationalForm
                 v-model:form="form"
                 :loading="form.processing"
@@ -134,73 +141,81 @@ const cancel = async () => {
                 :addressesSuggestionsUrl="addressesSuggestionsUrl ?? ''"
             />
 
-            <v-card>
+            <v-card class="mt-6">
                 <v-card-text class="px-6 pt-6">
-                    <div class="text-xl font-semibold text-high-emphasis">
+                    <div class="text-title-large text-high-emphasis">
                         Документы
                     </div>
 
-                    <div class="mt-1 text-sm text-medium-emphasis">
+                    <div class="mt-1 text-body-small text-medium-emphasis">
                         Загрузите необходимые документы.
                     </div>
                 </v-card-text>
 
                 <v-card-text class="px-6">
-                    <div class="rounded-lg bg-gray-50 px-4 py-3 text-sm text-medium-emphasis">
+                    <v-sheet class="rounded-lg px-4 py-3 text-body-small text-medium-emphasis" color="surface-variant">
                         Допустимы файлы формата
-                        <span class="font-medium text-medium-emphasis">{{ documentConstraints.mimes.join().toUpperCase() }}</span>.
+                        <span class="font-weight-medium">{{ documentConstraints.mimes.join().toUpperCase() }}</span>.
                         Максимальный размер —
-                        <span class="font-medium text-medium-emphasis">{{ documentConstraints.maxSizeMb }} MB</span>.
-                    </div>
+                        <span class="font-weight-medium">{{ documentConstraints.maxSizeMb }} MB</span>.
+                    </v-sheet>
                 </v-card-text>
 
                 <v-card-text class="px-6 pb-6">
-                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-                        <v-file-upload
-                            v-model="form.passport"
-                            density="comfortable"
-                            clearable
-                            accept=".pdf,application/pdf"
-                            :readonly="form.processing"
-                            :error-messages="form.errors.passport"
-                            title="Скан паспорта"
-                        />
+                    <v-row>
+                        <v-col cols="12" md="6">
+                            <v-file-upload
+                                v-model="form.passport"
+                                density="comfortable"
+                                clearable
+                                accept=".pdf,application/pdf"
+                                :readonly="form.processing"
+                                :error-messages="form.errors.passport"
+                                title="Скан паспорта"
+                            />
+                        </v-col>
 
-                        <v-file-upload
-                            v-model="form.passportTranslate"
-                            density="comfortable"
-                            clearable
-                            accept=".pdf,application/pdf"
-                            :readonly="form.processing"
-                            :error-messages="form.errors.passportTranslate"
-                            title="Перевод паспорта"
-                        />
-                    </div>
+                        <v-col cols="12" md="6">
+                            <v-file-upload
+                                v-model="form.passportTranslate"
+                                density="comfortable"
+                                clearable
+                                accept=".pdf,application/pdf"
+                                :readonly="form.processing"
+                                :error-messages="form.errors.passportTranslate"
+                                title="Перевод паспорта"
+                            />
+                        </v-col>
+                    </v-row>
                 </v-card-text>
             </v-card>
         </div>
-        
     </v-container>
 
-    <div class="sticky bottom-[76px] z-20 flex justify-center pointer-events-none">
+    <div class="position-sticky d-flex justify-center" style="bottom: 76px; z-index: 20; pointer-events: none;">
         <Matches
             v-if="findMatchesUrl"
-            class="pointer-events-auto"
+            style="pointer-events: auto;"
             :findMatchesUrl="findMatchesUrl"
             :form="form"
         />
     </div>
 
-    <div class="sticky bottom-0 z-10 border-t border-gray-200 bg-background px-4 py-3 backdrop-blur-md">
-        <div class="mx-auto max-w-4xl">
-            <div class="flex items-center justify-between gap-4">
-                <div v-if="form.hasErrors" class="text-sm text-red-600">
+    <v-sheet
+        class="position-sticky"
+        style="bottom: 0; z-index: 10;"
+        border="t"
+        color="background"
+    >
+        <v-container class="py-3">
+            <div class="mx-auto d-flex align-center justify-space-between ga-4" style="max-width: 56rem;">
+                <div v-if="form.hasErrors" class="text-body-small text-error">
                     Есть ошибки. Проверьте заполненные поля.
                 </div>
 
-                <div v-else class="flex-1" />
+                <div v-else class="flex-grow-1" />
 
-                <div class="flex shrink-0 items-center gap-2">
+                <div class="d-flex align-center flex-shrink-0 ga-2">
                     <v-btn variant="text" :disabled="form.processing" @click="cancel">
                         Отмена
                     </v-btn>
@@ -210,6 +225,6 @@ const cancel = async () => {
                     </v-btn>
                 </div>
             </div>
-        </div>
-    </div>
+        </v-container>
+    </v-sheet>
 </template>

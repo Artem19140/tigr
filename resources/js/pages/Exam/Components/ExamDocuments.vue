@@ -41,17 +41,27 @@ type DocumentKey = keyof typeof label
 
 </script>
 
+
 <template>
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <v-btn 
+    <v-row>
+        <v-col
             v-for="(doc, key) in documents"
-            :disabled="doc.availability.disabled || http.processing"
             :key="key"
-            color="primary"
-            rounded="xl"
-            :loading="documentDownloading === doc.url"
-            variant="outlined"
-            @click="() => download(doc.url)"
-        > {{label[ key ] }}</v-btn>
-    </div>
+            cols="12"
+            sm="4"
+            lg="2"
+        >
+            <v-btn
+                block
+                :disabled="doc.availability.disabled || http.processing"
+                color="primary"
+                rounded="xl"
+                :loading="documentDownloading === doc.url"
+                variant="outlined"
+                @click="() => download(doc.url)"
+            >
+                {{ label[key] }}
+            </v-btn>
+        </v-col>
+    </v-row>
 </template>

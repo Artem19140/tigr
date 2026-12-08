@@ -23,6 +23,7 @@ const logout = () => {
 }
 </script>
 
+
 <template>
     <v-dialog
         v-model="isOpen"
@@ -41,24 +42,25 @@ const logout = () => {
                 />
             </v-card-text>
 
-            <v-card-text>
-                <div class="flex justify-end gap-2">
-                    <v-btn
-                        variant="text"
-                        :disabled="http.processing"
-                        @click="isOpen = false"
-                    >
-                        Отмена
-                    </v-btn>
+            <v-card-actions class="justify-end ga-2 px-4 pb-4">
+                <v-btn
+                    variant="text"
+                    :disabled="http.processing"
+                    @click="isOpen = false"
+                >
+                    Отмена
+                </v-btn>
 
-                    <v-btn
-                        color="primary"
-                        :loading="http.processing"
-                        :disabled="!http.isDirty || http.processing"
-                        @click="logout"
-                    >Выйти</v-btn>
-                </div>
-            </v-card-text>
+                <v-btn
+                    color="primary"
+                    variant="flat"
+                    :loading="http.processing"
+                    :disabled="!http.isDirty || http.processing"
+                    @click="logout"
+                >
+                    Выйти
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>

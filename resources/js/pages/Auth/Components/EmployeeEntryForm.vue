@@ -2,22 +2,22 @@
 import {  router, useForm } from '@inertiajs/vue3';
 import AppPasswordInput from '@components/UI/AppPasswordInput/AppPasswordInput.vue';
 import { useValidationRules } from '@/composables/useValidationRules';
-import { HttpUrl } from '@/interfaces/Interfaces';
+import { Endpoint } from '@/interfaces/Interfaces';
 const props = defineProps<{
     url: string,
-    forgotPassword: HttpUrl
+    forgotPassword: Endpoint
 }>()
 
 interface LoginEntryForm{
   email: string | null,
   password: string | null,
-  rememberMe: boolean
+  remember: boolean
 }
 
 const form = useForm<LoginEntryForm>({
   email: null,
   password: null,
-  rememberMe:false
+  remember:false
 });
 
 const submit = () => {
@@ -31,11 +31,10 @@ const rules = useValidationRules()
 </script>
 
 <template>
-    <form
-        class="space-y-4"
+    <v-form
+        class="d-flex flex-column ga-4"
         @submit.prevent="submit"
     >
-        
         <v-text-field
             v-model="form.email"
             label="E-mail"
@@ -44,7 +43,7 @@ const rules = useValidationRules()
             placeholder="example@mail.ru"
             :error-messages="form.errors.email"
             density="comfortable"
-            :rules="[ ...rules.required, ...rules.email]"
+            :rules="[...rules.required, ...rules.email]"
         />
 
         <AppPasswordInput
@@ -54,40 +53,40 @@ const rules = useValidationRules()
         />
 
         <v-checkbox
-            v-model="form.rememberMe"
+            v-model="form.remember"
             label="Запомнить меня"
-            :error-messages="form.errors.rememberMe"
+            :error-messages="form.errors.remember"
             density="comfortable"
             hide-details="auto"
         />
 
-        <div class="pt-2">
-            <v-btn
-                type="submit"
-                color="primary"
-                block
-                class="w-full"
-                :loading="form.processing"
-                :disabled="
-                    !form.email ||
-                    !form.password ||
-                    form.processing
-                "
-            >Войти</v-btn>
-        </div>
+        <v-btn
+            type="submit"
+            color="primary"
+            block
+            size="large"
+            :loading="form.processing"
+            :disabled="
+                !form.email ||
+                !form.password ||
+                form.processing
+            "
+        >
+            Войти
+        </v-btn>
 
-        <div class="pt-1 text-center">
+        <div class="d-flex justify-center">
             <v-btn
                 variant="text"
                 size="small"
                 color="primary"
                 :disabled="form.processing"
                 @click="router.visit(forgotPassword.url, {
-                    method:forgotPassword.method
+                    method: forgotPassword.method
                 })"
             >
                 Забыли пароль?
             </v-btn>
         </div>
-    </form>
+    </v-form>
 </template>

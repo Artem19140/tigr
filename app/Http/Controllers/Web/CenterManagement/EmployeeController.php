@@ -14,6 +14,7 @@ use App\Models\Employee;
 use App\Models\Role;
 use App\Modules\Employee\CreateEmployee;
 use App\Modules\Employee\UpdateEmployee;
+use App\Modules\Shared\Endpoint;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,9 +51,11 @@ class EmployeeController
 
         return Inertia::render('CenterManage/Employees', [
             'employees' => EmployeeIndexResource::collection($employees),
-            'createUrl' => $request->user()->can('create', Employee::class)
-                ? route('employees.create', [], false)
-                : null,
+            'actions' => [
+                'create' => $request->user()->can('create', Employee::class)
+                    ?   Endpoint::get(route('employees.create'))->toArray()
+                    :   null
+            ]
         ]);
     }
 
@@ -65,6 +68,7 @@ class EmployeeController
         return Inertia::render('CenterManage/EmployeeCreate', [
             'backUrl' => route('employees.index', [], false),
             'storeUrl' => route('employees.store'),
+            'roles' => $this->getRoles(request()->user())
         ]);
     }
 
@@ -86,7 +90,7 @@ class EmployeeController
 
     #[Get('employees/{employee}/edit', 'employees.edit')]
     #[Authorize('update', 'employee')]
-    public function edit(Employee $employee)
+    public function edit(Employee $employee, Request $request)
     {
         Gate::authorize('update', $employee);
         $employee->load('roles');
@@ -97,6 +101,7 @@ class EmployeeController
             'updateUrl' => route('employees.update', [
                 'employee' => $employee,
             ]),
+            'roles' => $this->getRoles($request->user(), $employee)
         ]);
     }
 
@@ -133,18 +138,23 @@ class EmployeeController
 
         return redirect()->route('employees.index');
     }
-
-    #[Get('roles', 'roles.index')]
-    #[Authorize('center-manage')]
-    public function rolesShow(Request $request): AnonymousResourceCollection
+    
+    public function getRoles(Employee $actor, ?Employee $employee = null)
     {
-        return RoleResource::collection(
-            Role::select(['id', 'name'])
-                ->when(! $request->user()->isPlatformAdmin(), function (Builder $query) {
-                    $query->where('name', '<>', EmployeeRole::PlatformAdmin)
-                        ->where('name', '<>', EmployeeRole::CenterAdmin);
-                })
-                ->get()
-        );
+        $hasDirectorRole = $employee?->hasAnyRole(EmployeeRole::Director) ?? false;
+
+        return Role::select(['id', 'name'])
+            ->when(! $actor->isPlatformAdmin(), function (Builder $query) {
+                $query->where('name', '<>', EmployeeRole::PlatformAdmin)
+                    ->where('name', '<>', EmployeeRole::CenterAdmin);
+            })
+            ->when(! $hasDirectorRole, function (Builder $query) {
+                $query->where('name', '<>', EmployeeRole::Director);
+            })
+            ->get()
+            ->map(fn (Role $role) => [
+                'name' => $role->label(),
+                'id' => $role->id
+            ]);
     }
 }

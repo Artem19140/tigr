@@ -1,25 +1,5 @@
-<template>
-  <v-slide-y-transition>
-    <div
-      v-if="!isOnline && showOfflineBanner"
-      class="offline-bar"
-    >
-      <div class="offline-content">
-        <span>⚠ Нет соединения с интернетом</span>
-
-        <v-btn
-          size="small"
-          variant="text"
-          @click="showOfflineBanner = false"
-        >
-          скрыть
-        </v-btn>
-      </div>
-    </div>
-  </v-slide-y-transition>
-</template>
-
 <script setup lang="ts">
+import { mdiWifiOff } from '@mdi/js'
 import { ref } from 'vue'
 const isOnline = ref(navigator.onLine)
 const showOfflineBanner = ref(true)
@@ -33,31 +13,36 @@ window.addEventListener('offline', () => {
 })
 </script>
 
-<style scoped>
-.offline-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
 
-  height: 36px;
+<template>
+    <v-slide-y-transition>
+        <v-sheet
+            v-if="!isOnline && showOfflineBanner"
+            color="error"
+            class="position-fixed top-0 left-0 right-0 d-flex align-center justify-center px-3"
+            height="40"
+            style="z-index: 9999;"
+        >
+            <div class="d-flex align-center justify-center ga-2 w-100">
+                <v-icon
+                    :icon="mdiWifiOff"
+                    size="18"
+                />
 
-  background: #ff5252;
-  color: white;
+                <span class="text-body-small font-weight-medium">
+                    Нет соединения с интернетом
+                </span>
 
-  display: flex;
-  align-items: center;
-
-  z-index: 9999;
-
-  font-size: 13px;
-}
-
-.offline-content {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  align-items: center;
-}
-</style>
+                <v-btn
+                    size="x-small"
+                    variant="text"
+                    color="white"
+                    class="ml-1"
+                    @click="showOfflineBanner = false"
+                >
+                    Скрыть
+                </v-btn>
+            </div>
+        </v-sheet>
+    </v-slide-y-transition>
+</template>

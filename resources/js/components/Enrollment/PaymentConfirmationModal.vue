@@ -41,95 +41,104 @@ const back = () => {
         max-width="500"
         persistent
     >
-        <v-card class="overflow-hidden rounded-xl">
-            <div class="border-b border-gray-100 px-6 py-5">
-                <h2 class="text-lg font-semibold leading-6 text-high-emphasis">
+        <v-card>
+            <v-card-title class="pa-5">
+                <div class="text-title-large text-high-emphasis">
                     Подтверждение {{ hasPayment ? 'отмены' : '' }} оплаты
-                </h2>
+                </div>
 
-                <p class="mt-1 text-sm leading-5 text-medium-emphasis">
+                <div class="text-body-small text-medium-emphasis mt-1">
                     Проверьте данные и подтвердите действие.
-                </p>
-            </div>
+                </div>
+            </v-card-title>
 
-            <v-card-text class="space-y-4">
-                <div
-                    class="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-gray-50"
+            <v-divider />
+
+            <v-card-text class="pa-5">
+                <v-list
+                    class="rounded-lg border"
+                    bg-color="surface"
+                    density="comfortable"
+                    lines="two"
                 >
-                    <div
-                        v-if="exam"
-                        class="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 px-4 py-3"
-                    >
-                        <span class="text-sm text-medium-emphasis">
+                    <v-list-item v-if="exam">
+                        <v-list-item-title class="text-body-small text-medium-emphasis">
                             Экзамен
-                        </span>
+                        </v-list-item-title>
 
-                        <span class="min-w-0 text-right text-sm font-medium text-high-emphasis">
-                            {{ exam.shortName }}
-                        </span>
-                    </div>
+                        <template #append>
+                            <span class="text-body-medium font-weight-medium text-high-emphasis text-right">
+                                {{ exam.shortName }}
+                            </span>
+                        </template>
+                    </v-list-item>
 
-                    <div
-                        v-if="exam"
-                        class="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 px-4 py-3"
-                    >
-                        <span class="text-sm text-medium-emphasis">
+                    <v-divider v-if="exam" />
+
+                    <v-list-item v-if="exam">
+                        <v-list-item-title class="text-body-small text-medium-emphasis">
                             Дата
-                        </span>
+                        </v-list-item-title>
 
-                        <span class="text-right text-sm font-medium text-high-emphasis">
-                            {{ new DateFormatter(exam.beginTime).format('H:i • d.m.Y') }}
-                        </span>
-                    </div>
+                        <template #append>
+                            <span class="text-body-medium font-weight-medium text-high-emphasis text-right">
+                                {{ new DateFormatter(exam.beginTime).format('H:i • d.m.Y') }}
+                            </span>
+                        </template>
+                    </v-list-item>
 
-                    <div
-                        v-if="foreignNational"
-                        class="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 px-4 py-3"
-                    >
-                        <span class="text-sm text-medium-emphasis">
+                    <v-divider v-if="exam && foreignNational" />
+
+                    <v-list-item v-if="foreignNational">
+                        <v-list-item-title class="text-body-small text-medium-emphasis">
                             ФИО
-                        </span>
+                        </v-list-item-title>
 
-                        <span
-                            class="min-w-0 truncate text-right text-sm font-medium text-high-emphasis"
-                            :title="foreignNational.fullName"
-                        >
-                            {{ foreignNational.fullName }}
-                        </span>
-                    </div>
+                        <template #append>
+                            <span
+                                class="text-body-medium font-weight-medium text-high-emphasis text-right"
+                                style="max-width: 220px; overflow: hidden; text-overflow: ellipsis;"
+                                :title="foreignNational.fullName"
+                            >
+                                {{ foreignNational.fullName }}
+                            </span>
+                        </template>
+                    </v-list-item>
 
-                    <div
-                        v-if="foreignNational"
-                        class="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 px-4 py-3"
-                    >
-                        <span class="text-sm text-medium-emphasis">
+                    <v-divider v-if="foreignNational" />
+
+                    <v-list-item v-if="foreignNational">
+                        <v-list-item-title class="text-body-small text-medium-emphasis">
                             Дата рождения
-                        </span>
+                        </v-list-item-title>
 
-                        <span class="min-w-0 text-right text-sm font-medium text-high-emphasis">
-                            {{ foreignNational.dateBirth }}
-                        </span>
-                    </div>
-                </div>
+                        <template #append>
+                            <span class="text-body-medium font-weight-medium text-high-emphasis text-right">
+                                {{ foreignNational.dateBirth }}
+                            </span>
+                        </template>
+                    </v-list-item>
+                </v-list>
 
-                <div>
-                    <v-checkbox
-                        v-model="confirmation"
-                        :label="`Подтверждаю ${hasPayment ? 'отмену' : 'оплату'}`"
-                        hide-details
-                        density="compact"
-                        class="!m-0"
-                    />
-                </div>
+                <v-checkbox
+                    v-model="confirmation"
+                    :label="`Подтверждаю ${hasPayment ? 'отмену' : 'оплату'}`"
+                    hide-details
+                    density="compact"
+                    class="mt-4"
+                />
 
-                <div
+                <v-alert
                     v-if="error"
-                    class="mt-3 rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600"
+                    type="error"
+                    variant="tonal"
+                    density="comfortable"
+                    class="mt-3"
                 >
                     {{ error }}
-                </div>
+                </v-alert>
 
-                <div class="mt-6 flex justify-end gap-2">
+                <div class="d-flex justify-end flex-wrap ga-2 mt-6">
                     <v-btn
                         variant="text"
                         :disabled="form.processing"

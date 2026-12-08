@@ -20,12 +20,6 @@ class ForeignNationalShowAuthorizeTest extends TestCase
 
     protected ForeignNationalPolicy $policy;
 
-    protected array $allowedRoles = [
-        EmployeeRole::PlatformAdmin,
-        EmployeeRole::Operator,
-        EmployeeRole::Director,
-    ];
-
     protected function setUp(): void
     {
         parent::setUp();

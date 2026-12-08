@@ -18,7 +18,7 @@ class EnrollmentConductResource extends JsonResource
     public function toArray(Request $request): array
     {
         $hasActiveAttempt = app(ActiveAttemptRules::class)
-            ->check($this->attempt)->available;
+            ->check($this->attempt)->isAvailable();
 
         return [
             'id' => $this->resource->id,
