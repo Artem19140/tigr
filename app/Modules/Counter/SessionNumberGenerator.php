@@ -5,11 +5,12 @@ namespace App\Modules\Counter;
 use App\Enums\CounterKey;
 use App\Models\Counter;
 use App\Modules\Shared\CenterData;
+use App\Support\TimezoneProvider;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class SessionNumberGenerator
-{
+{   
     public function execute(bool $rollback = false): int
     {
         return DB::transaction(function () use ($rollback) {
@@ -52,7 +53,7 @@ class SessionNumberGenerator
 
     protected function incrementIfNeeded(Counter $counter): void
     {
-        $timeZone = CenterData::timeZone();
+        $timeZone = TimezoneProvider::provide();
         $today = Carbon::now()
             ->setTimezone($timeZone)
             ->toDateString();

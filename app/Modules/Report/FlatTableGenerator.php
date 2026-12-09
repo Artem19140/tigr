@@ -7,8 +7,8 @@ use App\Enums\TaskType;
 use App\Events\ReportGenerated;
 use App\Models\Attempt;
 use App\Models\AttemptAnswer;
-use App\Modules\Shared\CenterData;
 use App\Support\CsvWriter;
+use App\Support\TimezoneProvider;
 use Carbon\Carbon;
 
 class FlatTableGenerator
@@ -115,7 +115,7 @@ class FlatTableGenerator
         Carbon $dateFrom,
         Carbon $dateTo
     ): array {
-        $timeZone = CenterData::timeZone();
+        $timeZone = TimezoneProvider::provide();
 
         return [
             $dateFrom->copy()->setTimezone($timeZone)->startOfDay()->utc(),

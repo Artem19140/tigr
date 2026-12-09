@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import EmployeeLayout from '@layouts/EmployeeLayout.vue';
 import { Endpoint, Paginated } from '@/interfaces/Interfaces';
-import { ForeignNationalIndex } from '@/interfaces/ForeignNational';
+import { ForeignNationalFilters, ForeignNationalIndex } from '@/interfaces/ForeignNational';
 import { Head, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import TableFilters from './Components/TableFilters.vue';
@@ -13,12 +13,11 @@ defineOptions({
 
 const props = defineProps<{
 	foreignNationals: Paginated<ForeignNationalIndex>,
-	createUrl:string,
-	indexUrl: string,
 	actions: {
 		create: Endpoint | null,
 		index: Endpoint
-	}
+	},
+    filters: ForeignNationalFilters
 }>()
 
 const headers = [
@@ -42,8 +41,9 @@ const loading = ref<boolean>(false)
                 </h1>
 
                 <TableFilters
-                    v-model="loading"
+                    :filters="filters"
                     :url="actions.index.url"
+                    v-model:loading="loading"
                 />
 
                 <v-spacer />
@@ -78,7 +78,7 @@ const loading = ref<boolean>(false)
                             v-if="foreignNationals.data"
                             :meta="foreignNationals.meta"
                             :links="foreignNationals.links"
-                            :loading="loading"
+                            :loading="false"
                         />
                     </template>
                 </v-data-table>

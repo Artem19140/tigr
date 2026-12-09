@@ -13,7 +13,7 @@ const dateTo = defineModel<string | null>('dateTo', {default:null})
 
 
 <template>
-    <div class="d-flex flex-column ga-1">
+    <div class="d-flex flex-column ga-3">
         <span class="text-body-small text-medium-emphasis">
             Период
         </span>
@@ -22,6 +22,7 @@ const dateTo = defineModel<string | null>('dateTo', {default:null})
             <div class="flex-grow-1" style="min-width: 0;">
                 <v-date-input
                     v-model="dateFrom"
+                    name="dateFrom"
                     label="Дата начала"
                     :error-messages="props.errors?.dateFrom"
                     hide-details="auto"
@@ -31,6 +32,7 @@ const dateTo = defineModel<string | null>('dateTo', {default:null})
             <div class="flex-grow-1" style="min-width: 0;">
                 <v-date-input
                     v-model="dateTo"
+                    name="dateTo"
                     label="Дата окончания"
                     :error-messages="props.errors?.dateTo"
                     hide-details="auto"

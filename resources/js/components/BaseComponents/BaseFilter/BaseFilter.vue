@@ -1,61 +1,18 @@
-<script setup lang="ts">
-import { computed, ref } from 'vue';
-import { router } from '@inertiajs/vue3';
-import { mdiFilterVariant, mdiClose, mdiMagnify } from '@mdi/js'
 
-const props = defineProps<{
-    form: any,
-    url: string,
-    filters: any
+<script setup lang="ts">
+import {
+    mdiFilterVariant,
+    mdiClose,
+    mdiMagnify,
+} from '@mdi/js'
+
+defineEmits<{
+    clear: []
+    search: []
 }>()
 
-const isOpen = ref<boolean>(false)
-const loading = defineModel<boolean>({default:false})
-    
-const filledCount = computed(() => {
-    if(!props.filters) return 0
-    return Object.values(props.filters).some(value => value !== null)
-})
-
-const find = () => {
-    loading.value = true
-    props.form.transform((data:any) => cleanFilters(data))
-        .get(props.url, {
-            preserveState: true,
-            preserveScroll: true,
-            replace: false,
-            onFinish:() => {
-                loading.value = false,
-                isOpen.value = false
-            }
-        })
-}
-
-const clean = () => {
-    props.form.reset()
-    isOpen.value = false
-    router.visit(props.url,  {
-        onFinish:() => {
-            loading.value = false
-        }
-    })
-}
-
-function cleanFilters(data: Record<string, any>) {
-    return Object.fromEntries(
-        Object.entries(data).map(([key, value]) => {
-            if (
-                value === '' ||
-                value === null ||
-                value === false ||
-                (typeof value === 'number' && isNaN(value))
-            ) {
-                return [key, undefined]
-            }
-            return [key, value]
-        })
-    )
-}
+const isOpen = defineModel('isOpen', { default: false })
+const filteredApplied = defineModel('filteredApplied', { default: false })
 </script>
 
 <template>
@@ -66,7 +23,7 @@ function cleanFilters(data: Record<string, any>) {
         location="bottom start"
         offset="8"
     >
-        <template #activator="{ props }">
+        <template #activator="{ props }">    
             <v-btn
                 v-bind="props"
                 icon
@@ -74,8 +31,8 @@ function cleanFilters(data: Record<string, any>) {
                 size="small"
             >
                 <v-badge
-                    color="error"
-                    :model-value="filledCount"
+                    :model-value="filteredApplied"
+                    color="primary"
                     dot
                 >
                     <v-icon :icon="mdiFilterVariant" />
@@ -85,7 +42,7 @@ function cleanFilters(data: Record<string, any>) {
 
         <v-card>
             <div class="d-flex align-center justify-space-between px-5 py-4">
-                <div class="text-title-medium text-high-emphasis">
+                <div class="text-title-medium">
                     Фильтры
                 </div>
 
@@ -115,8 +72,7 @@ function cleanFilters(data: Record<string, any>) {
             <div class="d-flex align-center justify-end ga-2 px-5 py-3">
                 <v-btn
                     variant="text"
-                    :disabled="form.processing"
-                    @click="clean"
+                    @click="$emit('clear')"
                 >
                     Очистить
                 </v-btn>
@@ -124,9 +80,8 @@ function cleanFilters(data: Record<string, any>) {
                 <v-btn
                     :prepend-icon="mdiMagnify"
                     color="primary"
-                    :disabled="form.processing"
-                    :loading="form.processing"
-                    @click="find"
+                    variant="flat"
+                    @click="$emit('search')"
                 >
                     Найти
                 </v-btn>

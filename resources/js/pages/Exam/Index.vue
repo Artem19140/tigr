@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import EmployeeLayout from '@layouts/EmployeeLayout.vue';
-import { ExamIndex } from '@/interfaces/Exam';
+import { ExamFilters, ExamIndex } from '@/interfaces/Exam';
 import { Endpoint, Paginated } from '@/interfaces/Interfaces';
 import { Head, router } from '@inertiajs/vue3';
 import TableFilters from './Components/TableFilters.vue';
@@ -17,7 +17,9 @@ const props = defineProps<{
   actions:{
     create: Endpoint,
     index: Endpoint
-  }
+  },
+  filters: ExamFilters,
+  dateOptions: Array<{label: string, value: string}>
 }>()
 
 const headers = [
@@ -42,6 +44,8 @@ const loading = ref<boolean>(false)
 
                 <TableFilters
                     v-model="loading"
+                    :filters="filters"
+                    :dateOptions="dateOptions"
                     :url="actions.index.url"
                 />
 

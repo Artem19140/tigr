@@ -119,7 +119,7 @@ const copyRecoveryCodes = async () => {
                     rounded="lg"
                     class="pa-3"
                 >
-                    <v-row dense>
+                    <v-row density="compact">
                         <v-col
                             v-for="(code, index) in recoveryCodesList"
                             :key="code"

@@ -58,16 +58,13 @@ class ExamController
             $employee
         );
 
-        Inertia::flash([
+        return Inertia::render('Exam/Index', [
+            'exams' => ExamIndexResource::collection($exams),
             'filters' => $dto->toFilters(),
             'dateOptions' => array_map(fn (ExamDateOption $item) => [
                 'value' => $item->value,
                 'label' => $item->label(),
             ], ExamDateOption::cases()),
-        ]);
-
-        return Inertia::render('Exam/Index', [
-            'exams' => ExamIndexResource::collection($exams),
             'actions' => [
                 'create' => $employee->can('create', Exam::class)
                     ?   Endpoint::get(route('exams.create'))->toArray()

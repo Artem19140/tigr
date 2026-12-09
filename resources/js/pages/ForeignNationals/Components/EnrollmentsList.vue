@@ -3,6 +3,7 @@ import { DateFormatter } from '@helpers/DateFormatter';
 import ExamResultStatus from '@/components/Exam/ExamResultStatus.vue';
 import { Enrollment } from '@/interfaces/Enrollment';
 import EnrollmentDropDown from '@/components/Enrollment/EnrollmentDropDown.vue';
+import { mdiAlertCircleOutline } from '@mdi/js';
 
 const props = defineProps<{
   enrollments: Array<Enrollment>

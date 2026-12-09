@@ -43,7 +43,7 @@ const rules = useValidationRules()
                     :prepend-inner-icon="mdiSchoolOutline"
                 />
 
-                <v-row dense>
+                <v-row density="compact">
                     <v-col cols="12" sm="6">
                         <v-date-input
                             v-model="form.date"

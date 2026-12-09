@@ -6,6 +6,7 @@ use App\Enums\ReportType;
 use App\Events\ReportGenerated;
 use App\Models\Attempt;
 use App\Modules\Shared\CenterData;
+use App\Support\TimezoneProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -28,7 +29,7 @@ class FRDOReportsGenerator
         string $type
     ): IWriter {
         $date = Carbon::parse($date)->setTimezone(
-            CenterData::timeZone()
+            TimezoneProvider::provide()
         );
 
         $spreadsheet = $this->generateReport(

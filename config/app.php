@@ -136,4 +136,5 @@ return [
         'password' => env('PLATFORM_ADMIN_PASSWORD'),
     ],
 
+    'center_timezone' => 'Europe/Samara'
 ];

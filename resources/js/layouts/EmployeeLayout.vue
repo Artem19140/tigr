@@ -21,9 +21,10 @@ import {
     mdiChevronDown,
     mdiMenuOpen,
     mdiKeyOutline,
+    mdiAccount
 } from '@mdi/js'
 import ThemeSwitcher from './ThemeSwitcher.vue'
-
+import ServerTime from './ServerTime.vue'
 
 const page = usePage<any>()
 const { mobile } = useDisplay()
@@ -105,63 +106,111 @@ const profileProps = {
 
 type MenuKey = keyof typeof menuProps
 type ProfileKey = keyof typeof profileProps
+const { xs, smAndDown, mdAndUp } = useDisplay()
 </script>
 
 
 <template>
     <BaseLayout>
+
         <v-app-bar
-            density="compact"
+            :density="xs ? 'compact' : 'comfortable'"
+            :height="xs ? 56 : 64"
             flat
-            class="border-b pr-4"
+            class="border-b px-2 px-sm-4"
         >
             <v-app-bar-nav-icon
-                v-if="mobile"
+                v-if="smAndDown"
                 :icon="drawer ? mdiMenuOpen : mdiMenu"
                 aria-label="Открыть меню"
                 @click="drawer = !drawer"
             />
 
-            <v-app-bar-nav-icon
-                v-if="!mobile"
+            <v-btn
+                v-else
+                icon
                 size="small"
                 variant="text"
                 :title="rail ? 'Закрепить меню' : 'Открепить меню'"
+                :aria-label="rail ? 'Закрепить меню' : 'Открепить меню'"
                 @click="rail = !rail"
             >
                 <v-icon :icon="rail ? mdiMenu : mdiMenuOpen" />
-            </v-app-bar-nav-icon>
+            </v-btn>
 
-            <div class="d-flex align-center ga-2 ml-2">
+            <div class="d-flex align-center ga-2 ml-2 flex-shrink-0">
                 <v-icon
                     :icon="mdiPaw"
                     size="22"
                     color="medium-emphasis"
                 />
 
-                <span class="text-title-medium text-high-emphasis">
+                <span class="text-title-medium font-weight-medium text-high-emphasis">
                     Тигр
                 </span>
             </div>
 
             <v-spacer />
 
+            <ServerTime
+                v-if="mdAndUp"
+                :time-sync-endpoint="page.props.timeSyncEndpoint"
+                class="mr-2"
+            />
+
             <ThemeSwitcher />
-            
-            <v-menu location="bottom end">
+
+            <v-menu
+                location="bottom end"
+                :offset="8"
+            >
                 <template #activator="{ props }">
                     <v-btn
                         v-bind="props"
                         variant="text"
-                        class="text-none"
-                        :append-icon="mdiChevronDown"
+                        class="text-none ml-1 px-2"
+                        :aria-label="`Профиль: ${employeeName}`"
+                        :title="employeeName"
                     >
-                        {{ employeeName }}
+                        <v-avatar
+                            color="primary"
+                            variant="tonal"
+                            size="32"
+                            class="mr-2"
+                        >
+                            <v-icon
+                                v-if="xs"
+                                :icon="mdiAccount"
+                                size="20"
+                            />
+                            <span v-else class="text-caption font-weight-medium">
+                                {{ employeeName
+                                    .split(' ')
+                                    .slice(0, 2)
+                                    .map(part => part.charAt(0))
+                                    .join('')
+                                }}
+                            </span>
+                        </v-avatar>
+
+                        <span
+                            v-if="!xs"
+                            class="text-body-2 font-weight-medium text-truncate"
+                            style="max-width: 160px"
+                        >
+                            {{ employeeName }}
+                        </span>
+
+                        <v-icon
+                            :icon="mdiChevronDown"
+                            size="small"
+                            class="ml-1"
+                        />
                     </v-btn>
                 </template>
 
-                <v-card>
-                    <v-list min-width="200" density="compact">
+                <v-card min-width="220" max-width="280">
+                    <v-list density="compact">
                         <template
                             v-for="(item, key) in navigation.profile"
                             :key="key"
@@ -171,13 +220,16 @@ type ProfileKey = keyof typeof profileProps
                             <v-list-item
                                 :prepend-icon="profileProps[key as ProfileKey]?.icon"
                                 :title="item.label"
-                                @click="router.visit(item.url, { method: item.method })"
+                                @click="router.visit(item.url, {
+                                    method: item.method
+                                })"
                             />
                         </template>
                     </v-list>
                 </v-card>
             </v-menu>
         </v-app-bar>
+
 
         <v-navigation-drawer
             v-model="drawer"

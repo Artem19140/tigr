@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Web\Exam;
 
 use App\Http\Resources\Exam\ExamIndexResource;
 use App\Models\Exam;
-use App\Modules\Shared\CenterData;
+use App\Support\TimezoneProvider;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
@@ -22,7 +22,7 @@ class MyExamsController
     public function index(Request $request): Response
     {
         $now = Carbon::parse($request->input('date')) ?? Carbon::now();
-        $now->setTimezone(CenterData::timeZone());
+        $now->setTimezone(TimezoneProvider::provide());
         $start = $now->copy()->startOfDay()->utc();
         $end = $now->copy()->endOfDay()->utc();
 

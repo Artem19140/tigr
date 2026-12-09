@@ -8,6 +8,5 @@ export interface Center {
   certificatesIssueAddress: string
   directorFio: string
   nameGenitive: string
-  commissionChairman:string,
-  timeZone: string
+  commissionChairman:string
 }

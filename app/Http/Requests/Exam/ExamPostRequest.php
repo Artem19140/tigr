@@ -3,8 +3,8 @@
 namespace App\Http\Requests\Exam;
 
 use App\Http\Dto\ExamDto;
-use App\Modules\Shared\CenterData;
 use App\Modules\Shared\ExamSettings;
+use App\Support\TimezoneProvider;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -28,7 +28,9 @@ class ExamPostRequest extends FormRequest
                 'date',
                 'date_format:Y-m-d',
                 Rule::date()->afterOrEqual(
-                    Carbon::now()->addMinutes(ExamSettings::minTimeBeforeCreateMinutes())
+                    Carbon::now()->addMinutes(
+                        ExamSettings::minTimeBeforeCreateMinutes()
+                    )
                 ),
             ],
             'addressId' => [
@@ -87,7 +89,11 @@ class ExamPostRequest extends FormRequest
     public function toDto(): ExamDto
     {
         return new ExamDto(
-            Carbon::createFromFormat('Y-m-d H:i', $this->input('date').' '.$this->input('time'), CenterData::timeZone())->utc(),
+            Carbon::createFromFormat(
+                'Y-m-d H:i', 
+                $this->input('date').' '.$this->input('time'), 
+                TimezoneProvider::provide()
+            )->utc(),
             \intval($this->input('addressId')),
             \intval($this->input('examTypeId')),
             \strval($this->input('comment')),

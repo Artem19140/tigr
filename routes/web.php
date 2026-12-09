@@ -4,6 +4,7 @@ use App\Enums\TaskType;
 use App\Models\AttemptAnswer;
 use App\Models\Employee;
 use App\Models\ExamType;
+use App\Support\TimezoneProvider;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,12 @@ require __DIR__.'/exams_session.php';
 require __DIR__.'/platform_management.php';
 
 Route::redirect('', 'login');
+
+Route::get('server-time', fn() => response()->json([
+    'time' => now()->setTimezone('Europe/Samara')->format('H:i'),
+    'timestamp' => now()->timestamp,
+    'timezone' => TimezoneProvider::provide()
+]))->name('server-time-sync');
 
 Route::get('ret', function () {
     DB::transaction(function () {

@@ -3,6 +3,7 @@ import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
 import { Head, useHttp } from '@inertiajs/vue3';
 import { RedirectUrl } from '@/interfaces/Interfaces';
 import { 
+    mdiCalendar,
     mdiCalendarOutline, 
     mdiConsole, 
     mdiDeleteOutline, 
@@ -98,7 +99,7 @@ const audit = () => {
                                     label="Дата"
                                     variant="outlined"
                                     density="comfortable"
-                                    prepend-inner-icon="mdi-calendar"
+                                    :prepend-inner-icon="mdiCalendar"
                                     hide-details="auto"
                                 />
                             </v-col>

@@ -18,14 +18,12 @@ class CenterResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'shortName' => $this->short_name,
-            'directorFio' => $this->director_fio,
             'certificatesIssueAddress' => $this->certificates_issue_address,
             'ogrn' => $this->ogrn,
             'inn' => $this->inn,
             'registeredAddress' => $this->registered_address,
             'nameGenitive' => $this->name_genitive,
-            'commissionChairman' => $this->commission_chairman,
-            'timeZone' => $this->time_zone,
+            'commissionChairman' => $this->commission_chairman
         ];
     }
 }

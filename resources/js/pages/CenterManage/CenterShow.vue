@@ -21,10 +21,8 @@ const centerData = [
   {label:'ИНН', value: props.center.data.inn},
   {label:'Юридический адрес', value: props.center.data.registeredAddress},
   {label:'Адрес выдачи сертификатов', value: props.center.data.certificatesIssueAddress},
-  {label:'Директор', value:props.center.data.directorFio},
   {label:'Председатель комиссии', value:props.center.data.commissionChairman},
-  {label:'Название (в родительном падеже)', value:props.center.data.nameGenitive},
-  {label:'Временная зона', value:props.center.data.timeZone}
+  {label:'Название (в родительном падеже)', value:props.center.data.nameGenitive}
 ]
 </script>
 

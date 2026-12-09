@@ -82,8 +82,11 @@ const toggleMode = () => {
                     v-if="!isRecovery"
                     v-model="codeApi.code"
                     :error="!!codeApi.errors.code"
+                    
                     :disabled="codeApi.processing"
                 />
+
+                
 
                 <v-text-field
                     v-else
@@ -97,6 +100,13 @@ const toggleMode = () => {
                     :disabled="recoveryCodeApi.processing"
                 />
 
+                <p 
+                    class="text-error text-label-small text-center" 
+                    v-if="codeApi.errors.code"
+                >
+                    {{ codeApi.errors.code }}
+                </p>
+                
                 <v-btn
                     color="primary"
                     block

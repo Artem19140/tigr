@@ -4,12 +4,15 @@ namespace App\Http\Middleware;
 
 use App\Models\Employee;
 use App\Models\ForeignNational;
+use App\Modules\Shared\Endpoint;
 use App\Navigation\CenterManageNavigation;
 use App\Navigation\ExamNavigation;
 use App\Navigation\MainMenuNavigation;
 use App\Navigation\ProfileNavigation;
 use App\Navigation\ReportNavigation;
+use App\Support\TimezoneProvider;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -19,7 +22,8 @@ class HandleInertiaRequests extends Middleware
         private ReportNavigation $reportNavigation,
         protected CenterManageNavigation $centerManageNavigation,
         private ExamNavigation $examNavigation,
-        protected ProfileNavigation $profileNavigation
+        protected ProfileNavigation $profileNavigation,
+        protected TimezoneProvider $timezoneProvider
     ) {}
 
     /**
@@ -51,7 +55,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
-
+        
         return array_merge(parent::share($request), [
             'flash' => [
                 'success' => session('success'),
@@ -65,8 +69,12 @@ class HandleInertiaRequests extends Middleware
             'auth.navigation' => fn () => $user
                 ? $this->resolveNavigation($user)
                 : null,
+                
             'warningIsProduction' => app()->isProduction() && auth()->user()?->isPlatformAdmin(),
-            'serverNow' => now()->format('s:H:i m.d.Y')
+
+            'timeSyncEndpoint' => fn () => $user
+                ? Endpoint::get(route('server-time-sync'))->toArray()
+                : null
             
         ]);
     }

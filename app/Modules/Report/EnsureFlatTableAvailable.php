@@ -5,7 +5,7 @@ namespace App\Modules\Report;
 use App\Enums\BusinessCode;
 use App\Exceptions\BusinessException;
 use App\Models\Attempt;
-use App\Modules\Shared\CenterData;
+use App\Support\TimezoneProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -32,7 +32,7 @@ class EnsureFlatTableAvailable
         Carbon $dateFrom,
         Carbon $dateTo
     ): array {
-        $timeZone = CenterData::timeZone();
+        $timeZone = TimezoneProvider::provide();
 
         $begin = $dateFrom->copy()->setTimezone(
             $timeZone

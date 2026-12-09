@@ -47,12 +47,11 @@ class ForeignNationalController
             ->simplePaginate($dto->perPage ?? 10)
             ->withQueryString();
 
-        Inertia::flash(['filters' => $dto->toFilters()]);
-
         $employee = $request->user();
 
         return Inertia::render('ForeignNationals/Index', [
             'foreignNationals' => ForeignNationalIndexResource::collection($foreignNationals),
+            'filters' => $dto->toFilters(),
             'actions' => [
                 'create' => $employee->can('create', ForeignNational::class)
                     ?   Endpoint::get(

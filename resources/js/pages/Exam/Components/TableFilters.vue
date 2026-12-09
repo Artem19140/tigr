@@ -1,35 +1,15 @@
 <script setup lang="ts">
-import { useForm, useHttp, usePage } from '@inertiajs/vue3';
+import { Form, router, useHttp } from '@inertiajs/vue3';
 import BaseFilter from '@components/BaseComponents/BaseFilter/BaseFilter.vue';
 import AppPeriodDate from '@components/UI/AppPeriodDate/AppPeriodDate.vue';
 import { computed, onMounted, ref, watch} from 'vue';
 import { ExamFilters, ExamType } from '@/interfaces/Exam';
 
 const props = defineProps<{
-    url: string
+    url: string,
+    filters: ExamFilters,
+    dateOptions:Array<{label: string, value: string}>
 }>()
-
-const page = usePage<{
-    flash:{
-        filters: ExamFilters,
-        dateOptions: Array<{
-            label: string,
-            value: string
-        }>
-    }
-}>()
-
-const filters = computed(() =>
-    page.flash.filters as ExamFilters
-)
-
-const form = useForm<ExamFilters>({
-    dateFrom: filters.value?.dateFrom,
-    examTypeId: filters.value?.examTypeId ? Number(filters.value?.examTypeId) : filters.value?.examTypeId,
-    dateTo: filters.value?.dateTo,
-    id: filters.value?.id ?  Number(filters.value.id) : undefined,
-    dateOption :  filters.value?.dateOption
-})
 
 const loading = defineModel<boolean>({default:false})
 
@@ -45,54 +25,77 @@ onMounted(() => {
     })
 })
 
-watch(() => form.dateOption, (value) => {
+watch(() => props.filters.dateOption, (value) => {
     if(value !== 'any'){
-        form.dateFrom = undefined
-        form.dateTo = undefined
+        props.filters.dateFrom = undefined
+        props.filters.dateTo = undefined
     }
 })
 
+const formRef = ref()
+const isOpen = ref<boolean>(false)
+const filtersApplied = computed(
+    () => Object.values(props.filters).some(v => v !=null)
+)
 </script>
 
 <template>
     <BaseFilter
-        :url="url"
-        :form="form"
-        v-model="loading"
-        :filters="filters"
+        v-model:is-open="isOpen"
+        v-model:filtered-applied="filtersApplied"
+        @clear="router.visit(url)"
+        @search="formRef.submit()"
     >
-        <v-autocomplete
-            label="Тип экзамена"
-            :items="examTypes"
-            item-title="name"
-            item-value="id"
-            v-model="form.examTypeId"
-            :error-messages="form.errors.examTypeId"
-        />
-
-        <div>
-            <v-select
-                v-model="form.dateOption"
-                label="Дата"
-                :items="page.flash.dateOptions"
-                item-title="label"
-                item-value="value"
-                clearable
+        <Form
+            @start="loading = true"
+            @finish="loading = false"
+            ref="formRef"
+            :options="{
+                preserveScroll: true,
+                preserveState: true
+            }"
+            #default="{ errors }"
+            disable-while-processing
+            cancel-on-unmount
+            setDefaultsOnSuccess
+            @success="isOpen = false"
+        >
+            <v-autocomplete
+                label="Тип экзамена"
+                :items="examTypes"
+                item-title="name"
+                item-value="id"
+                name="examTypeId"
+                v-model="filters.examTypeId"
+                :error-messages="errors.examTypeId"
             />
 
-            <AppPeriodDate 
-                :errors="form.errors"
-                v-model:date-from="form.dateFrom"
-                v-model:date-to="form.dateTo"
-                v-if="form.dateOption === 'any'"
-            />
-        </div>
+            <div>
+                <v-select
+                    name="dateOption"
+                    label="Дата"
+                    :items="dateOptions"
+                    item-title="label"
+                    item-value="value"
+                    v-model="filters.dateOption"
+                    clearable
+                />
 
-        <v-number-input 
-            v-model="form.id"
-            label="ID"
-            :min="1"
-            :error-messages="form.errors.id"
-        />
+                <AppPeriodDate 
+                    :errors="errors"
+                    v-model:date-from="filters.dateFrom"
+                    v-model:date-to="filters.dateTo"
+                    class="mb-8"
+                    v-if="filters.dateOption === 'any'"
+                />
+            </div>
+
+            <v-number-input 
+                v-model="filters.id"
+                label="ID"
+                :min="1"
+                :error-messages="errors.id"
+            />
+        </Form>
     </BaseFilter>
 </template>

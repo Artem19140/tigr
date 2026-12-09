@@ -41,11 +41,7 @@ class CenterController
             'backUrl' => route('centers.show', [], false),
             'updateUrl' => route('centers.update', [
                 'center' => $center,
-            ], false),
-            'timeZones' => [
-                'Europe/Moscow',
-                'Europe/Samara',
-            ],
+            ], false)
         ]);
     }
 
@@ -62,10 +58,8 @@ class CenterController
             'inn' => ['required', 'string'],
             'registeredAddress' => ['required', 'string'],
             'certificatesIssueAddress' => ['required', 'string'],
-            'directorFio' => ['required', 'string'],
             'commissionChairman' => ['required', 'string'],
             'nameGenitive' => ['required', 'string'],
-            'timeZone' => ['required', 'string', 'in:Europe/Moscow,Europe/Samara'],
         ]);
 
         $center->update([
@@ -75,10 +69,8 @@ class CenterController
             'inn' => $request->input('inn'),
             'registered_address' => $request->input('registeredAddress'),
             'certificates_issue_address' => $request->input('certificatesIssueAddress'),
-            'director_fio' => $request->input('directorFio'),
             'commission_chairman' => $request->input('commissionChairman'),
             'name_genitive' => $request->input('nameGenitive'),
-            'time_zone' => $request->input('timeZone'),
         ]);
 
         Cache::forget(Center::CACHE_KEY);

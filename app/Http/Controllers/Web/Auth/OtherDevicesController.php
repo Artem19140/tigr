@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Web\Auth;
 
-use App\Modules\Shared\CenterData;
+use App\Support\TimezoneProvider;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,9 +16,9 @@ use Spatie\RouteAttributes\Attributes\Get;
 
 #[Middleware('auth:web')]
 class OtherDevicesController
-{
+{    
     #[Get('auth/sessions', 'auth.sessions')]
-    public function index(Request $request): Response
+    public function index(Request $request, TimezoneProvider $timezoneProvider): Response
     {
         $sessions = DB::table('sessions')
             ->select([
@@ -30,9 +30,9 @@ class OtherDevicesController
             ->where('user_id', $request->user()->id)
             ->orderByDesc('last_activity')
             ->get()
-            ->map(function ($session) {
+            ->map(function ($session) use($timezoneProvider) {
                 $lastActivity = Carbon::parse($session->last_activity)
-                    ->setTimezone(CenterData::timeZone());
+                    ->setTimezone($timezoneProvider->provide());
                 $isCurrent = $this->isCurrentSession($session->id);
 
                 return [

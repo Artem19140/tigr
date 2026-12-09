@@ -7,7 +7,7 @@ use App\Exceptions\BusinessException;
 use App\Models\Attempt;
 use App\Models\Enrollment;
 use App\Models\Exam;
-use App\Modules\Shared\CenterData;
+use App\Support\TimezoneProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -36,7 +36,7 @@ class EnsureFrdoGenerationAvailable
         $start = Carbon::now();
         $end = Carbon::now()
             ->setTimezone(
-                CenterData::timeZone()
+                TimezoneProvider::provide()
             )
             ->endOfDay()
             ->utc();

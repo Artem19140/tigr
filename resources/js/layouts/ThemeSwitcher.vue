@@ -6,15 +6,15 @@ import { mdiWeatherSunny, mdiWeatherNight } from '@mdi/js'
 const theme = useTheme()
 
 const toggleTheme = () => {
-    theme.global.name.value =
-        theme.global.current.value.dark ? 'light' : 'dark'
+    const newTheme =  theme.global.current.value.dark ? 'light' : 'dark'
+    theme.change(newTheme)       
 }
 
 onMounted(() => {
     const savedTheme = localStorage.getItem('app-theme')
 
     if (savedTheme === 'light' || savedTheme === 'dark') {
-        theme.global.name.value = savedTheme
+        theme.change(savedTheme)
     }
 })
 

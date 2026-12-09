@@ -9,7 +9,6 @@ const props = defineProps<{
   employees : {
     data: EmployeeIndex[]
   }
-  createUrl:string,
   actions: {
     create: Endpoint
   }

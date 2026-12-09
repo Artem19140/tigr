@@ -9,8 +9,7 @@ const props = defineProps<{
     data: Center
   }
   backUrl:string,
-  updateUrl:string,
-  timeZones: Array<string>
+  updateUrl:string
 }>()
 
 defineOptions({
@@ -24,7 +23,6 @@ const form = useForm({
     inn: props.center.data.inn,
     registeredAddress: props.center.data.registeredAddress,
     certificatesIssueAddress: props.center.data.certificatesIssueAddress,
-    directorFio: props.center.data.directorFio,
     commissionChairman: props.center.data.commissionChairman,
     nameGenitive: props.center.data.nameGenitive
 })
@@ -110,15 +108,6 @@ const cancel = async () => {
                         auto-grow
                         rows="1"
                         :error-messages="form.errors.certificatesIssueAddress"
-                    />
-
-                    <v-textarea
-                        v-model="form.directorFio"
-                        label="Директор"
-                        placeholder="Введите ФИО директора"
-                        auto-grow
-                        rows="1"
-                        :error-messages="form.errors.directorFio"
                     />
 
                     <v-textarea

@@ -2,6 +2,7 @@
 import { useConfirm } from '@/composables/useConfirm.js';
 import { Session } from '../OtherDevices.vue';
 import { router } from '@inertiajs/vue3';
+import { mdiLogout } from '@mdi/js';
 
 const props = defineProps<{
    session: Session
@@ -58,7 +59,7 @@ const destroy = async () => {
                 size="small"
                 @click="destroy"
             >
-                <v-icon icon="mdi-logout" start />
+                <v-icon :icon="mdiLogout" start />
                 Завершить сессию
             </v-btn>
         </v-card-actions>

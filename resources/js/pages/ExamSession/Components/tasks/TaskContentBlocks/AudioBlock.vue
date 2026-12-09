@@ -4,6 +4,7 @@ import { useSnackbarQueue } from '@/composables/useSnackbarQueue'
 import { useHttp } from '@inertiajs/vue3'
 import {
   mdiCheck,
+  mdiCircle,
   mdiHeadphones,
   mdiPlay,
   mdiVolumeOff,
@@ -146,7 +147,7 @@ function format(time: number) {
                     class="d-flex align-center ga-2 mt-1 text-body-small text-medium-emphasis"
                 >
                     <v-icon
-                        icon="mdi-circle"
+                        :icon="mdiCircle"
                         size="8"
                         color="primary"
                     />

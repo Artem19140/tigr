@@ -73,7 +73,7 @@ const back = () => {
                         placeholder="Например, экзамен перенесён..."
                         :error-messages="form.errors.reason"
                         auto-grow
-                        rows="3"
+                        rows="1"
                         variant="outlined"
                         hide-details="auto"
                     />
@@ -93,24 +93,27 @@ const back = () => {
                 >
                     После подтверждения отменить это действие будет невозможно.
                 </v-alert>
-
-                <div class="mt-6 flex justify-end gap-2">
-                    <v-btn
-                        variant="text"
-                        :disabled="form.processing"
-                        @click="back"
-                    >
-                        Отмена
-                    </v-btn>
-
-                    <v-btn
-                        color="primary"
-                        :disabled="!form.reason || form.processing || ! confirmation"
-                        :loading="form.processing"
-                        @click="cancel"
-                    >Подтвердить отмену</v-btn>
-                </div>
             </v-card-text>
+
+            <v-card-actions class="pa-4">
+                <v-spacer />
+
+                <v-btn
+                    variant="text"
+                    :disabled="form.processing"
+                    @click="back"
+                >
+                    Отмена
+                </v-btn>
+
+                <v-btn
+                    color="primary"
+                    variant="flat"
+                    :disabled="!form.reason || form.processing || ! confirmation"
+                    :loading="form.processing"
+                    @click="cancel"
+                >Подтвердить отмену</v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>

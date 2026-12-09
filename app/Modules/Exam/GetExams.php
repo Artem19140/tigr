@@ -6,6 +6,7 @@ use App\Http\Dto\ExamIndexDto;
 use App\Models\Employee;
 use App\Models\Exam;
 use App\Modules\Shared\CenterData;
+use App\Support\TimezoneProvider;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\Paginator;
 
@@ -93,7 +94,7 @@ class GetExams
     ): Carbon {
         return $dateFrom->copy()
             ->setTimezone(
-                CenterData::timeZone()
+                TimezoneProvider::provide()
             )
             ->startOfDay()
             ->utc();
@@ -104,7 +105,7 @@ class GetExams
     ): Carbon {
         return $dateTo->copy()
             ->setTimezone(
-                CenterData::timeZone()
+                TimezoneProvider::provide()
             )
             ->endOfDay()
             ->utc();
