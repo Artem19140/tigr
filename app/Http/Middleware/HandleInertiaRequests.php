@@ -5,14 +5,13 @@ namespace App\Http\Middleware;
 use App\Models\Employee;
 use App\Models\ForeignNational;
 use App\Modules\Shared\Endpoint;
-use App\Navigation\CenterManageNavigation;
+use App\Navigation\CenterManagementNavigation;
 use App\Navigation\ExamNavigation;
 use App\Navigation\MainMenuNavigation;
 use App\Navigation\ProfileNavigation;
 use App\Navigation\ReportNavigation;
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -20,10 +19,10 @@ class HandleInertiaRequests extends Middleware
     public function __construct(
         private MainMenuNavigation $menuNavigation,
         private ReportNavigation $reportNavigation,
-        protected CenterManageNavigation $centerManageNavigation,
+        protected CenterManagementNavigation $centerManagementNavigation,
         private ExamNavigation $examNavigation,
         protected ProfileNavigation $profileNavigation,
-        protected TimezoneProvider $timezoneProvider
+        protected CenterTimezoneResolver $timezoneProvider
     ) {}
 
     /**

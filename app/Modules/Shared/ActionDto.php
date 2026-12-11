@@ -5,15 +5,9 @@ namespace App\Modules\Shared;
 final readonly class ActionDto
 {
     public function __construct(
-        protected bool $visible,
         protected RuleResult $availability,
         protected Endpoint $endpoint
     ){}
-
-    public function isVisible(): bool 
-    {
-        return $this->isVisible();
-    }
 
     public function toArray(): array 
     {
@@ -22,4 +16,10 @@ final readonly class ActionDto
             'endpoint' => $this->endpoint->toArray()
         ];
     }    
+
+    public function isDisabled(): bool 
+    {
+        return $this->availability->isNotAvailable();
+    }
+    
 }

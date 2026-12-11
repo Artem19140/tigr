@@ -6,7 +6,7 @@ use App\Models\Address;
 use App\Models\Counter;
 use App\Models\Employee;
 
-class CenterManageNavigation
+class CenterManagementNavigation
 {
     public function resolve(Employee $employee)
     {

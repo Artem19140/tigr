@@ -4,29 +4,26 @@ namespace App\Modules\Report;
 
 use App\Enums\BusinessCode;
 use App\Exceptions\BusinessException;
+use App\Http\Controllers\Web\Report\FrdoDto;
 use App\Models\Attempt;
 use App\Models\Enrollment;
 use App\Models\Exam;
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 
 class EnsureFrdoGenerationAvailable
 {
     public function execute(
-        string $date,
-        string $type
+        FrdoDto $dto
     ): void {
-
-        $date = Carbon::parse($date)->setTimezone(
-            CenterData::timeZone()
-        );
+        $date = $dto->getDate()->copy();
 
         $this->ensureAllExamsConducted($date);
         $this->ensureAttemptsExists($date);
         $this->ensureNoActiveAttempts($date);
         $this->ensureAllAttemptsReviewed($date);
-        $this->ensureHasDataForReportType($date, $type);
+        $this->ensureHasDataForReportType($date, $dto->getType());
     }
 
     protected function ensureAllExamsConducted(
@@ -36,7 +33,7 @@ class EnsureFrdoGenerationAvailable
         $start = Carbon::now();
         $end = Carbon::now()
             ->setTimezone(
-                TimezoneProvider::provide()
+                CenterTimezoneResolver::resolve()
             )
             ->endOfDay()
             ->utc();

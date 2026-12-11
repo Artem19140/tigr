@@ -2,9 +2,9 @@
 
 namespace App\Support;
 
-class TimezoneProvider
+class CenterTimezoneResolver
 {
-    public static function provide(): string 
+    public static function resolve(): string 
     {
         $timezone = config('app.center_timezone', null);
 
@@ -14,5 +14,4 @@ class TimezoneProvider
 
         return config('app.center_timezone');
     }
-    
 }

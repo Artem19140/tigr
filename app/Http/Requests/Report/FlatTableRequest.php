@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Report;
 
+use App\Http\Controllers\Web\Report\FlatTableDto;
+use Carbon\Carbon;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -43,4 +45,14 @@ class FlatTableRequest extends FormRequest
             'examTypeId' => ['required', 'integer', 'min:1', 'exists:exam_types,id']
         ];
     }
+
+    public function toDto(): FlatTableDto 
+    {
+        return new FlatTableDto(
+            Carbon::parse($this->input('dateFrom')),
+            Carbon::parse($this->input('dateTo')),
+            (int) $this->input('examTypeId')
+        );  
+    }
+    
 }

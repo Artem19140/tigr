@@ -1,18 +1,28 @@
 <script setup lang="ts">
 import { DateFormatter } from '@/helpers/DateFormatter';
 import {  ForeignNationalEdit, ForeignNationalEditForm } from '@/interfaces/ForeignNational';
-import { Head, router, useForm } from '@inertiajs/vue3';
+import { Head, router, useForm, useHttp } from '@inertiajs/vue3';
 import ForeignNationalForm from './Components/ForeignNationalForm.vue';
 import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
 import { ref } from 'vue';
 import { useConfirm } from '@/composables/useConfirm.js';
+import { Endpoint, RedirectUrl } from '@/interfaces/Interfaces.js';
 
 const props = defineProps<{
     foreignNational:{
         data:ForeignNationalEdit
     },
-    updateUrl: string,
-    backUrl: string
+    actions: {
+        back: {
+            endpoint: Endpoint
+        }
+        update: {
+            endpoint: Endpoint
+        }
+        countries: {
+            endpoint: Endpoint
+        }
+    }
 }>()
 
 const foreignNational = ref<ForeignNationalEdit>(props.foreignNational.data)
@@ -21,7 +31,7 @@ defineOptions({
   layout: [EmployeeLayout]
 })
 
-const form = useForm<ForeignNationalEditForm>({
+const form = useHttp<ForeignNationalEditForm, RedirectUrl>({
     surname: foreignNational.value.surname, 
     name: foreignNational.value.name,
     patronymic: foreignNational.value.patronymic ?? "",
@@ -52,15 +62,22 @@ const cancel = async () => {
         if(!ok) return
     }   
     form.resetAndClearErrors()
-    router.visit(props.backUrl, {replace:true})
+    router.visit(props.actions.back.endpoint.url, {
+        method: props.actions.back.endpoint.method,
+        replace:true
+    })
 }
 
 const update = () => {
-    form.put(props.updateUrl, { 
-        replace: true,
-        preserveScroll:true,
-        preserveState: true
-    })
+    form.submit(
+        props.actions.update.endpoint.method, 
+        props.actions.update.endpoint.url,
+        { 
+            onSuccess(response, httpResponse) {
+                router.visit(response.redirectUrl)
+            },    
+        }
+    )
 }
 </script>
 
@@ -88,6 +105,7 @@ const update = () => {
                 v-model:form="form"
                 :errors="form.errors"
                 :loading="form.processing"
+                :countries="actions.countries"
             />
 
             <div class="d-flex flex-column-reverse flex-sm-row align-sm-center justify-space-between ga-3 pb-6">

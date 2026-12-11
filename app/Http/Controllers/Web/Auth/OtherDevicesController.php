@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Web\Auth;
 
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,7 +18,7 @@ use Spatie\RouteAttributes\Attributes\Get;
 class OtherDevicesController
 {    
     #[Get('auth/sessions', 'auth.sessions')]
-    public function index(Request $request, TimezoneProvider $timezoneProvider): Response
+    public function index(Request $request, CenterTimezoneResolver $timezoneProvider): Response
     {
         $sessions = DB::table('sessions')
             ->select([

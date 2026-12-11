@@ -5,18 +5,35 @@ import { Head, router, useHttp } from '@inertiajs/vue3';
 import ForeignNationalForm from './Components/ForeignNationalForm.vue';
 import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
 import { useConfirm } from '@/composables/useConfirm.js';
-import { RedirectUrl } from '@/interfaces/Interfaces.js';
+import { Endpoint, RedirectUrl } from '@/interfaces/Interfaces.js';
 import Matches from './Components/Matches.vue';
 
 const props = defineProps<{
-	backUrl: string,
-	storeUrl: string,
+	// backUrl: string,
+	// storeUrl: string,
     documentConstraints: {
         mimes: Array<string>,
         maxSizeMb: number
     },
-    findMatchesUrl: string,
-    addressesSuggestionsUrl: string | null
+    // findMatchesUrl: string,
+    // addressesSuggestionsUrl: string | null,
+    actions: {
+        back: {
+            endpoint: Endpoint
+        }
+        store: {
+            endpoint: Endpoint
+        }
+        findMatches: {
+            endpoint: Endpoint
+        }
+        addressesSuggestions: {
+            endpoint: Endpoint
+        }
+        countries: {
+            endpoint: Endpoint
+        }
+    }
 }>()
 
 defineOptions({
@@ -80,9 +97,11 @@ const form = useHttp<ForeignNationalCreate, RedirectUrl>({
 // })
 
 const create = async () => {
-     form.post(props.storeUrl, {
-        onSuccess:(response) => {
-        router.visit(response.redirectUrl)
+    form.submit(
+        props.actions.store.endpoint.method, 
+        props.actions.store.endpoint.url, {
+            onSuccess:(response) => {
+            router.visit(response.redirectUrl)
         }
     })
 }
@@ -95,7 +114,9 @@ const cancel = async () => {
 
     }
     form.cancel()
-    router.visit(props.backUrl)
+    router.visit(props.actions.back.endpoint.url, {
+        method:props.actions.back.endpoint.method
+    })
 }
 
 </script>
@@ -137,8 +158,8 @@ const cancel = async () => {
                 v-model:form="form"
                 :loading="form.processing"
                 :errors="form.errors"
-                :findMatchesUrl="findMatchesUrl"
-                :addressesSuggestionsUrl="addressesSuggestionsUrl ?? ''"
+                :addressesSuggestions="actions.addressesSuggestions"
+                :countries="actions.countries"
             />
 
             <v-card class="mt-6">
@@ -194,9 +215,9 @@ const cancel = async () => {
 
     <div class="position-sticky d-flex justify-center" style="bottom: 76px; z-index: 20; pointer-events: none;">
         <Matches
-            v-if="findMatchesUrl"
+            v-if="actions.findMatches"
             style="pointer-events: auto;"
-            :findMatchesUrl="findMatchesUrl"
+            :findMatches="actions.findMatches"
             :form="form"
         />
     </div>

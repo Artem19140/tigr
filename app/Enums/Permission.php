@@ -23,6 +23,7 @@ enum Permission: string
     case ForeignNationalsCreate = 'foreign-nationals.create';
     case ForeignNationalsUpdate = 'foreign-nationals.update';
     case ForeignNationalsFindMatches = 'foreign-nationals.findMatches';
+    case ForeignNationalsExport = 'foreign-nationals.export';
 
     case ForeignNationalsDocumentsViewAny = 'foreign-nationals.documents.viewAny';
     case ForeignNationalsDocumentsView = 'foreign-nationals.documents.view';

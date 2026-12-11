@@ -41,6 +41,5 @@ class ForeignNationalRouteResolver
         ]);
 
         return route('attempts.show', ['attempt' => $attempt]);
-    }
-    
+    }  
 }

@@ -35,3 +35,8 @@ export interface Endpoint{
     url: string
     method: Method
 }
+
+export interface Country{
+    text: string,
+    value: string
+}

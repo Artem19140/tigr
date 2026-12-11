@@ -24,6 +24,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 use Spatie\RouteAttributes\Attributes\Get;
@@ -43,25 +44,45 @@ class ForeignNationalController
         GetForeignNationals $getForeignNationals
     ): Response {
         $dto = $request->toDto();
+
         $foreignNationals = $getForeignNationals->execute($dto)
             ->simplePaginate($dto->perPage ?? 10)
             ->withQueryString();
 
         $employee = $request->user();
 
-        return Inertia::render('ForeignNationals/Index', [
-            'foreignNationals' => ForeignNationalIndexResource::collection($foreignNationals),
-            'filters' => $dto->toFilters(),
-            'actions' => [
-                'create' => $employee->can('create', ForeignNational::class)
-                    ?   Endpoint::get(
-                        route('foreign-nationals.create')
-                    )->toArray()
-                    :   null,
-                'index' => Endpoint::get(
+        $actions = [
+            'index' => [
+                'endpoint' => Endpoint::get(
                     route('foreign-nationals.index')
                 )->toArray()
             ]
+        ];
+
+        if($employee->can('create', ForeignNational::class)){
+            $actions = [...$actions,
+                'create' => [
+                    'endpoint' => Endpoint::get(
+                        route('foreign-nationals.create')
+                    )->toArray()
+                ]
+            ];
+        }
+
+        if($employee->can('export', ForeignNational::class)){
+            $actions = [...$actions,
+                'export' => [
+                    'endpoint' => Endpoint::get(
+                        route('foreign-nationals.export-availabilty')
+                    )->toArray()
+                ]
+            ];
+        }
+
+        return Inertia::render('ForeignNationals/Index', [
+            'foreignNationals' => ForeignNationalIndexResource::collection($foreignNationals),
+            'filters' => $dto->toFilters(),
+            'actions' => $actions
         ]);
     }
 
@@ -81,7 +102,32 @@ class ForeignNationalController
             'findMatchesUrl' => route('foreign-nationals.matches', [], false),
             'addressesSuggestionsUrl' => config('dadata.enabled') 
                 ?   route('addresses.suggestions', [], false)
-                :   null
+                :   null,
+                
+            'actions' => [
+                'back' => [
+                    'endpoint' => Endpoint::get(url()->previous($indexUrl))
+                        ->toArray()
+                ],
+                'store' => [
+                    'endpoint' => Endpoint::post(route('foreign-nationals.store'))
+                        ->toArray()
+                ],
+                'findMatches' => [
+                    'endpoint' => Endpoint::get(route('foreign-nationals.matches'))
+                        ->toArray()
+                ],
+                'addressesSuggestions' => [
+                    'endpoint' => Endpoint::get(route('addresses.suggestions'))
+                        ->toArray()
+                ],
+                'countries' => [
+                    'endpoint' => Endpoint::get(Storage::disk('public')
+                        ->url('countries.json')
+                    )->toArray()
+                ]
+            ]
+            
         ]);
     }
 
@@ -117,8 +163,7 @@ class ForeignNationalController
     public function show(
         Request $request,
         ForeignNational $foreignNational,
-        ForeignNationalViewBuilder $builder,
-        //NecessaryDataFilledChecker $cheker
+        ForeignNationalViewBuilder $builder
     ): Response {
 
         $buildedForeignNational = $builder->build(
@@ -126,39 +171,40 @@ class ForeignNationalController
             $request->user()
         );
 
-        // $buildedForeignNational->loadExists(
-        //     NecessaryDataFilledChecker::relationsLoadExists()
-        // );
+        $actions = [];
+
+        $employee = $request->user();
+
+        if($employee->can('update', $foreignNational)){
+            $actions = [...$actions,
+                'edit' => [
+                    'endpoint' => Endpoint::get(
+                        route('foreign-nationals.edit', [
+                        'foreign_national' => $foreignNational,
+                    ])
+                    )->toArray()
+                ]
+            ];
+        }
+
+        if($employee->can('create', Enrollment::class)){
+            $actions = [...$actions,
+                'enroll' => [
+                    'endpoint' => Endpoint::post(
+                        route('enrollments.store')
+                    )->toArray()
+                ]
+            ];
+        }
 
         return Inertia::render('ForeignNationals/View', [
             'foreignNational' => new ForeignNationalViewResource($buildedForeignNational),
-            'editUrl' => $request->user()->can('update', $foreignNational)
-                ? route('foreign-nationals.edit', [
-                    'foreign_national' => $foreignNational,
-                ], false)
-                : null,
-
-            'enrollUrl' => $request->user()->can('create', Enrollment::class)
-                ? route('enrollments.store', [], false)
-                : null,
             'documentConstraints' => [
                 'mimes' => ForeignNationalDocument::allowedMimes(),
                 'maxSizeMb' => ForeignNationalDocument::MAX_SIZE_MB,
             ],
-            'actions' => [
-                'enroll' => new Endpoint(
-                    url:  route('enrollments.store'),
-                    method: HttpMethod::POST
-                )->toArray(),
-
-                'edit' => new Endpoint(
-                    url:  route('foreign-nationals.edit', [
-                        'foreign_national' => $foreignNational,
-                    ])
-                )->toArray(),
-            ],
-            'redirectUrl' => $request->input('redirectUrl'),
-            //'needFillData' => $cheker->check($buildedForeignNational)->toArray()
+            'actions' => $actions,
+            'redirectUrl' => $request->input('redirectUrl')
         ]);
     }
 
@@ -175,6 +221,24 @@ class ForeignNationalController
             'backUrl' => route('foreign-nationals.show', [
                 'foreign_national' => $foreignNational,
             ], false),
+
+            'actions' => [
+                'update' => [
+                    'endpoint' => Endpoint::put(route('foreign-nationals.update', [
+                        'foreign_national' => $foreignNational,
+                    ]))->toArray()
+                ],
+                'back' => [
+                    'endpoint' => Endpoint::get(route('foreign-nationals.show', [
+                        'foreign_national' => $foreignNational,
+                    ]))->toArray()
+                ],
+                'countries' => [
+                    'endpoint' => Endpoint::get(Storage::disk('public')
+                        ->url('countries.json')
+                    )->toArray()
+                ]
+            ]
         ]);
     }
 
@@ -184,7 +248,7 @@ class ForeignNationalController
         ForeignNationalUpdateRequest $request,
         ForeignNational $foreignNational,
         UpdateForeignNational $updateForeignNational
-    ): RedirectResponse {
+    ): JsonResponse {
         Gate::authorize('update', $foreignNational);
 
         $updateForeignNational->execute(
@@ -192,8 +256,10 @@ class ForeignNationalController
             $foreignNational
         );
 
-        return response()->redirectTo(route('foreign-nationals.show', [
-            'foreign_national' => $foreignNational,
-        ]));
+        return response()->json([
+            'redirectUrl' => route('foreign-nationals.show', [
+                'foreign_national' => $foreignNational,
+            ])
+        ]);
     }
 }

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('street')->nullable()->after('city');
             $table->string('house')->nullable()->after('city');
             $table->string('building')->nullable()->after('house');
+            $table->string('building_type')->nullable()->after('building');
             $table->string('floor')->nullable()->after('building');
             $table->string('room')->nullable()->after('floor');
             $table->string('room_type')->nullable()->after('room');

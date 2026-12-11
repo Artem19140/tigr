@@ -43,19 +43,28 @@ class MinistryEducationReportGenerator
         Carbon $dateTo
     ): void {
         Attempt::query()
-            ->select(['id', 'foreign_national_id', 'exam_id', 'is_passed', 'annulled_at'])
+            ->select([
+                'id', 
+                'foreign_national_id', 
+                'exam_id', 
+                'is_passed', 
+                'annulled_at'
+            ])
+            
             ->whereBetween('created_at', [
                 $dateFrom,
                 $dateTo,
             ])
+
             ->with(['foreignNational', 'exam.type'])
+
             ->chunkById(200, function ($attempts) {
                 foreach ($attempts as $attempt) {
                     $foreignNational = $attempt->foreignNational;
                     $exam = $attempt->exam;
                     $this->csvWriter->writeRow([
                         ($foreignNational->passport_series ?? '').($foreignNational->passport_number ?? ''),
-                        $exam->begin_time->format('d.m.Y'),
+                        $exam->begin_time->copy()->format('d.m.Y'),
                         $attempt->isPassed() ? 'Сдал' : 'Не сдал',
                         $exam->certificateName(),
                     ]);

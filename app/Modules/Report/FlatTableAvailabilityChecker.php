@@ -4,24 +4,23 @@ namespace App\Modules\Report;
 
 use App\Enums\BusinessCode;
 use App\Exceptions\BusinessException;
+use App\Http\Controllers\Web\Report\FlatTableDto;
 use App\Models\Attempt;
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 
-class EnsureFlatTableAvailable
+class FlatTableAvailabilityChecker
 {
     public function execute(
-        Carbon $dateFrom,
-        Carbon $dateTo,
-        int $examTypeId
+       FlatTableDto $dto
     ): void {
         $period = $this->getPeriod(
-            $dateFrom,
-            $dateTo
+            $dto->getDateFrom(),
+            $dto->getDateTo()
         );
 
-        if ($this->hasNoDataFor($period, $examTypeId)) {
+        if ($this->hasNoDataFor($period, $dto->getExamTypeId())) {
             throw new BusinessException(
                 BusinessCode::NoData
             );
@@ -32,7 +31,7 @@ class EnsureFlatTableAvailable
         Carbon $dateFrom,
         Carbon $dateTo
     ): array {
-        $timeZone = TimezoneProvider::provide();
+        $timeZone = CenterTimezoneResolver::resolve();
 
         $begin = $dateFrom->copy()->setTimezone(
             $timeZone

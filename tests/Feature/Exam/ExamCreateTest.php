@@ -6,7 +6,7 @@ use App\Models\Address;
 use App\Models\Employee;
 use App\Models\ExamType;
 use App\Modules\Shared\ExamSettings;
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 use Database\Seeders\RolesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -64,12 +64,12 @@ class ExamCreateTest extends TestCase
 
         return array_merge([
             'date' => Carbon::now()->setTimezone(
-                TimezoneProvider::provide()
+                CenterTimezoneResolver::resolve()
             )
                 ->addMinutes($minTimeBeforeCreating)
                 ->format('Y-m-d'),
             'time' => Carbon::now()->setTimezone(
-                TimezoneProvider::provide()
+                CenterTimezoneResolver::resolve()
             )
                 ->addMinutes($minTimeBeforeCreating)
                 ->addMinute()

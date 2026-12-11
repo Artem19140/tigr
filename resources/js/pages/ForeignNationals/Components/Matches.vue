@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { debounce } from '@/helpers/debounce';
+import { Endpoint } from '@/interfaces/Interfaces';
 import { router, useHttp } from '@inertiajs/vue3';
 import { mdiAccountOutline, mdiAccountSearchOutline, mdiChevronDown, mdiChevronRight } from '@mdi/js';
 import { computed, ref, watch } from 'vue';
@@ -12,7 +13,9 @@ const props = defineProps<{
         passportNumber:string | undefined
         passportSeries:string | undefined
     },
-    findMatchesUrl: string
+    findMatches: {
+        endpoint: Endpoint
+    }
 }>()
 
 interface Match{
@@ -71,10 +74,12 @@ const matchRequest = () => {
     matchApi.passportSeries = props.form.passportSeries
     matchApi.passportNumber = props.form.passportNumber
     
-    matchApi.get(props.findMatchesUrl, {
-        onSuccess(response, httpResponse) {
-            matches.value = response.matches
-        },
+    matchApi.submit(
+        props.findMatches.endpoint.method,
+        props.findMatches.endpoint.url, {
+            onSuccess(response, httpResponse) {
+                matches.value = response.matches
+            },
     })
 }
 </script>

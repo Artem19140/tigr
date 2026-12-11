@@ -46,4 +46,12 @@ class ForeignNationalPolicy
             Permission::ForeignNationalsFindMatches
         );
     }
+
+    public function export(Employee $employee): bool 
+    {
+        return $employee->hasPermission(
+            Permission::ForeignNationalsExport
+        );
+    }
+    
 }

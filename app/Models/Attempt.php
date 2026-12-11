@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 use Database\Factories\AttemptFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -205,7 +205,7 @@ class Attempt extends Model
 
     public function timeZone(): string
     {
-        return TimezoneProvider::provide();
+        return CenterTimezoneResolver::resolve();
     }
 
     protected function startedAtLocal(): Attribute

@@ -10,7 +10,7 @@ class MainMenuNavigation
 {
     public function __construct(
         protected ReportNavigation $reportNavigation,
-        protected CenterManageNavigation $centerManageNavigation,
+        protected CenterManagementNavigation $centerManagementNavigation,
         protected PlatformManagingNavigation $platformManagingNavigation
     ) {}
 
@@ -41,7 +41,7 @@ class MainMenuNavigation
             'center' => [
                 'url' => null,
                 'can' => $employee->can('center-manage'),
-                'submenu' => $this->centerManageNavigation->resolve($employee),
+                'submenu' => $this->centerManagementNavigation->resolve($employee),
             ],
 
             'examTypes' => [

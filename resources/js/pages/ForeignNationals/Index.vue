@@ -6,6 +6,7 @@ import { Head, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import TableFilters from './Components/TableFilters.vue';
 import AppPaginator from '@/components/UI/AppPaginator/AppPaginator.vue';
+import ExportModal from './Components/ExportModal.vue';
 
 defineOptions({
   layout: [EmployeeLayout]
@@ -14,8 +15,15 @@ defineOptions({
 const props = defineProps<{
 	foreignNationals: Paginated<ForeignNationalIndex>,
 	actions: {
-		create: Endpoint | null,
-		index: Endpoint
+		create: {
+            endpoint: Endpoint
+        } | undefined, 
+		index: {
+            endpoint: Endpoint
+        },
+        export: {
+            endpoint: Endpoint
+        } | undefined
 	},
     filters: ForeignNationalFilters
 }>()
@@ -27,6 +35,8 @@ const headers = [
 ]
 
 const loading = ref<boolean>(false)
+
+const exportIsOpen = ref<boolean>(false)
 </script>
 
 
@@ -42,18 +52,26 @@ const loading = ref<boolean>(false)
 
                 <TableFilters
                     :filters="filters"
-                    :url="actions.index.url"
+                    :url="actions.index.endpoint.url"
                     v-model:loading="loading"
                 />
 
                 <v-spacer />
 
                 <v-btn
+                    variant="outlined"
+                    color="secondary"
+                    class="mr-2"
+                    v-if="actions.export"
+                    @click="exportIsOpen = true"
+                >Экспорт</v-btn>
+
+                <v-btn
                     v-if="actions.create"
                     color="create"
                     variant="flat"
-                    @click="router.visit(actions.create?.url, {
-                        method: actions.create?.method,
+                    @click="router.visit(actions.create.endpoint.url, {
+                        method: actions.create.endpoint.method,
                         replace: true
                     })"
                 >
@@ -85,4 +103,10 @@ const loading = ref<boolean>(false)
             </v-card>
         </div>
     </v-container>
+
+    <ExportModal
+        v-model="exportIsOpen"
+        v-if="actions.export"
+        :export-action="actions.export"
+    />
 </template>

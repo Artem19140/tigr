@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Enums\EmployeeRole;
 use App\Modules\Shared\ExamSettings;
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -186,7 +186,7 @@ class Exam extends Model
 
     public function timeZone(): string
     {
-        return TimezoneProvider::provide();
+        return CenterTimezoneResolver::resolve();
 
     }
 

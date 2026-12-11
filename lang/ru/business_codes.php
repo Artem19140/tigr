@@ -55,5 +55,9 @@ return [
 
     'memorandum' => [
         BusinessCode::EnrollmentsNotExists->value => 'На выбранную дату нет ни одной записи'
+    ],
+
+    'foreign-national-export' => [
+        BusinessCode::NoData->value => 'Нет данных для экспорта граждан'
     ]
 ];

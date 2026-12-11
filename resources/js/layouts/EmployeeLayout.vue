@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { router, usePage } from '@inertiajs/vue3'
@@ -27,7 +26,10 @@ import ThemeSwitcher from './ThemeSwitcher.vue'
 import ServerTime from './ServerTime.vue'
 
 const page = usePage<any>()
-const { mobile } = useDisplay()
+
+const { width, xs, mdAndUp } = useDisplay()
+
+const mobile = computed(() => width.value < 1280)
 
 const navigation = computed(
     () => page.props?.auth?.navigation
@@ -43,11 +45,11 @@ const employeeName = computed(
         .join(' ')
 )
 
-const drawer = ref(false)
-const rail = ref(true)
-
 const activeItem = ref<string[]>([page.url ?? ''])
 const opened = ref<string[]>([])
+
+const drawer = ref(false)
+const rail = ref(true)
 
 watch(
     mobile,
@@ -106,7 +108,6 @@ const profileProps = {
 
 type MenuKey = keyof typeof menuProps
 type ProfileKey = keyof typeof profileProps
-const { xs, smAndDown, mdAndUp } = useDisplay()
 </script>
 
 
@@ -120,7 +121,7 @@ const { xs, smAndDown, mdAndUp } = useDisplay()
             class="border-b px-2 px-sm-4"
         >
             <v-app-bar-nav-icon
-                v-if="smAndDown"
+                v-if="mobile"
                 :icon="drawer ? mdiMenuOpen : mdiMenu"
                 aria-label="Открыть меню"
                 @click="drawer = !drawer"
@@ -238,6 +239,7 @@ const { xs, smAndDown, mdAndUp } = useDisplay()
             :rail="!mobile && rail"
             :expand-on-hover="!mobile && rail"
             :scrim="mobile"
+            :width="280"
         >
             <div class="d-flex flex-column h-100">
 

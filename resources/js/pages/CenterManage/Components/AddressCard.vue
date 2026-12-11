@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import BaseThreeDotDropdown from '@/components/BaseComponents/BaseThreeDotDropdown/BaseThreeDotDropdown.vue';
 import { useConfirmationOptionsDialog } from '@/composables/useConfirmationOptionsDialog';
 import { AddressIndex } from '@/interfaces/Address';
 import { router, useForm } from '@inertiajs/vue3';
-import { mdiDelete, mdiPencil } from '@mdi/js'
 
 const props = defineProps<{
     address:AddressIndex
@@ -12,10 +12,26 @@ const form = useForm()
 
 const deleteAddress = async () => {
     const {open} = useConfirmationOptionsDialog() 
-    const ok = await open(`Деактивировать адрес ${props.address.address} ?`)
+    const ok = await open('Деактивировать адрес?')
     if(!ok) return
 
-    form.delete(props.address.destroyUrl)
+    if(! props.address.actions.destroy) return 
+
+    form.submit(
+        props.address.actions.destroy.endpoint.method, 
+        props.address.actions.destroy.endpoint.url
+    )
+}
+
+const executeAction = (key: string, action: any) => {
+    if(key === 'destroy'){
+        deleteAddress()
+        return 
+    }
+
+    router.visit(action.endpoint.url, {
+        method: action.endpoint.method
+    })
 }
 </script>
 
@@ -26,7 +42,7 @@ const deleteAddress = async () => {
             <div class="d-flex align-start justify-space-between ga-4">
                 <div class="flex-grow-1" style="min-width: 0;">
                     <div class="text-title-medium text-high-emphasis text-truncate">
-                        {{ address.address }}
+                        {{ address.fullName }}
                     </div>
 
                     <div class="mt-1 text-body-small text-medium-emphasis">
@@ -49,8 +65,18 @@ const deleteAddress = async () => {
                 </div>
 
                 <div class="d-flex align-center ga-1 flex-shrink-0">
-                    <v-tooltip
-                        v-if="address.editUrl"
+                    <base-three-dot-dropdown>
+                        <v-list-item
+                            v-for="(action, key, index) in address.actions"
+                            :key="key"
+                            @click="() => executeAction(key, action)"
+                        >
+                            {{ action?.label }}
+                        </v-list-item>
+                    </base-three-dot-dropdown>
+
+                    <!-- <v-tooltip
+                        v-if="address.actions.edit"
                         text="Редактировать"
                         location="top"
                     >
@@ -62,7 +88,9 @@ const deleteAddress = async () => {
                                 density="comfortable"
                                 color="secondary"
                                 :disabled="form.processing || !address.isActive"
-                                @click="router.visit(address.editUrl)"
+                                @click="router.visit(address.actions.edit.endpoint.url, {
+                                    method: address.actions.edit.endpoint.method
+                                })"
                             />
                         </template>
                     </v-tooltip>
@@ -84,7 +112,7 @@ const deleteAddress = async () => {
                                 @click="deleteAddress"
                             />
                         </template>
-                    </v-tooltip>
+                    </v-tooltip> -->
                 </div>
             </div>
         </v-card-text>

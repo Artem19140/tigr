@@ -6,11 +6,17 @@ import { useHttp } from '@inertiajs/vue3';
 import { useValidationRules } from '@/composables/useValidationRules.js';
 import { mdiRefresh } from '@mdi/js';
 import { debounce } from 'vuetify/lib/util/helpers.mjs';
+import { Country, Endpoint } from '@/interfaces/Interfaces';
 
 const props = defineProps<{
     errors:any,
     loading:boolean,
-    addressesSuggestionsUrl?:string | null
+    addressesSuggestions?: {
+        endpoint: Endpoint
+    },
+    countries: {
+        endpoint: Endpoint
+    }
 }>()
 
 const form = defineModel<ForeignNationalEditForm| ForeignNationalCreate>('form',{
@@ -33,16 +39,15 @@ onMounted(() => {
 })
 
 const loadCountries = () => {
-    countriesApi.get('/storage/countries.json', {
-        onSuccess(response, httpResponse) {
-            countries.value = response
-        },
+    if(! props.countries) return 
+    
+    countriesApi.submit(
+        props.countries.endpoint.method,
+        props.countries.endpoint.url, {
+            onSuccess(response, httpResponse) {
+                countries.value = response
+            },
     })
-}
-
-interface Country{
-    text: string,
-    value: string
 }
 
 const rules = useValidationRules()
@@ -58,7 +63,7 @@ watch(() => form.value.addressReg, () => {
 })
 
 const search = () => {
-    if (!props.addressesSuggestionsUrl) return
+    if (!props.addressesSuggestions) return
 
     if (!form.value.addressReg) {
         suggestions.value = []
@@ -73,10 +78,12 @@ const search = () => {
     addressesSuggestionsApi.cancel()
     addressesSuggestionsApi.suggestion = form.value.addressReg
 
-    addressesSuggestionsApi.get(props.addressesSuggestionsUrl, {
-        onSuccess(response) {
-            suggestions.value = response.suggestions
-        },
+    addressesSuggestionsApi.submit(
+        props.addressesSuggestions.endpoint.method,
+        props.addressesSuggestions.endpoint.url, {
+            onSuccess(response) {
+                suggestions.value = response.suggestions
+            },
     })
 }
 

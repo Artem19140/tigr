@@ -7,8 +7,8 @@ use Carbon\Carbon;
 class MinistryEducationDto
 {
     public function __construct(
-        Carbon $dateFrom,
-        Carbon $dateTo,
-        bool $lastWeek
+        public Carbon $dateFrom,
+        public Carbon $dateTo,
+        public bool $lastWeek
     ) {}
 }

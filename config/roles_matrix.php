@@ -51,6 +51,7 @@ return [
     EmployeeRole::Director->value => [
         Permission::ForeignNationalsViewAny->value,
         Permission::ForeignNationalsView->value,
+        Permission::ForeignNationalsExport->value,
 
         Permission::AddressesViewAny->value,
         Permission::AddressesCreate->value,

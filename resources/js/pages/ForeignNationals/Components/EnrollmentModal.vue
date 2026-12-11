@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import {  ref } from 'vue';
 import ExamEnrollment from '@components/Exam/ExamEnrollment.vue';
-import {  RedirectUrl } from '@interfaces/Interfaces';
+import {  Endpoint, RedirectUrl } from '@interfaces/Interfaces';
 import { router, useHttp } from '@inertiajs/vue3';
 import { useConfirm } from '@composables/useConfirm';
 import { useFileViewer } from '@/composables/useFileViewer';
 
 const props = defineProps<{
     foreignNationalId: number,
-    enrollUrl: string
+    enroll: {
+        endpoint: Endpoint 
+    } | undefined
 }>()
 
 const isOpen = defineModel<boolean>()
@@ -16,7 +18,11 @@ const isOpen = defineModel<boolean>()
 const fileViewer = useFileViewer()
 
 const enroll = async () => {
-    http.post(props.enrollUrl,{
+    if(! props.enroll) return 
+
+    http.submit(
+        props.enroll.endpoint.method, 
+        props.enroll.endpoint.url,{
         onSuccess: (response) => {
             if(response.redirectUrl){
                 isOpen.value = false

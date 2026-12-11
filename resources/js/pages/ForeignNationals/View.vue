@@ -15,17 +15,21 @@ const props = defineProps<{
 	foreignNational:{
 		data: ForeignNationalView
 	},
-    editUrl: string,
-    enrollUrl: string,
     documentConstraints: {
         mimes: Array<string>,
         maxSizeMb: number
     },
     redirectUrl: string | undefined,
     actions: {
-        enroll: Endpoint,
-        edit: Endpoint,
-        redirect: Endpoint | null
+        enroll: {
+            endpoint: Endpoint
+        } | undefined,
+        edit: {
+            endpoint: Endpoint
+        } | undefined,
+        redirect: {
+            endpoint: Endpoint
+        } | undefined
     }
     // needFillData: {
     //     needFill: boolean,
@@ -121,15 +125,18 @@ onMounted(() => {
                     <v-col cols="12" sm="auto">
                         <div class="d-flex align-center justify-end ga-2">
                             <v-btn
-                                v-if="editUrl"
+                                v-if="actions.edit"
                                 variant="text"
-                                @click="router.visit(editUrl, { replace: true })"
+                                @click="router.visit(actions.edit.endpoint.url, { 
+                                    method:actions.edit.endpoint.method,
+                                    replace: true 
+                                })"
                             >
                                 Редактировать
                             </v-btn>
 
                             <v-btn
-                                v-if="enrollUrl"
+                                v-if="actions.enroll"
                                 color="primary"
                                 @click="isOpen = true"
                             >
@@ -197,6 +204,7 @@ onMounted(() => {
     <EnrollmentModal
         v-model="isOpen"
         :foreign-national-id="foreignNational.data.id"
-        :enrollUrl="enrollUrl"
+        v-if="actions.enroll"
+        :enroll="actions.enroll"
     />
 </template>

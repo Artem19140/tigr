@@ -4,7 +4,7 @@ namespace App\Http\Requests\Exam;
 
 use App\Http\Dto\ExamDto;
 use App\Modules\Shared\ExamSettings;
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -92,7 +92,7 @@ class ExamPostRequest extends FormRequest
             Carbon::createFromFormat(
                 'Y-m-d H:i', 
                 $this->input('date').' '.$this->input('time'), 
-                TimezoneProvider::provide()
+                CenterTimezoneResolver::resolve()
             )->utc(),
             \intval($this->input('addressId')),
             \intval($this->input('examTypeId')),

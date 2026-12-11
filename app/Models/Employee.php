@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Enums\EmployeeRole;
 use App\Enums\Permission;
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Database\Factories\EmployeeFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -116,7 +116,7 @@ class Employee extends Authenticatable
     protected function timeZone(): Attribute
     {
         return Attribute::get(function () {
-            return TimezoneProvider::provide();
+            return CenterTimezoneResolver::resolve();
         });
     }
 

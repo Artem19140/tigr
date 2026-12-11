@@ -5,10 +5,11 @@ namespace App\Modules\Report;
 use App\Enums\ReportType;
 use App\Enums\TaskType;
 use App\Events\ReportGenerated;
+use App\Http\Controllers\Web\Report\FlatTableDto;
 use App\Models\Attempt;
 use App\Models\AttemptAnswer;
 use App\Support\CsvWriter;
-use App\Support\TimezoneProvider;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 
 class FlatTableGenerator
@@ -18,21 +19,19 @@ class FlatTableGenerator
     ) {}
 
     public function execute(
-        Carbon $dateFrom,
-        Carbon $dateTo,
-        int $examTypeId
-    ) {
+        FlatTableDto $dto
+    ): void {
         $this->csvWriter->setHeaders($this->headers());
         $strNumber = 1;
         $attemptsCount = 0;
         $period = $this->getPeriod(
-            $dateFrom,
-            $dateTo
+            $dto->getDateFrom(),
+            $dto->getDateTo()
         );
 
         Attempt::query()
             ->whereHas('exam.type', 
-                fn($q) => $q->where('id', $examTypeId)
+                fn($q) => $q->where('id', $dto->getExamTypeId())
             )
             
             ->with([
@@ -87,8 +86,8 @@ class FlatTableGenerator
 
         event(new ReportGenerated(ReportType::FlatTable, [
             'period' => [
-                'from' => $dateFrom->copy()->format('d.m.Y'),
-                'to' => $dateTo->copy()->format('d.m.Y'),
+                'from' => $dto->getDateFrom()->copy()->format('d.m.Y'),
+                'to' => $dto->getDateTo()->copy()->format('d.m.Y'),
             ],
             'rows' => $strNumber,
             'attempts' => $attemptsCount 
@@ -115,7 +114,7 @@ class FlatTableGenerator
         Carbon $dateFrom,
         Carbon $dateTo
     ): array {
-        $timeZone = TimezoneProvider::provide();
+        $timeZone = CenterTimezoneResolver::resolve();
 
         return [
             $dateFrom->copy()->setTimezone($timeZone)->startOfDay()->utc(),
@@ -126,7 +125,7 @@ class FlatTableGenerator
     protected function resolveAnswer(
         TaskType $type,
         AttemptAnswer $answer
-    ): mixed{
+    ): mixed {
         return match($type){
             TaskType::SingleChoice => $answer->answer['order'] ?? '',
             TaskType::SingleInput => $answer->answer,

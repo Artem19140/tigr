@@ -26,6 +26,7 @@ class Address extends Model
         'street',
         'house',
         'building',
+        'building_type',
         'floor',
         'room',
         'room_type',
@@ -49,15 +50,16 @@ class Address extends Model
         return $this->hasMany(Exam::class, 'address_id');
     }
 
-    public function fullName():string
+    public function fullName(): string
     {
-        return 
-            "$this->region,
-            г. $this->city,
-            ул. $this->street,
-            д. $this->house,
-            ,
-
-            ";
+        return implode(', ', array_filter([
+            $this->region,
+            $this->city ? "г. {$this->city}" : null,
+            $this->street ? "ул. {$this->street}" : null,
+            $this->house ? "д. {$this->house}" : null,
+            $this->building ? "{$this->building} {$this->building}" : null, //{$this->building_type}
+            $this->floor ? "эт. {$this->floor}" : null,
+            $this->room ? "{$this->room_type} {$this->room}" : null,
+        ]));
     }
 }
