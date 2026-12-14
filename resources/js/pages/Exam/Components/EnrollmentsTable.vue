@@ -22,15 +22,18 @@ const headers = [
 const search = ref('')
 </script>
 
+
 <template>
-    <div class="flex align-center justify-space-between p-4">
+    <div class="d-flex align-center justify-space-between ga-4 pa-4">
         <span
+            class="text-body-medium"
             :class="(exam.enrollments?.length ?? 0) >= exam?.capacity
-            ? 'text-red-500 px-2 py-1'
-            : ''"
+                ? 'text-error font-weight-medium'
+                : 'text-medium-emphasis'"
         >
             {{ `${exam.enrollments?.length} / ${exam?.capacity}` }}
         </span>
+
         <v-text-field
             v-model="search"
             density="compact"
@@ -54,16 +57,8 @@ const search = ref('')
         hide-default-footer
     >
         <template #item.hasPayment="{ item }">
-            <v-progress-circular
-                v-if="item.isLoading"
-                indeterminate
-                size="16"
-                width="2"
-                color="primary"
-            />
-
             <v-icon
-                v-else-if="item.hasPayment"
+                v-if="item.hasPayment"
                 :icon="mdiCheckCircle"
                 size="18"
                 color="success"
@@ -89,9 +84,7 @@ const search = ref('')
             />
         </template>
 
-        <template 
-            #item.actions="{ item }" 
-        >
+        <template #item.actions="{ item }">
             <EnrollmentDropDown
                 :enrollment="item"
             />

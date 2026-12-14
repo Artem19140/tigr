@@ -68,7 +68,9 @@ class Enrollment extends Model
 
     public function attempt(): HasOne
     {
-        return $this->hasOne(Attempt::class, 'enrollment_id')->latest();
+        return $this->hasOne(Attempt::class, 'enrollment_id')
+            ->latest()
+            ->chaperone();
     }
 
     public function examCode(): HasOne
@@ -103,10 +105,6 @@ class Enrollment extends Model
         $this->examCode->makeUsed();
     }
 
-    // public function examCode(): string | null
-    // {
-    //     return $this->exam_code;
-    // }
 
     public function amountInWords(): string
     {

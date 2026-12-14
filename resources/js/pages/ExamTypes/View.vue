@@ -16,7 +16,7 @@ interface Task {
     id: number
     order: number
     postscriptum: string | null
-    description: string | null,
+    description: string | null
     showUrl: string
 }
 
@@ -46,182 +46,216 @@ const props = defineProps<{
         data: ExamType
     }
 }>()
-
 </script>
 
 <template>
-    <v-container class="py-8">
-        <div class="mx-auto max-w-4xl space-y-6">
-
-            <header class="mb-8">
-                <h1 class="text-2xl font-semibold tracking-tight text-high-emphasis">
+    <v-container class="py-6 py-sm-8">
+        <div class="mx-auto" style="max-width: 56rem;">
+            <header class="mb-6">
+                <h1 class="text-headline-medium">
                     {{ props.type.data.name }}
                 </h1>
 
-                <p class="mt-1 text-sm text-medium-emphasis">
+                <p class="mt-1 text-body-small text-medium-emphasis">
                     Учебные блоки и задания
                 </p>
             </header>
 
-
-            <v-card
-                v-for="block in props.type.data.blocks"
-                :key="block.id"
-            >
-
-                <div class="flex items-start gap-4 px-5 py-5 sm:px-6">
-                    <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gray-100"
-                    >
-                        <v-icon
-                            :icon="mdiFolderOutline"
-                            size="21"
-                            color="grey-darken-2"
-                        />
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-                        <h2 class="break-words text-base font-semibold text-high-emphasis">
-                            {{ block.name }}
-                        </h2>
-
-                        <p class="mt-1 text-sm text-medium-emphasis">
-                            Минимальная оценка:
-                            <span class="font-medium text-medium-emphasis">
-                                {{ block.minMark }} баллов
-                            </span>
-                        </p>
-                    </div>
-                </div>
-
-                <v-divider />
-
-                <div class="space-y-5 bg-gray-50/60 px-5 py-5 sm:px-6">
-                    <template v-if="block.subblocks.length">
-                        <section
-                            v-for="subblock in block.subblocks"
-                            :key="subblock.id"
-                            class="relative pl-5"
+            <div class="d-flex flex-column ga-5">
+                <v-card
+                    v-for="block in props.type.data.blocks"
+                    :key="block.id"
+                >
+                    <div class="d-flex align-start ga-4 pa-4 pa-sm-5">
+                        <v-avatar
+                            color="primary"
+                            variant="tonal"
+                            size="40"
+                            rounded="lg"
                         >
-
-                            <div
-                                class="absolute bottom-3 left-0 top-3 w-px bg-gray-200"
+                            <v-icon
+                                :icon="mdiFolderOutline"
+                                size="21"
                             />
+                        </v-avatar>
 
-                            <div class="relative">
+                        <div class="flex-1-1-0" style="min-width: 0;">
+                            <h2 class="text-title-medium">
+                                {{ block.name }}
+                            </h2>
 
-                                <div
-                                    class="absolute -left-5 top-4 h-px w-3 bg-gray-200"
-                                />
+                            <p class="mt-1 text-body-small text-medium-emphasis">
+                                Минимальная оценка:
+                                <span class="font-weight-medium">
+                                    {{ block.minMark }} баллов
+                                </span>
+                            </p>
+                        </div>
+                    </div>
 
-                                <div class="flex items-start gap-3">
-                                    <div
-                                        class="flex size-8 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white"
-                                    >
-                                        <v-icon
-                                            :icon="mdiFolderOutline"
-                                            size="17"
-                                            color="grey-darken-1"
-                                        />
-                                    </div>
+                    <v-divider />
 
-                                    <div class="min-w-0 flex-1 py-1">
-                                        <h3 class="break-words text-sm font-semibold text-gray-800">
-                                            {{ subblock.name }}
-                                        </h3>
-
-                                        <p
-                                            v-if="subblock.minMark !== null"
-                                            class="mt-1 text-xs text-medium-emphasis"
-                                        >
-                                            Минимальная оценка:
-                                            {{ subblock.minMark }} баллов
-                                        </p>
-                                    </div>
-
-                                    <span
-                                        class="shrink-0 rounded-md bg-white px-2 py-1 text-xs text-medium-emphasis ring-1 ring-gray-200"
-                                    >
-                                        {{ subblock.tasks.length }}
-                                    </span>
-                                </div>
-
-                                <div
-                                    v-if="subblock.tasks.length"
-                                    class="ml-4 mt-3 space-y-1 border-l border-gray-200 pl-4"
+                    <div class="pa-4 pa-sm-5">
+                        <template v-if="block.subblocks.length">
+                            <div class="d-flex flex-column ga-5">
+                                <section
+                                    v-for="subblock in block.subblocks"
+                                    :key="subblock.id"
+                                    class="position-relative pl-5"
                                 >
-                                    <Link
-                                        v-for="task in subblock.tasks"
-                                        :key="task.id"
-                                        :href="task.showUrl"
-                                        class="group flex items-center gap-3 rounded-lg px-3 py-3 transition-colors hover:bg-white hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
-                                    >
-                                        <v-icon
-                                            :icon="mdiFileDocumentOutline"
-                                            size="18"
-                                            color="grey"
-                                            class="shrink-0"
-                                        />
+                                    <div
+                                        class="position-absolute"
+                                        style="
+                                            left: 0;
+                                            top: 12px;
+                                            bottom: 12px;
+                                            width: 1px;
+                                            background: rgba(var(--v-border-color), var(--v-border-opacity));
+                                        "
+                                    />
 
-                                        <div class="min-w-0 flex-1">
-                                            <p class="text-sm font-medium text-medium-emphasis transition-colors group-hover:text-high-emphasis">
-                                                Задание {{ task.order }}
-                                            </p>
+                                    <div
+                                        class="position-absolute"
+                                        style="
+                                            left: 0;
+                                            top: 28px;
+                                            width: 12px;
+                                            height: 1px;
+                                            background: rgba(var(--v-border-color), var(--v-border-opacity));
+                                        "
+                                    />
+
+                                    <div class="d-flex align-start ga-3">
+                                        <v-avatar
+                                            color="secondary"
+                                            variant="tonal"
+                                            size="32"
+                                            rounded="lg"
+                                        >
+                                            <v-icon
+                                                :icon="mdiFolderOutline"
+                                                size="17"
+                                            />
+                                        </v-avatar>
+
+                                        <div
+                                            class="flex-1-1-0 py-1"
+                                            style="min-width: 0;"
+                                        >
+                                            <h3 class="text-title-small">
+                                                {{ subblock.name }}
+                                            </h3>
 
                                             <p
-                                                v-if="task.description || task.postscriptum"
-                                                class="mt-1 line-clamp-2 text-xs leading-relaxed text-medium-emphasis"
+                                                v-if="subblock.minMark !== null"
+                                                class="mt-1 text-body-small text-medium-emphasis"
                                             >
-                                                {{ task.description || task.postscriptum }}
+                                                Минимальная оценка:
+                                                {{ subblock.minMark }} баллов
                                             </p>
                                         </div>
 
-                                        <v-icon
-                                            :icon="mdiChevronRight"
-                                            size="18"
-                                            color="grey"
-                                            class="shrink-0 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
-                                        />
-                                    </Link>
-                                </div>
+                                        <v-chip
+                                            size="small"
+                                            color="secondary"
+                                            variant="tonal"
+                                        >
+                                            {{ subblock.tasks.length }}
+                                        </v-chip>
+                                    </div>
 
-                                <p
-                                    v-else
-                                    class="ml-4 mt-3 border-l border-gray-200 py-2 pl-4 text-xs text-gray-400"
-                                >
-                                    Заданий пока нет
-                                </p>
+                                    <div
+                                        v-if="subblock.tasks.length"
+                                        class="ml-4 mt-3"
+                                    >
+                                        <div class="d-flex flex-column">
+                                            <Link
+                                                v-for="task in subblock.tasks"
+                                                :key="task.id"
+                                                :href="task.showUrl"
+                                                class="d-flex align-center ga-3 rounded-lg px-3 py-3 text-decoration-none"
+                                                style="color: inherit;"
+                                            >
+                                                <v-icon
+                                                    :icon="mdiFileDocumentOutline"
+                                                    size="18"
+                                                    color="medium-emphasis"
+                                                    class="flex-shrink-0"
+                                                />
+
+                                                <div
+                                                    class="flex-1-1-0"
+                                                    style="min-width: 0;"
+                                                >
+                                                    <p class="text-body-medium font-weight-medium">
+                                                        Задание {{ task.order }}
+                                                    </p>
+
+                                                    <p
+                                                        v-if="task.description || task.postscriptum"
+                                                        class="mt-1 text-body-small text-medium-emphasis"
+                                                        style="
+                                                            display: -webkit-box;
+                                                            -webkit-line-clamp: 2;
+                                                            -webkit-box-orient: vertical;
+                                                            overflow: hidden;
+                                                        "
+                                                    >
+                                                        {{ task.description || task.postscriptum }}
+                                                    </p>
+                                                </div>
+
+                                                <v-icon
+                                                    :icon="mdiChevronRight"
+                                                    size="18"
+                                                    color="medium-emphasis"
+                                                    class="flex-shrink-0"
+                                                />
+                                            </Link>
+                                        </div>
+                                    </div>
+
+                                    <p
+                                        v-else
+                                        class="ml-4 mt-3 py-2 pl-4 text-body-small text-medium-emphasis"
+                                    >
+                                        Заданий пока нет
+                                    </p>
+                                </section>
                             </div>
-                        </section>
-                    </template>
+                        </template>
 
-                    <p
-                        v-else
-                        class="py-3 text-center text-sm text-gray-400"
-                    >
-                        В этом блоке пока нет подблоков
-                    </p>
-                </div>
-            </v-card>
-
-            <div
-                v-if="!props.type.data.blocks.length"
-                class="rounded-xl border border-dashed border-gray-300 px-6 py-12 text-center"
-            >
-                <v-icon
-                    :icon="mdiFolderOutline"
-                    size="32"
-                    color="grey-lighten-1"
-                />
-
-                <p class="mt-3 text-sm font-medium text-medium-emphasis">
-                    Блоков пока нет
-                </p>
-
-                <p class="mt-1 text-sm text-medium-emphasis">
-                    Учебные материалы появятся здесь позже
-                </p>
+                        <p
+                            v-else
+                            class="py-3 text-center text-body-small text-medium-emphasis"
+                        >
+                            В этом блоке пока нет подблоков
+                        </p>
+                    </div>
+                </v-card>
             </div>
+
+            <v-card
+                v-if="!props.type.data.blocks.length"
+                variant="outlined"
+                class="mt-5"
+            >
+                <v-card-text class="pa-6 text-center">
+                    <v-icon
+                        :icon="mdiFolderOutline"
+                        size="32"
+                        color="medium-emphasis"
+                    />
+
+                    <p class="mt-3 text-body-medium font-weight-medium">
+                        Блоков пока нет
+                    </p>
+
+                    <p class="mt-1 text-body-small text-medium-emphasis">
+                        Учебные материалы появятся здесь позже
+                    </p>
+                </v-card-text>
+            </v-card>
         </div>
     </v-container>
 </template>

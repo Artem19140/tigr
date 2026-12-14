@@ -19,110 +19,110 @@ const confirm = useForm()
 const reject = useForm()
 </script>
 
+
 <template>
     <Head title="Подтверждение" />
+
     <v-container>
-        <div class="mx-auto w-full max-w-xl">
+        <div class="mx-auto" style="max-width: 36rem;">
             <v-card>
-                <v-card-text>
-                    <div class="mb-8 text-center">
-                        <div
-                            class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600"
+                <v-card-text class="pa-6 pa-sm-8">
+                    <div class="d-flex flex-column align-center text-center mb-8">
+                        <v-avatar
+                            color="primary"
+                            variant="tonal"
+                            size="72"
+                            class="mb-5"
                         >
-                            <v-icon 
+                            <v-icon
                                 :icon="mdiAccountCheckOutline"
                                 size="36"
                             />
-                        </div>
+                        </v-avatar>
 
-                        <h1
-                            class="text-2xl font-bold tracking-tight text-high-emphasis sm:text-3xl"
-                        >
+                        <h1 class="text-headline-medium text-high-emphasis">
                             Проверьте данные
                         </h1>
 
-                        <p class="mt-3 text-base leading-7 text-medium-emphasis sm:text-lg">
+                        <p class="text-body-medium text-medium-emphasis mt-3">
                             Убедитесь, что найдены правильные данные
                         </p>
                     </div>
 
-                    <div
-                        class="mb-8 space-y-6 rounded-xl border border-slate-100 bg-slate-50 p-5 sm:p-6"
+                    <v-card
+                        color="surface-variant"
+                        variant="tonal"
+                        class="mb-8"
                     >
-                        <div>
-                            <div
-                                class="mb-2 flex items-center gap-2 text-sm font-medium text-muted"
-                            >
-                                <v-icon 
-                                    :icon="mdiAccountOutline"
-                                    size="20"
-                                />
-                                ФИО
+                        <v-card-text class="pa-5">
+                            <div>
+                                <div class="d-flex align-center ga-2 text-body-small text-medium-emphasis mb-2">
+                                    <v-icon
+                                        :icon="mdiAccountOutline"
+                                        size="18"
+                                    />
+                                    ФИО
+                                </div>
+
+                                <div class="text-title-medium text-high-emphasis" style="overflow-wrap: anywhere;">
+                                    {{ fullName }}
+                                </div>
                             </div>
 
-                            <p
-                                class="break-words text-lg font-semibold leading-7 text-medium-emphasis sm:text-xl"
-                            >
-                                {{ fullName }}
-                            </p>
-                        </div>
+                            <v-divider class="my-5" />
 
-                        <div class="border-t border-slate-200"></div>
+                            <div>
+                                <div class="d-flex align-center ga-2 text-body-small text-medium-emphasis mb-2">
+                                    <v-icon
+                                        :icon="mdiCalendarOutline"
+                                        size="18"
+                                    />
+                                    Дата рождения
+                                </div>
 
-                        <div>
-                            <div
-                                class="mb-2 flex items-center gap-2 text-sm font-medium text-muted"
-                            >
-                                <v-icon 
-                                    :icon="mdiCalendarOutline"
-                                    size="20"
-                                />
-                                Дата рождения
+                                <div class="text-title-medium text-high-emphasis">
+                                    {{ dateBirth }}
+                                </div>
                             </div>
+                        </v-card-text>
+                    </v-card>
 
-                            <p
-                                class="break-words text-lg font-semibold leading-7 text-medium-emphasis sm:text-xl"
-                            >
-                                {{ dateBirth }}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4">
+                    <div class="d-flex flex-column ga-3">
                         <v-btn
                             block
-                            size="x-large"
+                            size="large"
                             color="primary"
-                            variant="flat"
-                            rounded="lg"
-                            class="!text-base !font-semibold sm:!text-lg"
                             @click="confirm.post(confirmUrl)"
                             :loading="confirm.processing"
                             :disabled="confirm.processing || reject.processing"
                             :prepend-icon="mdiCheckCircleOutline"
-                            text="Да, всё верно"
-                        />
+                        >
+                            Да, всё верно
+                        </v-btn>
 
                         <v-btn
                             block
-                            size="x-large"
+                            size="large"
                             variant="outlined"
-                            rounded="lg"
-                            class=" !border-slate-300 !text-base !font-semibold !text-medium-emphasis sm:!text-lg"
+                            color="secondary"
                             @click="reject.post(rejectUrl)"
                             :loading="reject.processing"
                             :disabled="confirm.processing || reject.processing"
                             :prepend-icon="mdiCloseCircleOutline"
-                            text="Нет, не верно"
-                        />
+                        >
+                            Нет, неверно
+                        </v-btn>
                     </div>
 
-                    <p
-                        class="mt-6 text-center text-sm leading-6  text-disabled"
+                    <v-alert
+                        type="warning"
+                        variant="tonal"
+                        density="comfortable"
+                        class="mt-6"
                     >
                         Если данные неверны, не начинайте экзамен.
                         Обратитесь к экзаменатору в аудитории.
-                    </p>
+                    </v-alert>
                 </v-card-text>
             </v-card>
         </div>

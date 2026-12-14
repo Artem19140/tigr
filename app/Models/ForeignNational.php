@@ -91,6 +91,22 @@ class ForeignNational extends Authenticatable
         return $this->hasMany(ForeignNationalDocument::class);
     }
 
+    public function passport(): HasOne
+    {
+        return $this->hasMany(ForeignNationalDocument::class)
+            ->where('document_type', ForeignNationalDocument::PASSPORT)
+            ->one()
+            ->latest();
+    }
+
+    public function passportTranslate(): HasOne
+    {
+        return $this->hasMany(ForeignNationalDocument::class)
+            ->where('document_type', ForeignNationalDocument::PASSPORT_TRANSLATE)
+            ->one()
+            ->latest();
+    }
+
     public function latestAttempt(): HasOne
     {
         return $this->attempts()->one()->latestOfMany();

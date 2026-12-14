@@ -41,9 +41,19 @@ class Task extends Model
         return $this->review_mode !== 'manual';
     }
 
+    // public function scopeManualReview(Builder $query)
+    // {
+    //     return $query->whereIn('type', TaskType::manualReviewTypes())
+    //         ->orWhere('review_mode', 'manual');
+    // }
+
     public function scopeManualReview(Builder $query)
     {
-        return $query->whereIn('type', TaskType::manualReviewTypes())
-            ->orWhere('review_mode', 'manual');
+        return $query->where(function (Builder $q) {
+            $q->whereIn('type', TaskType::manualReviewTypes())
+                ->orWhere('review_mode', 'manual');
+        });
     }
+
+    
 }

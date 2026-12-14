@@ -28,12 +28,8 @@ class ExamGoingRules
             );
         }
 
-        if (
-            $exam->enrollments_with_no_attempts_exists
-                &&
-            ! $exam->codesTtlExpired()
-        ) {
-            RuleResult::success();
+        if ($exam->canStartNewAttempt()) {
+            return RuleResult::success();
         }
 
         if ($exam->hasNoAttempts()) {
@@ -41,6 +37,7 @@ class ExamGoingRules
                 BusinessCode::AttemptsNotExists
             );
         }
+
         if (! $exam->hasActiveAttempts()) {
             return RuleResult::fail(
                 BusinessCode::ActiveAttemptsNotExists

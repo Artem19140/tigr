@@ -24,38 +24,44 @@ const finish = async () => {
 }
 </script>
 
+
+
 <template>
     <Head>
         <title>Говорение</title>
     </Head>
 
     <v-container class="py-6">
-        <div class="mx-auto max-w-5xl">
+        <div class="mx-auto" style="max-width: 64rem;">
             <div class="mb-4">
                 <v-btn
                     variant="text"
                     size="small"
                     :prepend-icon="mdiArrowLeft"
-                    :disabled="back.processing"
+                    :disabled="back.processing || form.processing"
                     :loading="back.processing"
-                    class="-ml-2 text-gray-600"
                     @click="back.get(backUrl)"
                 >
                     Экзамен
                 </v-btn>
             </div>
 
-            <TasksList 
-                :tasks="attempt.data.tasks" 
+            <TasksList
+                :tasks="attempt.data.tasks"
             />
 
-            <div class="mt-5 flex justify-end pb-6">
+            <v-divider class="mt-6 mb-5" />
+
+            <div class="d-flex justify-end pb-2">
                 <v-btn
                     color="primary"
+                    size="large"
                     :loading="form.processing"
                     :disabled="form.processing"
                     @click="finish"
-                >Завершить</v-btn>
+                >
+                    Завершить
+                </v-btn>
             </div>
         </div>
     </v-container>

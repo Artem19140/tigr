@@ -40,38 +40,41 @@ watch(attemptAnswer, (value) => {
 })
 </script>
 
+
 <template>
     <BaseTask
-        @retry="send"
         :task="task"
+        @retry="send"
     >
         <template #answers>
-            <v-radio-group 
+            <v-radio-group
                 v-model="attemptAnswer"
-            >      
-                <v-radio 
+                class="mt-1"
+                hide-details
+            >
+                <v-radio
                     v-for="answer in props.task.answers"
                     :key="answer?.id"
                     :value="answer?.id"
+                    class="mb-2"
                 >
                     <template #label>
-                        <div>
-                            <render-blocks 
-                                :content="answer?.content" 
-                            />
+                        <div class="text-body-medium text-high-emphasis">
+                            <RenderBlocks :content="answer?.content" />
                         </div>
                     </template>
                 </v-radio>
             </v-radio-group>
 
             <v-btn
-                class="border"
-                variant='outlined'
+                variant="text"
+                color="secondary"
+                size="small"
+                :disabled="!attemptAnswer"
                 @click="attemptAnswer = null"
-                :disabled="! attemptAnswer"
             >
                 Очистить мой выбор
             </v-btn>
         </template>
-    </BaseTask>   
+    </BaseTask>
 </template>

@@ -70,7 +70,7 @@ class CheckPassingThresholds
                 abort(400, 'Произошла ошибка во время подсчета результатов');
             }
             $answersSumMark = $answers->sum('mark');
-            if ($item->min_mark > $answersSumMark) {
+            if ($item->minMark() > $answersSumMark) { //change_min_$
                 return false;
             }
         }

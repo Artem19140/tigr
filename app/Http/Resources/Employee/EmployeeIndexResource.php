@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Employee;
 
+use App\Modules\Shared\Endpoint;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -18,7 +19,7 @@ class EmployeeIndexResource extends JsonResource
 
         return [
             'id' => $this->resource->id,
-            'fullName' => $this->resource->surname.' '.$this->resource->name.' '.$this->resource->patronymic,
+            'fullName' => $this->resource->full_name,
             'email' => $this->resource->email,
             'destroyUrl' => $employee->can('delete', $this->resource)
                 ? route('employees.destroy', ['employee' => $this->resource], false)
@@ -27,6 +28,20 @@ class EmployeeIndexResource extends JsonResource
                 ? route('employees.edit', ['employee' => $this->resource], false)
                 : null,
             'isActive' => $this->resource->is_active,
+
+            'actions' => [
+                'destroy' => $employee->can('delete', $this->resource)
+                    ?   Endpoint::delete(route('employees.destroy', [
+                        'employee' => $this->resource
+                    ]))->toArray()
+                    :   null,
+                'edit' => $employee->can('update', $this->resource)
+                    ?   Endpoint::delete(route('employees.edit', [
+                        'employee' => $this->resource
+                    ]))->toArray()
+                    :   null
+                
+            ]
         ];
     }
 }

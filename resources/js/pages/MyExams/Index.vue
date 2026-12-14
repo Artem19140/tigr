@@ -2,7 +2,7 @@
 import { Head, router } from '@inertiajs/vue3';
 import EmployeeLayout from '@layouts/EmployeeLayout.vue';
 import { ref, watch } from 'vue';
-import { HttpUrl, Paginated } from '@/interfaces/Interfaces';
+import { Endpoint, Paginated } from '@/interfaces/Interfaces';
 import { ExamDocument, ExamIndex } from '@/interfaces/Exam';
 
 import { 
@@ -60,21 +60,17 @@ interface MyExamIndex extends ExamIndex{
 }
 </script>
 
+
 <template>
     <Head>
         <title>Мои экзамены</title>
     </Head>
-    <v-container> 
-        <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
 
-            <div class="flex flex-col gap-1">
-                <h1 class="text-title-large">Мои экзамены</h1>
-                <p class="text-sm text-disabled">
-                    Просматривайте экзамены и управляйте записями
-                </p>
-            </div>
+    <v-container>
+        <div class="mx-auto d-flex flex-column ga-6 w-100" style="max-width: 56rem;">
+            <h1 class="text-title-large">Мои экзамены</h1>
 
-            <div class="flex items-center gap-2">
+            <div class="d-flex align-center ga-2">
                 <v-btn
                     variant="tonal"
                     :icon="mdiChevronLeft"
@@ -85,7 +81,7 @@ interface MyExamIndex extends ExamIndex{
                 <v-date-input
                     v-model="currentDate"
                     hide-details
-                    class="max-w-48"
+                    style="max-width: 12rem;"
                 />
 
                 <v-btn
@@ -98,23 +94,24 @@ interface MyExamIndex extends ExamIndex{
 
             <div
                 v-if="exams.data.length > 0"
-                class="grid grid-cols-1 gap-4"
+                class="d-flex flex-column ga-4"
             >
                 <v-card
                     v-for="exam in exams.data"
                     :key="exam.id"
                 >
-                    <v-card-text class="flex flex-col gap-4 pa-5">
-
-                        <div class="flex flex-wrap items-start justify-between gap-3">
-
-                            <div class="flex min-w-0 flex-col gap-1">
-                                <h2 class="text-lg font-semibold text-high-emphasis">
+                    <v-card-text class="d-flex flex-column ga-4 pa-5">
+                        <div class="d-flex flex-wrap align-start justify-space-between ga-3">
+                            <div class="d-flex flex-column ga-1" style="min-width: 0;">
+                                <h2 class="text-title-medium text-high-emphasis">
                                     {{ exam.shortName }}
                                 </h2>
 
-                                <div class="flex items-center gap-2 text-sm text-medium-emphasis">
-                                    <v-icon :icon="mdiClockOutline" size="small" />
+                                <div class="d-flex align-center ga-2 text-body-small text-medium-emphasis">
+                                    <v-icon
+                                        :icon="mdiClockOutline"
+                                        size="small"
+                                    />
                                     {{ exam.beginTime }}
                                 </div>
                             </div>
@@ -127,13 +124,11 @@ interface MyExamIndex extends ExamIndex{
                             >
                                 {{ exam.enrollmentsCount }} / {{ exam.capacity }}
                             </v-chip>
-
                         </div>
 
                         <v-divider />
 
-                        <div class="flex flex-wrap gap-2">
-
+                        <div class="d-flex flex-wrap align-center ga-2">
                             <ExamDocuments
                                 :documents="exam.documents"
                             />
@@ -143,7 +138,6 @@ interface MyExamIndex extends ExamIndex{
                             <v-btn
                                 variant="text"
                                 color="secondary"
-                                rounded="lg"
                                 :append-icon="mdiArrowRight"
                                 @click="router.visit(exam.show.url, {
                                     method: exam.show.method
@@ -151,14 +145,7 @@ interface MyExamIndex extends ExamIndex{
                             >
                                 Подробнее
                             </v-btn>
-
-                            
                         </div>
-
-                        <div>
-                            
-                        </div>
-
                     </v-card-text>
                 </v-card>
             </div>
@@ -169,8 +156,6 @@ interface MyExamIndex extends ExamIndex{
                 title="Экзаменов пока нет"
                 text="На выбранную дату экзамены не запланированы. Попробуйте выбрать другую дату."
             />
-
         </div>
-
     </v-container>
 </template>

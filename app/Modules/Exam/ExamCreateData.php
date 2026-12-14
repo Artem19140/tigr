@@ -23,7 +23,7 @@ class ExamCreateData
             ->where('is_active', true)
             ->get();
 
-        $examTypes = ExamType::cached();
+        $examTypes = ExamType::select(['id', 'name'])->get();
 
         return [
             'addresses' => $addresses,

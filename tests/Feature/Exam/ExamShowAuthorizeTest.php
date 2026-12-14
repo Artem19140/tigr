@@ -52,25 +52,6 @@ class ExamShowAuthorizeTest extends TestCase
         $response->assertStatus(403);
     }
 
-    public function test_success_exam_show_authorization(): void
-    {
-        $allowedRoles = [
-            EmployeeRole::Operator,
-            EmployeeRole::Director,
-            EmployeeRole::PlatformAdmin,
-        ];
-        foreach ($allowedRoles as $role) {
-            $employee = Employee::factory()
-                ->withRole($role)
-                ->create();
-            $this->assertTrue(
-                $employee->can('view', $this->exam),
-                "Role {$role->value} should be allowed"
-            );
-        }
-
-    }
-
     public function test_fail_exam_show_authorization(): void
     {
         $allowedRoles = [

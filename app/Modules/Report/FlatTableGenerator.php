@@ -5,9 +5,11 @@ namespace App\Modules\Report;
 use App\Enums\ReportType;
 use App\Enums\TaskType;
 use App\Events\ReportGenerated;
+use App\Http\Controllers\Web\Report\FlatTableDto;
 use App\Models\Attempt;
-use App\Modules\Shared\CenterData;
+use App\Models\AttemptAnswer;
 use App\Support\CsvWriter;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 
 class FlatTableGenerator
@@ -17,46 +19,53 @@ class FlatTableGenerator
     ) {}
 
     public function execute(
-        Carbon $dateFrom,
-        Carbon $dateTo
-    ) {
+        FlatTableDto $dto
+    ): void {
         $this->csvWriter->setHeaders($this->headers());
         $strNumber = 1;
-
+        $attemptsCount = 0;
         $period = $this->getPeriod(
-            $dateFrom,
-            $dateTo
+            $dto->getDateFrom(),
+            $dto->getDateTo()
         );
 
         Attempt::query()
+            ->whereHas('exam.type', 
+                fn($q) => $q->where('id', $dto->getExamTypeId())
+            )
+            
             ->with([
-                'foreignNational',
-                'exam.type',
+                'foreignNational:id',
+                'exam' => fn( $q) => $q
+                    ->select(['id', 'exam_type_id'])
+                    ->with('type:id,level'),
+
                 'attemptAnswers' => [
                     'taskVariant.task',
                     'answer',
                 ],
             ])
+
             ->whereBetween('created_at', $period)
 
             ->whereNotNull('reviewed_at')
 
-            ->chunkById(300, function ($attempts) use (&$strNumber) {
+            ->chunkById(300, function ($attempts) use (&$strNumber, &$attemptsCount) {
                 foreach ($attempts as $attempt) {
-                    $answers = $attempt->attemptAnswers->sortBy(fn ($a) => $a->taskVariant->task->order);
+                    $attemptsCount ++;
+                    $answers = $attempt->attemptAnswers
+                        ->sortBy(
+                            fn (AttemptAnswer $a) => $a->taskVariant->task->order
+                        );
+
                     foreach ($answers as $answer) {
                         $taskVariant = $answer->taskVariant;
                         $task = $taskVariant?->task;
 
-                        $answerInTable = '';
-
-                        if ($task->type === TaskType::SingleChoice) {
-                            $answerInTable = $answer->answer['order'] ?? '';
-                        }
-
-                        if ($task->type === TaskType::SingleInput) {
-                            $answerInTable = $answer->answer;
-                        }
+                        $answerInTable = $this->resolveAnswer(
+                            $task->type,
+                            $answer
+                        );
 
                         $this->csvWriter->writeRow([
                             $strNumber,
@@ -70,17 +79,18 @@ class FlatTableGenerator
                             $attempt->total_mark,
                             $attempt->isPassed() ? 'да' : 'нет',
                         ]);
-                        $strNumber++;
+                        $strNumber ++;
                     }
                 }
             });
 
         event(new ReportGenerated(ReportType::FlatTable, [
             'period' => [
-                'from' => $dateFrom->copy()->format('d.m.Y'),
-                'to' => $dateTo->copy()->format('d.m.Y'),
+                'from' => $dto->getDateFrom()->copy()->format('d.m.Y'),
+                'to' => $dto->getDateTo()->copy()->format('d.m.Y'),
             ],
-            'count_attempts' => $strNumber,
+            'rows' => $strNumber,
+            'attempts' => $attemptsCount 
         ]));
     }
 
@@ -104,11 +114,23 @@ class FlatTableGenerator
         Carbon $dateFrom,
         Carbon $dateTo
     ): array {
-        $timeZone = CenterData::timeZone();
+        $timeZone = CenterTimezoneResolver::resolve();
 
         return [
             $dateFrom->copy()->setTimezone($timeZone)->startOfDay()->utc(),
             $dateTo->copy()->setTimezone($timeZone)->endOfDay()->utc(),
         ];
     }
+
+    protected function resolveAnswer(
+        TaskType $type,
+        AttemptAnswer $answer
+    ): mixed {
+        return match($type){
+            TaskType::SingleChoice => $answer->answer['order'] ?? '',
+            TaskType::SingleInput => $answer->answer,
+            default => ''
+        };
+    }
+    
 }

@@ -61,50 +61,54 @@ interface RecoveryCode{
         max-width="520"
         width="calc(100% - 32px)"
     >
-        <v-card class="max-w-2xl m-auto">
-            <v-card-text>
-                <div class="text-xl font-semibold text-high-emphasis">
+        <v-card>
+            <v-card-text class="pb-2">
+                <div class="text-title-large text-high-emphasis">
                     Восстановление доступа
                 </div>
 
-                <div class="mt-1 text-sm text-medium-emphasis">
+                <div class="text-body-small text-medium-emphasis mt-1">
                     Проверьте данные и подтвердите создание повторного кода.
                 </div>
             </v-card-text>
 
-            <v-card-text>
-                <div class="rounded-xl bg-gray-50 px-5 py-4 space-y-4">
-                    <div>
-                        <div class="text-xs font-medium uppercase tracking-wide text-medium-emphasis">
+            <v-card-text class="pt-2">
+                <v-sheet
+                    color="surface-variant"
+                    rounded="lg"
+                    class="pa-4"
+                >
+                    <div class="mb-4">
+                        <div class="text-body-small font-weight-medium text-medium-emphasis text-uppercase">
                             ФИО
                         </div>
 
-                        <div class="mt-1 text-sm font-medium text-high-emphasis">
+                        <div class="text-body-medium font-weight-medium text-high-emphasis mt-1">
                             {{ foreignNational.fullName }}
                         </div>
                     </div>
 
                     <div>
-                        <div class="text-xs font-medium uppercase tracking-wide text-medium-emphasis">
+                        <div class="text-body-small font-weight-medium text-medium-emphasis text-uppercase">
                             Дата рождения
                         </div>
 
-                        <div class="mt-1 text-sm font-medium text-high-emphasis">
+                        <div class="text-body-medium font-weight-medium text-high-emphasis mt-1">
                             {{ foreignNational.dateBirth }}
                         </div>
                     </div>
-                </div>
+                </v-sheet>
             </v-card-text>
 
             <template v-if="generateRecoveryCodeHttp.processing || checkRecoveryCodeHttp.processing">
-                <v-card-text class="flex flex-col items-center justify-center gap-3 py-12">
+                <v-card-text class="d-flex flex-column align-center justify-center ga-3 py-12">
                     <v-progress-circular
                         indeterminate
                         color="primary"
                         size="40"
                     />
 
-                    <div class="text-sm text-medium-emphasis">
+                    <div class="text-body-small text-medium-emphasis">
                         {{ checkRecoveryCodeHttp.processing
                             ? 'Проверка кода...'
                             : 'Создание нового кода...'
@@ -114,66 +118,65 @@ interface RecoveryCode{
             </template>
 
             <template v-else-if="recoveryCode">
-                <v-card-text class="px-5 pt-5 pb-2 sm:px-7">
-                    <div
-                        class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-5 text-center sm:px-6 sm:py-6"
+                <v-card-text class="px-5 pt-5 pb-2">
+                    <v-sheet
+                        color="surface-variant"
+                        rounded="lg"
+                        class="pa-5 text-center"
                     >
-                        <div class="flex justify-center">
-                            <div
-                                class="flex h-12 w-12 items-center justify-center rounded-full bg-green-50"
-                            >
-                                <v-icon
-                                    :icon="mdiCheckCircleOutline"
-                                    color="success"
-                                    size="28"
-                                />
-                            </div>
+                        <v-avatar
+                            color="success"
+                            variant="tonal"
+                            size="48"
+                        >
+                            <v-icon
+                                :icon="mdiCheckCircleOutline"
+                                size="28"
+                            />
+                        </v-avatar>
+
+                        <div class="text-title-medium text-high-emphasis mt-3">
+                            Новый код создан
                         </div>
 
-                        <h3 class="mt-3 text-base font-semibold text-high-emphasis">
-                            Новый код создан
-                        </h3>
-
-                        <p class="mt-1 text-sm leading-5 text-medium-emphasis">
-                            Передайте код участнику лично для восстановления
-                            доступа к текущей попытке.
+                        <p class="text-body-small text-medium-emphasis mt-1">
+                            Передайте код участнику лично для восстановления доступа к текущей попытке.
                         </p>
 
-                        <div
-                            class="mt-5 rounded-lg border border-gray-200 bg-white px-3 py-4"
+                        <v-sheet
+                            color="surface"
+                            rounded="lg"
+                            class="pa-4 mt-5"
                         >
-                            <div class="text-xs font-medium uppercase tracking-widest text-medium-emphasis">
+                            <div class="text-body-small font-weight-medium text-medium-emphasis text-uppercase">
                                 Одноразовый код
                             </div>
 
-                            <div
-                                class="mt-2 break-all font-mono text-2xl font-semibold tracking-widest text-high-emphasis sm:text-3xl"
-                            >
+                            <div class="text-h4 font-weight-semibold text-high-emphasis font-monospace mt-2" style="overflow-wrap: anywhere;">
                                 {{ recoveryCode }}
                             </div>
-                        </div>
+                        </v-sheet>
 
-                        <div class="mt-3 flex items-start justify-center gap-2 text-left">
+                        <div class="d-flex align-start ga-2 text-left mt-3">
                             <v-icon
                                 :icon="mdiInformationOutline"
                                 size="18"
-                                color="grey"
-                                class="mt-0.5"
+                                color="medium-emphasis"
+                                class="mt-1"
                             />
 
-                            <p class="text-xs leading-5 text-medium-emphasis">
-                                Код предназначен только для восстановления
-                                доступа к текущей попытке. Срок действия <strong>10</strong> минут.
+                            <p class="text-body-small text-medium-emphasis">
+                                Код предназначен только для восстановления доступа к текущей попытке. Срок действия <strong>10</strong> минут.
                             </p>
                         </div>
-                    </div>
+                    </v-sheet>
                 </v-card-text>
 
-                <v-card-actions class="px-5 pt-3 pb-5 sm:justify-end sm:px-7 sm:pb-7">
+                <v-card-actions class="px-5 pt-3 pb-5">
+                    <v-spacer />
                     <v-btn
                         color="primary"
                         variant="flat"
-                        rounded="lg"
                         block
                         @click="cancel"
                     >
@@ -183,7 +186,7 @@ interface RecoveryCode{
             </template>
 
             <template v-else>
-                <v-card-text class="space-y-4 px-5 pt-4 sm:px-7">
+                <v-card-text class="d-flex flex-column ga-4 px-5 pt-4">
                     <v-textarea
                         v-model="generateRecoveryCodeHttp.reason"
                         label="Причина восстановления"
@@ -194,38 +197,37 @@ interface RecoveryCode{
                         :error-messages="generateRecoveryCodeHttp.errors.reason"
                         :disabled="generateRecoveryCodeHttp.processing"
                         hide-details="auto"
-                        rounded="lg"
                     />
 
-                    <div
-                        class="flex items-start gap-3 rounded-xl border border-gray-200 px-4 py-3"
+                    <v-sheet
+                        rounded="lg"
+                        border
+                        class="d-flex align-start ga-3 pa-4"
                     >
                         <v-icon
                             :icon="mdiShieldCheckOutline"
                             color="primary"
                             size="21"
-                            class="mt-0.5"
+                            class="mt-1"
                         />
 
-                        <div class="min-w-0">
-                            <div class="text-sm font-medium text-high-emphasis">
+                        <div style="min-width: 0;">
+                            <div class="text-body-medium font-weight-medium text-high-emphasis">
                                 Действие будет записано в журнал
                             </div>
 
-                            <p class="mt-1 text-sm leading-5 text-medium-emphasis">
-                                Будут зафиксированы экзаменатор, участник,
-                                время и причина восстановления.
+                            <p class="text-body-small text-medium-emphasis mt-1">
+                                Будут зафиксированы экзаменатор, участник, время и причина восстановления.
                             </p>
                         </div>
-                    </div>
+                    </v-sheet>
                 </v-card-text>
 
-                <v-card-actions
-                    class="flex flex-col-reverse gap-2 px-5 pt-2 pb-5 sm:flex-row sm:justify-end sm:px-7 sm:pb-7"
-                >
+                <v-card-actions class="flex-column-reverse flex-sm-row ga-2 px-5 pt-2 pb-5">
                     <v-btn
                         variant="text"
-                        class="w-full sm:w-auto"
+                        block
+                        class="flex-sm-grow-0"
                         :disabled="generateRecoveryCodeHttp.processing"
                         @click="cancel"
                     >
@@ -235,8 +237,8 @@ interface RecoveryCode{
                     <v-btn
                         color="primary"
                         variant="flat"
-                        rounded="lg"
-                        class="w-full sm:w-auto"
+                        block
+                        class="flex-sm-grow-0"
                         :disabled="generateRecoveryCodeHttp.processing || !generateRecoveryCodeHttp.reason?.trim()"
                         @click="generate"
                     >
@@ -244,7 +246,6 @@ interface RecoveryCode{
                             :icon="mdiLockReset"
                             start
                         />
-
                         Создать новый код
                     </v-btn>
                 </v-card-actions>

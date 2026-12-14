@@ -1,25 +1,30 @@
+
 <script setup lang="ts">
 const props = defineProps<{
-  status?: 'absent' | 'annulled' | 'failed' | 'passed'
+    status?: 'absent' | 'annulled' | 'failed' | 'passed'
 }>()
 
 const statuses = {
-  absent: { text: 'н/я', class: 'bg-[#9e9e9e]' },
-  annulled: { text: 'Снят', class: 'bg-orange-600' },
-  failed: { text: 'Не сдан', class: 'bg-red-500' },
-  passed: { text: 'Сдан', class: 'bg-green-500' },
+    absent: { text: 'н/я', color: 'secondary' },
+    annulled: { text: 'Снят', color: 'warning' },
+    failed: { text: 'Не сдан', color: 'error' },
+    passed: { text: 'Сдан', color: 'success' },
 } as const
 </script>
 
 <template>
-  <span
-    v-if="props.status"
-    class="inline-flex items-center gap-1.5 text-[13px]"
-  >
-    <span
-      class="size-1.5 rounded-full"
-      :class="statuses[props.status].class"
-    />
-    {{ statuses[props.status].text }}
-  </span>
+    <div
+        v-if="props.status"
+        class="d-inline-flex align-center ga-2 text-body-small"
+    >
+        <span
+            class="rounded-circle flex-shrink-0"
+            :class="`bg-${statuses[props.status].color}`"
+            style="width: 7px; height: 7px;"
+        />
+
+        <span :class="`text-${statuses[props.status].color}`">
+            {{ statuses[props.status].text }}
+        </span>
+    </div>
 </template>

@@ -12,22 +12,29 @@ const formattedTime = computed(() => {
 const minutes = computed(() => {
     return Math.floor(timeLeft.value / 60)
 })
+
+const limit = 5;
 </script>
 
 <template>
-    <div
-        class="flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2"
-        :class="minutes <= 5 ? 'bg-red-50' : ''"
+    <v-sheet
+        class="d-flex align-center justify-space-between px-3 py-2"
+        rounded="lg"
+        :color="minutes <= limit ? 'error' : 'surface-variant'"
+        variant="tonal"
     >
-        <span class="text-xs font-medium text-medium-emphasis">
-            Время 
+        <span
+            class="text-body-small font-weight-medium"
+            :class="minutes <= limit ? 'text-on-error' : 'text-medium-emphasis'"
+        >
+            Время
         </span>
 
         <span
-            class="text-sm font-semibold tabular-nums ml-1"
-            :class="minutes <= 5 ? 'text-red-600' : 'text-high-emphasis'"
+            class="text-body-medium font-weight-semibold tabular-nums ml-1"
+            :class="minutes <= limit ? 'text-on-error' : 'text-high-emphasis'"
         >
-           {{ formattedTime }}
+            {{ formattedTime }}
         </span>
-    </div>
+    </v-sheet>
 </template>

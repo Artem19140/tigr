@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Enums\EmployeeRole;
 use App\Enums\Permission;
-use App\Modules\Shared\CenterData;
+use App\Support\CenterTimezoneResolver;
 use Database\Factories\EmployeeFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -12,14 +12,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Fortify\TwoFactorAuthenticatable;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
 class Employee extends Authenticatable
 {
-    use HasFactory, Notifiable;
     /** @use HasFactory<EmployeeFactory> */
     use HasFactory, Notifiable;
+    use TwoFactorAuthenticatable;
 
     use LogsActivity;
 
@@ -115,7 +116,7 @@ class Employee extends Authenticatable
     protected function timeZone(): Attribute
     {
         return Attribute::get(function () {
-            return CenterData::timeZone();
+            return CenterTimezoneResolver::resolve();
         });
     }
 
@@ -137,18 +138,6 @@ class Employee extends Authenticatable
         });
     }
 
-    public function resolveRedirect(): string
-    {
-        return match (true) {
-            $this->hasRole(EmployeeRole::Operator->value) => route('foreign-nationals.index'),
-            $this->hasRole(EmployeeRole::Director->value) => route('foreign-nationals.index'),
-            $this->hasRole(EmployeeRole::Examiner->value) => route('exams.index'),
-            $this->hasRole(EmployeeRole::CenterAdmin->value) => route('employees.index'),
-            $this->hasRole(EmployeeRole::PlatformAdmin->value) => route('exams.index'),
-            default => abort(403)
-        };
-    }
-
     public function hasPermission(
         Permission $permission
     ): bool {
@@ -165,5 +154,5 @@ class Employee extends Authenticatable
                 $permissions[$role->name->value]
             )
         );
-    }
+    }   
 }

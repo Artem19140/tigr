@@ -30,13 +30,10 @@ class ExamReviewController
             return redirect()->route('exams.show', ['exam' => $exam]);
         }
         $exam->load([
-            'type',
+            'type.version' => fn($q) => $q->validAt($exam->begin_time),
             'enrollments' => function (HasMany $query) {
-                $query->whereHas('attempt', function ($q) {
-                    return $q->whereNotNull('finished_at');
-                })
-                    ->orderBy('reg_number')
-                    ->with('attempt');
+                $query->withWhereHas('attempt', fn ($q) => $q->whereNotNull('finished_at'))
+                    ->orderBy('reg_number');
             },
         ]);
 

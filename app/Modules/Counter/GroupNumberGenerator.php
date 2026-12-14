@@ -4,7 +4,7 @@ namespace App\Modules\Counter;
 
 use App\Enums\CounterKey;
 use App\Models\Counter;
-use App\Modules\Shared\CenterData;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -44,7 +44,7 @@ class GroupNumberGenerator
 
     protected function shouldReset(Counter $counter): bool
     {
-        $timeZone = CenterData::timeZone();
+        $timeZone = CenterTimezoneResolver::resolve();
         $today = Carbon::now()
             ->setTimezone($timeZone)
             ->toDateString();

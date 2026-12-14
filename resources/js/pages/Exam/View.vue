@@ -41,6 +41,7 @@ defineOptions({
 const isOpen = ref<boolean>(false)
 </script>
 
+
 <template>
     <Head>
         <title>
@@ -51,7 +52,7 @@ const isOpen = ref<boolean>(false)
 
     <ExamLayout :exam="exam.data">
         <template #header-actions>
-            <div class="flex items-center gap-1">
+            <div class="d-flex align-center ga-1">
                 <v-btn
                     v-if="actions.edit.url"
                     variant="text"
@@ -74,17 +75,12 @@ const isOpen = ref<boolean>(false)
         </template>
 
         <v-container>
-            <div class="space-y-5 max-w-6xl m-auto">
-                <v-card
-                    title="Информация"
-                    subtitle="Основные сведения об экзамене."
-                >
-                    <v-card-text>
-                        <ExamInfo 
-                            :exam="exam.data" 
-                            :updateCountersUrl="updateCountersUrl"
-                        />
-                    </v-card-text>
+            <div class="mx-auto d-flex flex-column ga-5" style="max-width: 72rem;">
+                <v-card>
+                    <ExamInfo
+                        :exam="exam.data"
+                        :updateCountersUrl="updateCountersUrl"
+                    />
                 </v-card>
 
                 <v-card
@@ -93,12 +89,15 @@ const isOpen = ref<boolean>(false)
                 >
                     <v-card-text>
                         <ExamDocuments :documents="documents" />
-                        <div
+
+                        <v-sheet
                             v-if="documents.results?.availability.code === reviewStatus"
-                            class="text-center p-4 bg-gray-50 mt-8 rounded-xl"
+                            class="text-center pa-4 mt-8 text-body-medium text-medium-emphasis"
+                            color="surface-variant"
+                            rounded
                         >
                             Экзамен находится на проверке, результаты будут доступны после ее окончания
-                        </div>
+                        </v-sheet>
                     </v-card-text>
                 </v-card>
 
@@ -106,9 +105,7 @@ const isOpen = ref<boolean>(false)
                     title="Запись"
                     subtitle="Список записанных на экзамен."
                 >
-                    <v-card-text>
-                        <EnrollmentsTable :exam="exam.data" />
-                    </v-card-text>
+                    <EnrollmentsTable :exam="exam.data" />
                 </v-card>
             </div>
         </v-container>

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Web\Report;
 
 use App\Http\Requests\Report\MinistryEducationReportRequest;
-use App\Modules\Report\EnsureMinistryEducationAvailable;
+use App\Modules\Report\MinistryEducationAvailabilityChecker;
 use App\Modules\Report\MinistryEducationReportGenerator;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -22,17 +22,17 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class MinistryEducationController
 {
     public function __construct(
-        protected EnsureMinistryEducationAvailable $ensureGenerationAvailable
+        protected MinistryEducationAvailabilityChecker $checker
     ) {}
 
     #[Get('ministry-education/download', 'reports.ministry-education.download')]
-    #[Authorize('reports.ministry-education')]
     public function download(
         MinistryEducationReportRequest $request,
         MinistryEducationReportGenerator $ministryEducationReportGenerator
     ): StreamedResponse {
         $dateFrom = '';
         $dateTo = '';
+        
         if ($request->validated('lastWeek')) {
             $dateFrom = Carbon::now()->subWeek()->startOfWeek();
             $dateTo = Carbon::now()->subWeek()->endOfWeek();
@@ -41,7 +41,7 @@ class MinistryEducationController
             $dateTo = Carbon::parse($request->validated('dateTo'))->endOfDay();
         }
 
-        $this->ensureGenerationAvailable->execute(
+        $this->checker->execute(
             $dateFrom,
             $dateTo
         );
@@ -66,7 +66,6 @@ class MinistryEducationController
     }
 
     #[Get('ministry-education/availability', 'reports.ministry-education.availability')]
-    #[Authorize('reports.ministry-education')]
     public function availability(
         MinistryEducationReportRequest $request
     ): JsonResponse {
@@ -81,7 +80,7 @@ class MinistryEducationController
             $dateTo = Carbon::parse($request->validated('dateTo'))->endOfDay();
         }
 
-        $this->ensureGenerationAvailable->execute(
+        $this->checker->execute(
             $dateFrom,
             $dateTo
         );
@@ -96,7 +95,6 @@ class MinistryEducationController
     }
 
     #[Get('ministry-education', 'reports.ministry-education')]
-    #[Authorize('reports.ministry-education')]
     public function view(): Response
     {
         return Inertia::render('Report/MinistryEducation', [

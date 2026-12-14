@@ -100,7 +100,7 @@ class Dadata
                 'Authorization' => "Token $this->token",
                 'X-Secret' => $this->secret,
             ])
-            ->post($this->url, [
+            ->post("$this->url/suggest/address", [
                 'query' => $suggestion,
                 'count' => 5,
             ])->throw();

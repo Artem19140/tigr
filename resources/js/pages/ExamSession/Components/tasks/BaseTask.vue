@@ -26,11 +26,11 @@ const getDefaultDescription = (type:string) => {
 const {errors} = useAttempt()
 </script>
 
+
 <template>
     <div>
-
-        <div class="px-5 pt-4">
-            <div class="text-base font-semibold leading-relaxed text-high-emphasis">
+        <div class="px-5 pt-5">
+            <div class="text-title-medium font-weight-semibold text-high-emphasis">
                 {{
                     task?.description?.trim()
                         ? task.description
@@ -40,55 +40,49 @@ const {errors} = useAttempt()
         </div>
 
         <div class="px-5 pt-4">
-            <div class=" p-4">
-                <RenderBlocks :content="task.content" />
-            </div>
+            <RenderBlocks :content="task.content" />
 
-             <div
+            <div
                 v-if="task.postscriptum"
-                class="px-5 pt-4"
+                class="mt-4 text-body-medium text-medium-emphasis"
             >
-                <div class="text-sm leading-relaxed">
-                    {{ task.postscriptum }}
-                </div>
+                {{ task.postscriptum }}
             </div>
         </div>
 
-       
-
-        <div class="px-5 pb-5 pt-5">
+        <div class="px-5 pt-5 pb-5">
             <slot name="answers" />
         </div>
 
         <div
             v-if="errors.has(task.id)"
-            class="border-t border-gray-100 px-5 py-4"
+            class="px-5 pb-5"
         >
-            <div class="mt-4">
-                <v-alert
-                    density="compact"
-                    variant="tonal"
-                    type="error"
-                    prominent
-                >
-                <div class="flex items-center justify-between" >
-                    <span>
+            <v-alert
+                density="comfortable"
+                variant="tonal"
+                type="error"
+            >
+                <div class="d-flex align-center justify-space-between ga-3">
+                    <span class="text-body-small">
                         Ошибка сохранения. Пожалуйста, повторите действие.
                     </span>
-                    <v-btn 
+
+                    <v-btn
                         icon
                         variant="text"
+                        color="error"
+                        size="small"
+                        :disabled="false"
                         @click="emit('retry')"
                     >
-                        <v-icon 
+                        <v-icon
                             :icon="mdiRefresh"
-                            icon-size="25"
+                            size="20"
                         />
-                    </v-btn>        
+                    </v-btn>
                 </div>
-                </v-alert>
-            </div>
-
+            </v-alert>
         </div>
     </div>
 </template>

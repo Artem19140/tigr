@@ -33,44 +33,48 @@ const cancel = () => {
         v-model="isOpen"
         persistent
         max-width="520"
-        width="calc(100%-32px)"
+        width="calc(100% - 32px)"
     >
-        <v-card class="max-w-2xl m-auto">
-            <v-card-text>
-                <div class="text-xl font-semibold text-high-emphasis">
+        <v-card>
+            <v-card-text class="pb-2">
+                <div class="text-title-large text-high-emphasis">
                     Аннулирование попытки
                 </div>
 
-                <div class="mt-1 text-sm text-medium-emphasis">
+                <div class="text-body-small text-medium-emphasis mt-1">
                     Проверьте данные и подтвердите аннулирование.
                 </div>
             </v-card-text>
 
-            <v-card-text>
-                <div class="rounded-xl bg-gray-50 px-5 py-4 space-y-4">
-                    <div>
-                        <div class="text-xs font-medium uppercase tracking-wide text-medium-emphasis">
+            <v-card-text class="pt-2">
+                <v-sheet
+                    color="surface-variant"
+                    class="pa-4"
+                    rounded="lg"
+                >
+                    <div class="mb-4">
+                        <div class="text-body-small font-weight-medium text-medium-emphasis text-uppercase">
                             ФИО
                         </div>
 
-                        <div class="mt-1 text-sm font-medium text-high-emphasis">
+                        <div class="text-body-medium font-weight-medium text-high-emphasis mt-1">
                             {{ foreignNational.fullName }}
                         </div>
                     </div>
 
                     <div>
-                        <div class="text-xs font-medium uppercase tracking-wide text-medium-emphasis">
-                            Паспорт
+                        <div class="text-body-small font-weight-medium text-medium-emphasis text-uppercase">
+                            Дата рождения
                         </div>
 
-                        <div class="mt-1 text-sm font-medium text-high-emphasis">
-                            {{ foreignNational.fullPassport }}
+                        <div class="text-body-medium font-weight-medium text-high-emphasis mt-1">
+                            {{ foreignNational.dateBirth }}
                         </div>
                     </div>
-                </div>
+                </v-sheet>
             </v-card-text>
 
-            <v-card-text class="space-y-4">
+            <v-card-text class="d-flex flex-column ga-4 pt-2">
                 <v-textarea
                     v-model="form.reason"
                     label="Причина аннулирования"
@@ -86,37 +90,39 @@ const cancel = () => {
                     v-model="confirmation"
                     label="Подтверждаю аннулирование попытки"
                     hide-details
+                    density="comfortable"
                 />
 
                 <v-alert
                     type="warning"
                     variant="tonal"
+                    density="comfortable"
                 >
                     После подтверждения отменить это действие будет невозможно.
                 </v-alert>
             </v-card-text>
 
-            <v-card-text>
-                <div class="flex justify-end gap-2">
-                    <v-btn
-                        variant="text"
-                        :disabled="form.processing"
-                        @click="cancel"
-                    >
-                        Отмена
-                    </v-btn>
+            <v-card-text class="d-flex justify-end flex-wrap ga-2 pt-2">
+                <v-btn
+                    variant="text"
+                    :disabled="form.processing"
+                    @click="cancel"
+                >
+                    Отмена
+                </v-btn>
 
-                    <v-btn
-                        color="primary"
-                        :loading="form.processing"
-                        :disabled="
-                            !confirmation ||
-                            form.processing ||
-                            !form.reason
-                        "
-                        @click="annul"
-                    >Аннулировать</v-btn>
-                </div>
+                <v-btn
+                    color="primary"
+                    :loading="form.processing"
+                    :disabled="
+                        !confirmation ||
+                        form.processing ||
+                        !form.reason
+                    "
+                    @click="annul"
+                >
+                    Аннулировать
+                </v-btn>
             </v-card-text>
         </v-card>
     </v-dialog>

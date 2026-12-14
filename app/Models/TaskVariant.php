@@ -15,8 +15,7 @@ class TaskVariant extends Model
         'content',
         'task_id',
         'is_active',
-        'group_number',
-        'mark',
+        'group_number'
     ];
 
     protected $casts = [
@@ -40,5 +39,15 @@ class TaskVariant extends Model
     public function attemptAnswers(): HasOne
     {
         return $this->hasOne(AttemptAnswer::class, 'task_variant_id');
+    }
+
+    public function versions(): HasMany 
+    {
+        return $this->hasMany(TaskVariantVersion::class);
+    }
+    
+    public function version(): HasOne
+    {
+        return $this->hasOne(TaskVariantVersion::class);
     }
 }

@@ -6,10 +6,10 @@ const props = defineProps<{
 </script>
 
 <template>
-    <div 
-        class="text-base leading-normal"
+    <div
+        class="text-body-medium"
         :class="{
-            'font-bold' : font === 'bold'
+            'font-weight-bold': font === 'bold'
         }"
     >
         {{ value }}

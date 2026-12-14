@@ -12,6 +12,7 @@ class LogReportGenerated
     {
         activity()
             ->event('report_generated')
-            ->log('frdo');
+            ->withProperties($event->context)
+            ->log($event->type->name);
     }
 }

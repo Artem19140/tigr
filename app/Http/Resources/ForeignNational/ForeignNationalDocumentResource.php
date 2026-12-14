@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources\ForeignNational;
 
+use App\Enums\HttpMethod;
+use App\Modules\Shared\Endpoint;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -18,6 +20,16 @@ class ForeignNationalDocumentResource extends JsonResource
             'id' => $this->resource->id,
             'updatedAt' => $this->updated_at->format('d.m.Y'),
             'actions' => [
+                'download' => new Endpoint(
+                    url: route('foreign-nationals.documents.show', [
+                        'foreign_national_document' => $this->resource,
+                    ])
+                )->toArray(),
+                'update' => Endpoint::put(
+                    route('foreign-nationals.documents.update', [
+                        'foreign_national_document' => $this->resource,
+                    ])
+                )->toArray(),
                 'downloadUrl' => $request->user()->can('view', $this->resource)
                     ? route('foreign-nationals.documents.show', [
                         'foreign_national_document' => $this->resource,

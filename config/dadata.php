@@ -4,7 +4,7 @@ return [
     /*
         Define if app uses the dadata api
     */
-    'enabled' => false,
+    'enabled' => true,
 
     /*
         Visit https://dadata.ru/ to get token

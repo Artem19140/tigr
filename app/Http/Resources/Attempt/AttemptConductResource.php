@@ -31,8 +31,8 @@ class AttemptConductResource extends JsonResource
             'annulledAt' => $this->annulled_at,
 
             'availability' => [
-                'annul' => app(AttemptAnnullRules::class)->check($this->resource)->available,
-                'speaking' => app(AttemptSpeakingRules::class)->get($this->resource)->available,
+                'annul' => app(AttemptAnnullRules::class)->check($this->resource)->isAvailable(),
+                'speaking' => app(AttemptSpeakingRules::class)->receiving($this->resource)->isAvailable(),
             ],
 
             'actions' => [
@@ -41,16 +41,18 @@ class AttemptConductResource extends JsonResource
                         'attempt' => $this->resource,
                     ], false),
                     'disabled' => ! app(AttemptAnnullRules::class)
-                        ->check($this->resource)->available,
+                        ->check($this->resource)->isAvailable(),
                 ],
                 'speaking' => [
                     'url' => route('attempts.speaking.show', [
                         'attempt' => $this->resource,
                     ], false),
+
                     'disabled' => ! app(AttemptSpeakingRules::class)
-                        ->get($this->resource)->available,
+                        ->receiving($this->resource)->isAvailable(),
                 ],
             ],
+
         ];
     }
 }

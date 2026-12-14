@@ -31,7 +31,12 @@ export interface Action{
     disabled?: boolean
 }
 
-export interface HttpUrl{
+export interface Endpoint{
     url: string
     method: Method
+}
+
+export interface Country{
+    text: string,
+    value: string
 }

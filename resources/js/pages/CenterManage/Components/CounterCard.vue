@@ -40,35 +40,32 @@ const cancelEdit = () => {
 }
 </script>
 
+
 <template>
-    <v-card
-        :title=" keyLabel(counter.key)"
-    >
+    <v-card :title="keyLabel(counter.key)">
         <v-card-text>
             <template v-if="mode === 'view'">
-                <div class="grid grid-cols-2 gap-6">
-                    <div>
-                        <div class="text-sm text-medium-emphasis">
+                <v-row>
+                    <v-col cols="12" sm="6">
+                        <div class="text-body-small text-medium-emphasis">
                             Последний сгенерированный
                         </div>
 
-                        <div class="mt-1 text-2xl font-semibold text-high-emphasis">
+                        <div class="mt-1 text-headline-medium font-weight-semibold text-high-emphasis">
                             {{ form.value }}
                         </div>
+                    </v-col>
 
-                        
-                    </div>
-
-                    <div>
-                        <div class="text-sm text-medium-emphasis">
+                    <v-col cols="12" sm="6">
+                        <div class="text-body-small text-medium-emphasis">
                             Следующий к генерации
                         </div>
 
-                        <div class="mt-1 text-2xl font-semibold text-high-emphasis">
+                        <div class="mt-1 text-headline-medium font-weight-semibold text-primary">
                             {{ counter.nextValue }}
                         </div>
-                    </div>
-                </div>
+                    </v-col>
+                </v-row>
             </template>
 
             <div v-else>
@@ -82,38 +79,44 @@ const cancelEdit = () => {
             </div>
         </v-card-text>
 
-        <v-card-text>
-            
-            <div class="flex justify-between items-center">
-                <div class="text-xs text-disabled">Последнее изменение: {{ counter.lastIncrementAt ?? ''}} </div>
-                <template v-if="mode === 'view'">
+        <v-divider />
+
+        <v-card-actions class="flex-wrap justify-space-between ga-2 px-4 py-3">
+            <div class="text-body-small text-medium-emphasis">
+                Последнее изменение: {{ counter.lastIncrementAt ?? '' }}
+            </div>
+
+            <template v-if="mode === 'view'">
+                <v-btn
+                    variant="text"
+                    color="primary"
+                    @click="mode = 'edit'"
+                >
+                    Редактировать
+                </v-btn>
+            </template>
+
+            <template v-else>
+                <div class="d-flex align-center ga-2">
                     <v-btn
                         variant="text"
-                        @click="mode = 'edit'"
+                        :disabled="form.processing"
+                        @click="cancelEdit"
                     >
-                        Редактировать
+                        Отмена
                     </v-btn>
-                </template>
 
-                <template v-else>
-                    <div>
-                        <v-btn
-                            variant="text"
-                            :disabled="form.processing"
-                            @click="cancelEdit"
-                        >
-                            Отмена
-                        </v-btn>
-
-                        <v-btn
-                            color="primary"
-                            :disabled="form.processing"
-                            :loading="form.processing"
-                            @click="change"
-                        >Обновить</v-btn>
-                    </div>
-                </template>
-            </div>
-        </v-card-text>
+                    <v-btn
+                        color="primary"
+                        variant="flat"
+                        :disabled="form.processing"
+                        :loading="form.processing"
+                        @click="change"
+                    >
+                        Обновить
+                    </v-btn>
+                </div>
+            </template>
+        </v-card-actions>
     </v-card>
 </template>

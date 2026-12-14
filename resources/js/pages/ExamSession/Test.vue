@@ -71,51 +71,62 @@ onUnmounted(async () => {
 })
 </script>
 
+
 <template>
     <Head title="Экзамен" />
 
-    <v-container class="py-4 sm:py-6">
-        <div class="mx-auto w-full max-w-7xl px-2 sm:px-4">
-            <div
-                v-if="examAttempt"
-                class="flex flex-col gap-6 lg:flex-row lg:items-start"
-            >
-                <main class="min-w-0 flex-1">
-                    <v-card-text class="px-2 py-4 sm:px-6 sm:py-6">
-                        <TasksList 
-                            :tasks="examAttempt.tasks" 
-                            :checking="false"
+    <v-container fluid class="py-4 py-sm-6">
+        <div class="mx-auto w-100" style="max-width: 1800px;">
+            <v-row v-if="examAttempt" align="start">
+                <v-col cols="12" lg="9">
+                    <div class="d-lg-none mb-4">
+                        <SidePanel
+                            :attempt="examAttempt"
+                            :can-finish="canFinish"
+                            @finish="isOpen = true"
                         />
-                    </v-card-text>
+                    </div>
 
-                    <div class="flex justify-center pt-4 sm:pt-5">
+                    <TasksList
+                        :tasks="examAttempt.tasks"
+                        :checking="false"
+                    />
+
+                    <div class="d-flex justify-center pt-5">
                         <v-btn
                             color="primary"
+                            variant="flat"
+                            size="large"
                             :disabled="!canFinish"
                             @click="isOpen = true"
-                            class="w-full sm:w-auto"
                         >
                             Завершить
                         </v-btn>
                     </div>
-                </main>
+                </v-col>
 
-                <aside
-                    class="w-full shrink-0 lg:sticky lg:top-6 lg:w-[260px]"
-                >
-                    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white">
-                        <SidePanel 
-                            :attempt="examAttempt" 
-                            @finish="isOpen=true"
+                <v-col cols="12" lg="3" class="d-none d-lg-block">
+                    <div
+                        class="position-fixed"
+                        style="
+                            top: 24px;
+                            width: min(25vw - 24px, 420px);
+                            max-height: calc(100dvh - 48px);
+                            overflow-y: auto;
+                        "
+                    >
+                        <SidePanel
+                            :attempt="examAttempt"
                             :can-finish="canFinish"
+                            @finish="isOpen = true"
                         />
                     </div>
-                </aside>
-            </div>
+                </v-col>
+            </v-row>
         </div>
     </v-container>
 
-    <FinishModal 
+    <FinishModal
         :url="finishUrl"
         v-model="isOpen"
     />
@@ -123,17 +134,17 @@ onUnmounted(async () => {
     <v-dialog
         v-model="fullscreenDialog"
         persistent
+        max-width="400"
     >
         <v-card
             title="Полноэкранный режим"
             subtitle="Для продолжения экзамена нажмите кнопку"
-            max-width="400"
-            class="m-auto"
         >
             <v-card-text>
                 <v-btn
                     color="primary"
-                    class="w-100"
+                    variant="flat"
+                    block
                     @click="enterFullscreen"
                 >
                     Полноэкранный режим

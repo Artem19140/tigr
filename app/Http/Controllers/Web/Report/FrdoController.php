@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Web\Report;
 use App\Http\Requests\Report\FrdoReportRequest;
 use App\Modules\Report\EnsureFrdoGenerationAvailable;
 use App\Modules\Report\FRDOReportsGenerator;
-use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
@@ -31,22 +30,21 @@ class FrdoController
         FRDOReportsGenerator $frdoGenerator
     ): StreamedResponse {
 
-        $type = $request->validated('type');
-        $date = Carbon::parse($request->validated('date'));
+        $dto = $request->toDto();
+        $type = $dto->getType();
+        $date = $dto->getDate();
 
         $this->ensureGenerationAvailable->execute(
-            $request->input('date'),
-            $type
+            $dto
         );
 
         $writer = $frdoGenerator->execute(
-            $request->validated('date'),
-            $type
+            $dto
         );
 
         $fileName = $type === 'certificates'
-            ? "Сертификаты_ФРДО_{$date->format('d.m.Y')}.xlsx"
-            : "Справки_ФРДО_{$date->format('d.m.Y')}.xlsx";
+            ? "Сертификаты_ФРДО_{$date->copy()->format('d.m.Y')}.xlsx"
+            : "Справки_ФРДО_{$date->copy()->format('d.m.Y')}.xlsx";
 
         $headers = [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -54,9 +52,11 @@ class FrdoController
             'Cache-Control' => 'max-age=0',
         ];
 
-        return new StreamedResponse(function () use ($writer) {
-            $writer->save('php://output');
-        }, 200, $headers);
+        return new StreamedResponse(fn () => 
+            $writer->save('php://output'),
+            200, 
+            $headers
+        );
     }
 
     #[Get('frdo/availability', 'reports.frdo.availability')]
@@ -64,8 +64,7 @@ class FrdoController
         FrdoReportRequest $request
     ): JsonResponse {
         $this->ensureGenerationAvailable->execute(
-            $request->input('date'),
-            $request->input('type')
+            $request->toDto()
         );
 
         return response()->json([

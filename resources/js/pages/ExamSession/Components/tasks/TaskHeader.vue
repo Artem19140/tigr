@@ -5,8 +5,9 @@ const props = defineProps<{
 }>()
 </script>
 
+
 <template>
-    <div class="flex min-w-0 items-center gap-3 p-4">
+    <div class="d-flex align-center ga-3 pa-4" style="min-width: 0;">
         <v-chip
             size="small"
             color="primary"
@@ -16,7 +17,7 @@ const props = defineProps<{
 
         <div
             v-if="saving"
-            class="flex items-center gap-2 text-xs text-medium-emphasis"
+            class="d-flex align-center ga-2 text-body-small text-medium-emphasis"
         >
             <v-progress-circular
                 indeterminate
@@ -24,9 +25,8 @@ const props = defineProps<{
                 size="16"
                 width="2"
             />
+
             <span>Сохранение ответа...</span>
         </div>
-        
     </div>
-    
 </template>

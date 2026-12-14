@@ -21,7 +21,7 @@ class ExamConductResource extends JsonResource
             'enrollments' => EnrollmentConductResource::collection($this->whenLoaded('enrollments')),
             'enrollmentsCount' => $this->whenCounted('enrollments_count'),
             'protocolComment' => $this->protocol_comment,
-            'hasSpeakingTasks' => $this->whenLoaded('type', fn () => $this->type->has_speaking_tasks),
+            'hasSpeakingTasks' => $this->whenLoaded('type', fn () => $this->hasSpeaking()),
             'shortName' => $this->whenLoaded('type', fn () => $this->shortName()),
         ];
     }

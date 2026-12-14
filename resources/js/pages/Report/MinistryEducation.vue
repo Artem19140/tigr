@@ -50,43 +50,44 @@ const disabled = computed(() =>
 )
 </script>
 
+
 <template>
     <Head title="МинОбрНауки" />
 
     <v-container>
-        <div class="mx-auto max-w-xl">
+        <div class="mx-auto" style="max-width: 36rem;">
             <v-card
                 title="МинОбрНауки"
                 subtitle="Выберите период для формирования данных."
             >
                 <v-card-text class="px-6">
-                    <div class="space-y-4">
-                        <div v-if="!http.lastWeek">
-                            <AppPeriodDate
-                                v-model:date-from="http.dateFrom"
-                                v-model:date-to="http.dateTo"
-                                :errors="http.errors"
-                            />
-                        </div>
-
-                        <v-checkbox
-                            v-model="http.lastWeek"
-                            label="Предыдущая неделя"
-                            :error-messages="http.errors.lastWeek"
-                            density="comfortable"
-                            hide-details="auto"
+                    <div v-if="!http.lastWeek">
+                        <AppPeriodDate
+                            v-model:date-from="http.dateFrom"
+                            v-model:date-to="http.dateTo"
+                            :errors="http.errors"
                         />
                     </div>
-                </v-card-text>
 
-                <v-card-text class="px-6 pb-6">
-                    <div class="flex justify-end">
+                    <v-divider v-if="!http.lastWeek" class="my-4" />
+
+                    <v-checkbox
+                        v-model="http.lastWeek"
+                        label="Предыдущая неделя"
+                        :error-messages="http.errors.lastWeek"
+                        density="comfortable"
+                        hide-details="auto"
+                    />
+
+                    <div class="d-flex justify-end mt-5">
                         <v-btn
                             color="primary"
                             :loading="loading"
                             :disabled="disabled"
                             @click="download"
-                        >Сформировать</v-btn>
+                        >
+                            Сформировать
+                        </v-btn>
                     </div>
                 </v-card-text>
             </v-card>

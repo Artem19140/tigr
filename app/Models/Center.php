@@ -16,13 +16,11 @@ class Center extends Model
 
     protected $fillable = [
         'name',
-        'director_fio',
         'certificates_issue_address',
         'ogrn',
         'inn',
         'registered_address',
         'name_genitive',
-        'time_zone',
         'commission_chairman',
         'short_name',
     ];

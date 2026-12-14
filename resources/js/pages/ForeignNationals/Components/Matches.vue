@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { debounce } from '@/helpers/debounce';
+import { Endpoint } from '@/interfaces/Interfaces';
 import { router, useHttp } from '@inertiajs/vue3';
 import { mdiAccountOutline, mdiAccountSearchOutline, mdiChevronDown, mdiChevronRight } from '@mdi/js';
 import { computed, ref, watch } from 'vue';
@@ -12,7 +13,9 @@ const props = defineProps<{
         passportNumber:string | undefined
         passportSeries:string | undefined
     },
-    findMatchesUrl: string
+    findMatches: {
+        endpoint: Endpoint
+    }
 }>()
 
 interface Match{
@@ -71,24 +74,27 @@ const matchRequest = () => {
     matchApi.passportSeries = props.form.passportSeries
     matchApi.passportNumber = props.form.passportNumber
     
-    matchApi.get(props.findMatchesUrl, {
-        onSuccess(response, httpResponse) {
-            matches.value = response.matches
-        },
+    matchApi.submit(
+        props.findMatches.endpoint.method,
+        props.findMatches.endpoint.url, {
+            onSuccess(response, httpResponse) {
+                matches.value = response.matches
+            },
     })
 }
 </script>
 
 
+
 <template>
     <div
-        class="d-inline-flex align-center ga-2 rounded-full border px-4 py-2 shadow-lg"
+        v-if="matches.length"
+        class="d-inline-flex flex-wrap align-center ga-2 rounded-lg border px-3 py-2"
         style="
             background-color: rgb(var(--v-theme-surface));
             color: rgb(var(--v-theme-on-surface));
             border-color: rgba(var(--v-border-color), var(--v-border-opacity));
         "
-        v-if="matches.length"
     >
         <v-icon
             :icon="mdiAccountSearchOutline"
@@ -96,7 +102,7 @@ const matchRequest = () => {
             color="medium-emphasis"
         />
 
-        <span class="text-medium-emphasis">
+        <span class="text-body-small text-medium-emphasis">
             Похожие записи
         </span>
 
@@ -108,18 +114,17 @@ const matchRequest = () => {
                 color="primary"
             />
 
-            <span class="text-caption text-medium-emphasis">
+            <span class="text-body-small text-medium-emphasis">
                 Поиск...
             </span>
         </template>
 
         <template v-else>
             <v-chip
-                size="x-small"
+                size="small"
                 density="comfortable"
                 color="error"
                 variant="tonal"
-                class="font-weight-bold"
             >
                 {{ matchesCount }}
             </v-chip>
@@ -133,30 +138,25 @@ const matchRequest = () => {
                     <v-btn
                         v-bind="props"
                         variant="text"
-                        size="x-small"
+                        size="small"
                         color="primary"
                         :append-icon="mdiChevronDown"
-                        class="px-1"
+                        density="comfortable"
                     >
                         Показать
                     </v-btn>
                 </template>
 
-                <v-card
-                    min-width="300"
-                    max-width="360"
-                    rounded="lg"
-                    elevation="4"
-                >
-                    <div class="px-4 py-3">
-                        <div class="text-subtitle-2 font-weight-medium">
+                <v-card min-width="300" max-width="360">
+                    <v-card-text class="pb-3">
+                        <div class="text-title-small">
                             Возможные совпадения
                         </div>
 
-                        <div class="text-caption text-medium-emphasis">
+                        <div class="text-body-small text-medium-emphasis mt-1">
                             Найдено записей: {{ matchesCount }}
                         </div>
-                    </div>
+                    </v-card-text>
 
                     <v-divider />
 
@@ -168,8 +168,6 @@ const matchRequest = () => {
                             :subtitle="match.passport"
                             :prepend-icon="mdiAccountOutline"
                             :append-icon="mdiChevronRight"
-                            rounded="lg"
-                            class="mx-2"
                             @click="router.visit(match.showUrl)"
                         />
                     </v-list>
@@ -178,7 +176,7 @@ const matchRequest = () => {
 
             <span
                 v-else
-                class="text-caption text-medium-emphasis"
+                class="text-body-small text-medium-emphasis"
             >
                 Не найдено
             </span>

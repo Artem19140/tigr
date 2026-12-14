@@ -33,16 +33,18 @@ const checking = inject<boolean>('checking')
 </script>
 
 <template>
-    <BaseTask 
+    <BaseTask
         :task="task"
         @retry="send"
-    >   
+    >
         <template #answers>
             <v-card-text>
                 <v-text-field
                     v-model="answer"
                     :readonly="checking"
                     label="Введите ответ"
+                    variant="outlined"
+                    density="comfortable"
                 />
             </v-card-text>
         </template>

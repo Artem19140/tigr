@@ -4,6 +4,7 @@ use App\Enums\TaskType;
 use App\Models\AttemptAnswer;
 use App\Models\Employee;
 use App\Models\ExamType;
+use App\Support\CenterTimezoneResolver;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -13,7 +14,7 @@ Route::middleware([
     ->group(function () {
         require __DIR__.'/exams_types.php';
 
-        Route::get('exams/types', fn () => ExamType::cached());
+        Route::get('exams/types', fn () => ExamType::select(['id', 'name'])->get());
     });
 
 require __DIR__.'/auth.php';
@@ -21,6 +22,12 @@ require __DIR__.'/exams_session.php';
 require __DIR__.'/platform_management.php';
 
 Route::redirect('', 'login');
+
+Route::get('server-time', fn() => response()->json([
+    'time' => now()->setTimezone('Europe/Samara')->format('H:i'),
+    'timestamp' => now()->timestamp,
+    'timezone' => CenterTimezoneResolver::resolve()
+]))->name('server-time-sync');
 
 Route::get('ret', function () {
     DB::transaction(function () {

@@ -43,6 +43,11 @@ final readonly class RuleResult
         return ! $this->available;
     }
 
+    public function isAvailable(): bool
+    {
+        return $this->available;
+    }
+
     public function toArray(): array
     {
         return [

@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use App\Enums\TaskType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Cache;
 
 class ExamType extends Model
 {
@@ -21,6 +21,7 @@ class ExamType extends Model
         'min_mark',
         'protocol_name',
         'amount_in_words',
+        'duration'
     ];
 
     protected $casts = [
@@ -39,10 +40,55 @@ class ExamType extends Model
         return $this->hasMany(Block::class, 'exam_type_id');
     }
 
-    public static function cached()
+    public function currentVersion()
     {
-        return Cache::rememberForever('exam_types', function () {
-            return self::select(['id', 'name'])->get();
-        });
+        return $this->version()
+            ->whereBetween(now(), [
+                'valid_from',
+                'valid_to'
+            ]);
+    }
+    
+    public function versions()
+    {
+        return $this->hasMany(ExamTypeVersion::class);
+    }
+
+    public function version()
+    {
+        return $this->hasOne(ExamTypeVersion::class);
+    }
+
+    public function hasSpeakingTasks(): bool
+    {
+        return $this->blocks()
+            ->whereHas(
+                'subblocks.tasks', 
+                fn($q) => $q->where('type', TaskType::Speaking)
+            )->exists();
+    }
+
+    public function tasksCount(): int
+    {
+        return Task::query()
+            ->whereHas('subblock.block.examType', function($q){
+                return $q->where('id', $this->id);
+            })
+            ->count();
+    }
+    public function minMark()
+    {
+        return $this->blocks()
+            ->sum('min_mark');
+    }
+    
+    public function needHumanReview(): bool
+    {
+        return Task::query()
+            ->whereHas('subblock.block.examType', function($q){
+                return $q->where('id', $this->id);
+            })
+            ->manualReview()
+            ->exists();
     }
 }

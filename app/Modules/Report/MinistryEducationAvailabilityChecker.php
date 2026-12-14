@@ -7,7 +7,7 @@ use App\Exceptions\BusinessException;
 use App\Models\Attempt;
 use Carbon\Carbon;
 
-class EnsureMinistryEducationAvailable
+class MinistryEducationAvailabilityChecker
 {
     public function execute(
         Carbon $dateFrom,

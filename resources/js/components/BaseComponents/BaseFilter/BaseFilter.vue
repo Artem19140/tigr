@@ -1,61 +1,18 @@
-<script setup lang="ts">
-import { computed, ref } from 'vue';
-import { router } from '@inertiajs/vue3';
-import { mdiFilterVariant, mdiClose, mdiMagnify } from '@mdi/js'
 
-const props = defineProps<{
-    form: any,
-    url: string,
-    filters: any
+<script setup lang="ts">
+import {
+    mdiFilterVariant,
+    mdiClose,
+    mdiMagnify,
+} from '@mdi/js'
+
+defineEmits<{
+    clear: []
+    search: []
 }>()
 
-const isOpen = ref<boolean>(false)
-const loading = defineModel<boolean>({default:false})
-    
-const filledCount = computed(() => {
-    if(!props.filters) return 0
-    return Object.values(props.filters).some(value => value !== null)
-})
-
-const find = () => {
-    loading.value = true
-    props.form.transform((data:any) => cleanFilters(data))
-        .get(props.url, {
-            preserveState: true,
-            preserveScroll: true,
-            replace: false,
-            onFinish:() => {
-                loading.value = false,
-                isOpen.value = false
-            }
-        })
-}
-
-const clean = () => {
-    props.form.reset()
-    isOpen.value = false
-    router.visit(props.url,  {
-        onFinish:() => {
-            loading.value = false
-        }
-    })
-}
-
-function cleanFilters(data: Record<string, any>) {
-    return Object.fromEntries(
-        Object.entries(data).map(([key, value]) => {
-            if (
-                value === '' ||
-                value === null ||
-                value === false ||
-                (typeof value === 'number' && isNaN(value))
-            ) {
-                return [key, undefined]
-            }
-            return [key, value]
-        })
-    )
-}
+const isOpen = defineModel('isOpen', { default: false })
+const filteredApplied = defineModel('filteredApplied', { default: false })
 </script>
 
 <template>
@@ -66,17 +23,16 @@ function cleanFilters(data: Record<string, any>) {
         location="bottom start"
         offset="8"
     >
-        <template #activator="{ props }">
+        <template #activator="{ props }">    
             <v-btn
                 v-bind="props"
                 icon
                 variant="text"
                 size="small"
-                class="rounded-lg"
             >
                 <v-badge
-                    color="error"
-                    :model-value="filledCount"
+                    :model-value="filteredApplied"
+                    color="primary"
                     dot
                 >
                     <v-icon :icon="mdiFilterVariant" />
@@ -84,9 +40,9 @@ function cleanFilters(data: Record<string, any>) {
             </v-btn>
         </template>
 
-        <v-card class="overflow-hidden rounded-xl border border-gray-200 shadow-lg">
-            <div class="flex items-center justify-between px-5 py-4">
-                <div class="text-base font-semibold text-high-emphasis">
+        <v-card>
+            <div class="d-flex align-center justify-space-between px-5 py-4">
+                <div class="text-title-medium">
                     Фильтры
                 </div>
 
@@ -95,37 +51,40 @@ function cleanFilters(data: Record<string, any>) {
                     variant="text"
                     size="small"
                     density="comfortable"
-                    class="rounded-lg text-medium-emphasis"
+                    color="medium-emphasis"
                     @click="isOpen = false"
                 />
             </div>
 
-            <div class="border-t border-gray-100" />
+            <v-divider />
 
-            <div class="max-h-[65vh] overflow-y-auto px-5 py-4">
-                <div class="space-y-4">
+            <div
+                class="overflow-y-auto px-5 py-4"
+                style="max-height: 65vh;"
+            >
+                <div class="d-flex flex-column ga-4">
                     <slot />
                 </div>
             </div>
 
-            <div class="border-t border-gray-100 px-5 py-3">
-                <div class="flex items-center justify-end gap-2">
-                    <v-btn
-                        variant="text"
-                        :disabled="form.processing"
-                        @click="clean"
-                    >
-                        Очистить
-                    </v-btn>
+            <v-divider />
 
-                    <v-btn
-                        :prepend-icon="mdiMagnify"
-                        color="primary"
-                        :disabled="form.processing"
-                        :loading="form.processing"
-                        @click="find"
-                    >Найти</v-btn>
-                </div>
+            <div class="d-flex align-center justify-end ga-2 px-5 py-3">
+                <v-btn
+                    variant="text"
+                    @click="$emit('clear')"
+                >
+                    Очистить
+                </v-btn>
+
+                <v-btn
+                    :prepend-icon="mdiMagnify"
+                    color="primary"
+                    variant="flat"
+                    @click="$emit('search')"
+                >
+                    Найти
+                </v-btn>
             </div>
         </v-card>
     </v-menu>

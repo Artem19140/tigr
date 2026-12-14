@@ -59,6 +59,7 @@ interface Row{
 </script>
 
 
+
 <template>
     <Head>
         <title>
@@ -67,88 +68,99 @@ interface Row{
             — результаты
         </title>
     </Head>
-    <div class="max-w-6xl m-auto px-4">    
-        <v-card>
-            <v-card-text>
-                <v-select
-                    v-model="selected"
-                    :items="results"
-                    variant="outlined"
-                    density="comfortable"
-                    hide-details
-                    :disabled="!availability.available"
-                />
-            </v-card-text>
 
-            <div v-if="availability.available">
-                <v-table>
-                    <thead>
-                        <tr>
-                            <th
-                                v-for="header, index in headers"
-                                :key="index"
-                                :colspan="header.colspan ?? 1"
-                                :rowspan="header.rowspan ?? 1"
-                                class="text-center"
-                            >
-                                {{ header.label }}
-                            </th>
-                        </tr>
+    <v-container>
+        <div>
+            <v-card>
+                <v-card-text>
+                    <v-row align="center">
+                        <v-col cols="12" sm="6" md="5">
+                            <v-select
+                                v-model="selected"
+                                :items="results"
+                                label="Тип результата"
+                                variant="outlined"
+                                density="comfortable"
+                                hide-details
+                                :disabled="!availability.available"
+                            />
+                        </v-col>
+                    </v-row>
+                </v-card-text>
 
-                        <tr>
-                            <template
-                                v-for="header, index in headers"
-                                :key="index"
-                            >
+                <template v-if="availability.available">
+                    <v-divider />
+
+                    <v-table>
+                        <thead>
+                            <tr>
                                 <th
-                                    v-for="children, index in header.childrens"
+                                    v-for="(header, index) in headers"
+                                    :key="index"
+                                    :colspan="header.colspan ?? 1"
+                                    :rowspan="header.rowspan ?? 1"
+                                    class="text-center text-body-small font-weight-semibold text-medium-emphasis"
+                                >
+                                    {{ header.label }}
+                                </th>
+                            </tr>
+
+                            <tr>
+                                <template
+                                    v-for="(header, index) in headers"
                                     :key="index"
                                 >
-                                    {{ children?.label }}
-                                </th>
-                            </template>
-                            
-                        </tr>
-                    </thead>
+                                    <th
+                                        v-for="(children, childIndex) in header.childrens"
+                                        :key="childIndex"
+                                        class="text-center text-body-small font-weight-medium text-medium-emphasis"
+                                    >
+                                        {{ children?.label }}
+                                    </th>
+                                </template>
+                            </tr>
+                        </thead>
 
-                    <tbody >
-                        <tr
-                            v-for="row, index in sortedRows"
-                            :key="index"
-                        >
-                            <td
-                            v-for="data, index in row"
-                            :key="index"
-                            class="text-center"
-                            :class="{
-                                    'text-orange': data.value === 'Справка',
-                                    'text-green': data.value === 'Сертификат'
-                            }"
+                        <tbody v-if="sortedRows.length">
+                            <tr
+                                v-for="(row, rowIndex) in sortedRows"
+                                :key="rowIndex"
                             >
-                                {{ data.value }}
-                            </td>
-                        </tr>
-                    </tbody>
-                    
-                </v-table>
+                                <td
+                                    v-for="(data, dataIndex) in row"
+                                    :key="dataIndex"
+                                    class="text-center text-body-medium"
+                                >
+                                    <span
+                                        :class="{
+                                            'text-warning font-weight-medium': data.value === 'Справка',
+                                            'text-success font-weight-medium': data.value === 'Сертификат',
+                                        }"
+                                    >
+                                        {{ data.value }}
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </v-table>
+
+                    <v-empty-state
+                        v-if="sortedRows.length === 0"
+                        :icon="mdiAccountSearchOutline"
+                        title="Участники не найдены"
+                        text="По выбранному фильтру нет результатов для отображения."
+                        class="py-8"
+                    />
+                </template>
+
                 <v-empty-state
-                    v-if="sortedRows.length === 0 && availability"
-                    :icon="mdiAccountSearchOutline"
-                    title="Участники не найдены"
-                    text="По выбранному фильтру нет результатов для отображения."
+                    v-else
+                    :icon="mdiFileSearchOutline"
+                    title="Данные недоступны"
+                    :text="availability.reason"
                     class="py-8"
                 />
-            </div>
-
-            <v-empty-state
-                v-else
-                :icon="mdiFileSearchOutline"
-                title="Данные недоступны"
-                :text="availability.reason"
-                class="py-8"
-            >
-
-            </v-empty-state>
-        </v-card>
-    </div>
+            </v-card>
+        </div>
+    </v-container>
 </template>

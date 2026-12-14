@@ -15,9 +15,11 @@ class ExamSessionController
     public function info(
         Enrollment $enrollment
     ) {
-        $exam = Exam::with([
-            'type',
-        ])->find($enrollment->exam_id);
+        $exam = Exam::find($enrollment->exam_id);
+
+        $exam->load([
+            'type.version' => fn($q) => $q->validAt($exam->begin_time)
+        ]);
 
         if ($enrollment->attempt()->exists()) {
             Log::info('Redirecting to attempt from start info exam session', [
@@ -42,7 +44,7 @@ class ExamSessionController
         return Inertia::render('ExamSession/Info', [
             'exam' => [
                 'duration' => $exam->duration(),
-                'minMark' => $exam->type->min_mark,
+                'minMark' => $exam->minMark(),
                 'tasksCount' => $exam->tasksCount(),
                 'minTimeFromStartToFinish' => ExamSettings::attemptMinDurationMinutes(),
                 'name' => $exam->fullName(),

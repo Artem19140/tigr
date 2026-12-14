@@ -14,15 +14,15 @@ const props = defineProps<{
 </script>
 
 <template>
-    <div class="my-4 w-full">
+    <div class="my-4 w-100">
         <div
-            class="flex min-w-0"
+            class="d-flex"
             :class="{
-                'justify-between': justify === 'between',
-                'flex-col': direction === 'column',
-                'items-end': align === 'end',
+                'justify-space-between': justify === 'between',
+                'flex-column': direction === 'column',
+                'align-end': align === 'end',
             }"
-            :style="{ gap: `${gap}px` }"
+            :style="{ gap: `${gap}px`, minWidth: 0 }"
         >
             <RenderBlocks :content="children" />
         </div>

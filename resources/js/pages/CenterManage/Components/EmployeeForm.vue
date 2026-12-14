@@ -1,81 +1,78 @@
 <script setup lang="ts">
 
 import { computed, onMounted, ref } from 'vue';
-import { useHttp } from '@inertiajs/vue3';
-import { EmployeeCreate, EmployeeEdit} from '@/interfaces/Employee';
+import { EmployeeCreate, EmployeeEdit, Role} from '@/interfaces/Employee';
 
 const props = defineProps<{
     errors: any,
-    loading:boolean
+    loading:boolean,
+    roles: Array<Role>
 }>()
 
 const form = defineModel<EmployeeEdit | EmployeeCreate>('form', {required:true})
 const readOnly = computed(() => props.loading)
-
-const rolesList = ref<[]>()
-
-const http = useHttp()
-
-onMounted(() => {
-    http.get('/roles', {
-        onSuccess:(response : any) => {
-            rolesList.value = response.data
-        }
-    })
-})
 </script>
 
+
 <template>
-    <div class="space-y-5">
+    <div class="d-flex flex-column ga-6">
         <div>
-            <div class="mb-4 text-sm font-semibold text-medium-emphasis">
+            <div class="text-title-small text-medium-emphasis mb-4">
                 Личные данные
             </div>
 
-            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-                <v-text-field
-                    v-model="form.surname"
-                    label="Фамилия"
-                    :error-messages="errors.surname"
-                    :readonly="readOnly"
-                    variant="outlined"
-                    density="comfortable"
-                    hide-details="auto"
-                />
+            <v-row>
+                <v-col cols="12" md="6">
+                    <v-text-field
+                        v-model="form.surname"
+                        label="Фамилия"
+                        :error-messages="errors.surname"
+                        :readonly="readOnly"
+                        variant="outlined"
+                        density="comfortable"
+                        hide-details="auto"
+                    />
+                </v-col>
 
-                <v-text-field
-                    v-model="form.name"
-                    label="Имя"
-                    :error-messages="errors.name"
-                    :readonly="readOnly"
-                    variant="outlined"
-                    density="comfortable"
-                    hide-details="auto"
-                />
+                <v-col cols="12" md="6">
+                    <v-text-field
+                        v-model="form.name"
+                        label="Имя"
+                        :error-messages="errors.name"
+                        :readonly="readOnly"
+                        variant="outlined"
+                        density="comfortable"
+                        hide-details="auto"
+                    />
+                </v-col>
 
-                <v-text-field
-                    v-model="form.patronymic"
-                    label="Отчество"
-                    :error-messages="errors.patronymic"
-                    :readonly="readOnly"
-                    variant="outlined"
-                    density="comfortable"
-                    hide-details="auto"
-                />
-            </div>
+                <v-col cols="12" md="6">
+                    <v-text-field
+                        v-model="form.patronymic"
+                        label="Отчество"
+                        :error-messages="errors.patronymic"
+                        :readonly="readOnly"
+                        variant="outlined"
+                        density="comfortable"
+                        hide-details="auto"
+                    />
+                </v-col>
+            </v-row>
         </div>
 
+        <v-divider />
+
         <div>
-            <div class="mb-4 text-sm font-semibold text-medium-emphasis">
+            <div class="text-title-small text-medium-emphasis mb-4">
                 Доступ
             </div>
 
-            <div class="space-y-5">
+            <div class="d-flex flex-column ga-5">
                 <v-autocomplete
                     v-model="form.roles"
                     label="Роли"
-                    :items="rolesList"
-                    item-title="label"
+                    :items="roles"
+                    item-title="name"
                     item-value="id"
                     :loading="loading"
                     :disabled="loading"

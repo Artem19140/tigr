@@ -77,4 +77,10 @@ return [
     ],
 
     'statistics' => 'Просмотр статистики',
+
+    'memorandum' => [
+        'security' => 'Служебка охрана',
+        'vice-rector-security' => 'Служебка проректор по безопастности'
+    ]
+    
 ];

@@ -50,41 +50,49 @@ onMounted(() => {
 })
 </script>
 
+
 <template>
-    <aside class="sticky top-6 w-[120px] shrink-0">
-        <div class="rounded-xl border border-gray-200 bg-white p-3">
-            <div class="mb-3 text-center text-xs font-medium text-medium-emphasis">
-                Задания
-            </div>
+    <aside class="position-sticky flex-shrink-0" style="top: 24px; width: 120px;">
+        <v-card variant="flat">
+            <div class="pa-3">
+                <div class="mb-3 text-center text-body-small font-weight-medium text-medium-emphasis">
+                    Задания
+                </div>
 
-            <div class="grid grid-cols-2 gap-2">
-                <button
-                    v-for="task in attempt.tasks"
-                    :key="task.id"
-                    type="button"
-                    class="flex h-9 items-center justify-center rounded-lg border text-xs font-semibold transition-colors"
-                    :class="
-                        currentTaskId === task.id
-                            ? 'border-primary bg-primary text-white'
-                            : 'border-gray-200 bg-white text-medium-emphasis hover:bg-gray-50'
+                <div
+                    style="
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 8px;
                     "
-                    @click="scrollToTask(task.id)"
                 >
-                    <v-icon
-                        :icon="taskParams(task).icon"
-                        size="14"
-                        :color="
-                            currentTaskId === task.id
-                                ? 'white'
-                                : taskParams(task).color
-                        "
-                    />
+                    <v-btn
+                        v-for="task in attempt.tasks"
+                        :key="task.id"
+                        :color="currentTaskId === task.id ? 'primary' : 'secondary'"
+                        :variant="currentTaskId === task.id ? 'flat' : 'outlined'"
+                        size="small"
+                        min-width="0"
+                        height="36"
+                        class="px-0"
+                        @click="scrollToTask(task.id)"
+                    >
+                        <v-icon
+                            :icon="taskParams(task).icon"
+                            size="14"
+                            :color="
+                                currentTaskId === task.id
+                                    ? 'white'
+                                    : taskParams(task).color
+                            "
+                        />
 
-                    <span class="ml-1">
-                        {{ task.order }}
-                    </span>
-                </button>
+                        <span class="ml-1">
+                            {{ task.order }}
+                        </span>
+                    </v-btn>
+                </div>
             </div>
-        </div>
+        </v-card>
     </aside>
 </template>

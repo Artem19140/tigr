@@ -18,33 +18,36 @@ defineOptions({
 
 </script>
 
+
 <template>
     <Head>
         <title>Адреса</title>
     </Head>
 
     <v-container max-width="700">
-        <div class="flex items-center justify-between">
+        <div class="d-flex align-center justify-space-between ga-3">
             <div>
-                <div class="text-xl font-semibold text-high-emphasis">
+                <div class="text-title-large text-high-emphasis">
                     Адреса
                 </div>
 
-                <div class="mt-1 text-sm text-medium-emphasis">
+                <div class="mt-1 text-body-small text-medium-emphasis">
                     Экзаменационные адреса центра.
                 </div>
             </div>
 
             <v-btn
-                color="create"
                 v-if="addresses.data.length > 0 && createUrl"
+                color="create"
                 @click="router.visit(createUrl)"
-            >Добавить</v-btn>
+            >
+                Добавить
+            </v-btn>
         </div>
 
         <div
             v-if="addresses.data.length > 0"
-            class="mt-5 space-y-3"
+            class="d-flex flex-column ga-3 mt-5"
         >
             <AddressCard
                 v-for="address in addresses.data"
@@ -61,10 +64,12 @@ defineOptions({
             class="py-10"
         >
             <v-btn
-                color="create"
                 v-if="createUrl"
+                color="create"
                 @click="router.visit(createUrl)"
-            >Добавить</v-btn>
+            >
+                Добавить
+            </v-btn>
         </v-empty-state>
     </v-container>
 </template>

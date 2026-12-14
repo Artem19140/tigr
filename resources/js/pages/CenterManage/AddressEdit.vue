@@ -1,116 +1,100 @@
 <script setup lang="ts">
-import { useConfirm } from '@/composables/useConfirm';
-import { AddressEdit } from '@/interfaces/Address';
-import EmployeeLayout from '@/layouts/EmployeeLayout.vue';
-import { Head, router, useForm } from '@inertiajs/vue3';
+import { useConfirm } from '@/composables/useConfirm'
+import { AddressForm as AddressFormType } from '@/interfaces/Address'
+import EmployeeLayout from '@/layouts/EmployeeLayout.vue'
+import { Head, router, useForm } from '@inertiajs/vue3'
+import AddressForm from './Components/AddressForm.vue';
 
 const props = defineProps<{
     address: {
-        data: AddressEdit
+        data: AddressFormType
     },
-    updateUrl:string,
-    backUrl:string
+    updateUrl: string,
+    backUrl: string
 }>()
 
 defineOptions({
-  layout: [EmployeeLayout],
+    layout: [EmployeeLayout],
 })
 
+const regions = [
+    'Удмуртская республика'
+]
+
+const cities = [
+    'Ижевск'
+]
+
 const form = useForm({
-    address: props.address.data.address,
-    capacity: props.address.data.capacity
+    region: props.address.data.region ?? undefined,
+    city: props.address.data.city ?? undefined,
+    street: props.address.data.street ?? undefined,
+    house: props.address.data.house ?? undefined,
+    building: props.address.data.building ?? undefined,
+    floor: props.address.data.floor ?? undefined,
+    room_type: props.address.data.room_type ?? undefined,
+    room: props.address.data.room ?? undefined,
+    capacity: props.address.data.capacity ?? undefined,
 })
 
 const close = async () => {
-    if(form.isDirty){
-            const {confirmOpen} = useConfirm()
-            const ok = await confirmOpen('Отменить редактирование адреса?')
-            if(!ok) return
-        }   
+    if (form.isDirty) {
+        const { confirmOpen } = useConfirm()
+        const ok = await confirmOpen('Отменить редактирование адреса?')
+        if (!ok) return
+    }
+
     form.resetAndClearErrors()
     router.visit(props.backUrl)
 }
 </script>
 
+
 <template>
     <Head title="Редактирование адреса" />
 
-    <v-container max-width="700">
-        <v-card class="overflow-hidden rounded-xl">
-
-            <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-high-emphasis">
+    <v-container max-width="700" class="px-3 px-sm-4">
+        <v-card>
+            <v-card-text class="px-4 px-sm-6 pt-5 pt-sm-6">
+                <div class="text-title-large text-high-emphasis">
                     Редактирование адреса
                 </div>
 
-                <div class="mt-1 text-sm text-medium-emphasis">
+                <div class="mt-1 text-body-small text-medium-emphasis">
                     Измените адрес и вместимость экзаменационного места.
                 </div>
             </v-card-text>
 
-            <v-card-text class="px-6">
-                <div class="space-y-5">
-                    <div>
-                        <v-text-field
-                            v-model="form.address"
-                            :disabled="address.data.examsExists"
-                            label="Адрес"
-                            placeholder="Введите адрес"
-                            variant="outlined"
-                            density="comfortable"
-                            :error-messages="form.errors.address"
-                        />
-
-                        <div
-                            class="mt-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-medium-emphasis"
-                        >
-                            <template v-if="address.data.examsExists">
-                                Адрес нельзя изменить, поскольку к нему уже
-                                привязаны экзамены.
-                            </template>
-
-                            <template v-else>
-                                Адрес можно редактировать до первой привязки
-                                экзамена.
-                            </template>
-                        </div>
-                    </div>
-
-                    <v-number-input
-                        v-model="form.capacity"
-                        label="Вместимость"
-                        variant="outlined"
-                        control-variant="stacked"
-                        density="comfortable"
-                        :min="1"
-                        :error-messages="form.errors.capacity"
-                    />
-                </div>
+            <v-card-text class="px-4 px-sm-6">
+                <AddressForm
+                    :form="form"
+                    :regions="regions"
+                    :cities="cities"
+                    :address-disabled="address.data.examsExists"
+                />
             </v-card-text>
 
-            <v-card-text class="px-6 pb-6">
-                <div class="flex justify-end gap-2">
-                    <v-btn
-                        variant="text"
-                        :disabled="form.processing"
-                        @click="close"
-                    >
-                        Отмена
-                    </v-btn>
+            <v-divider />
 
-                    <v-btn
-                        color="primary"
-                        :loading="form.processing"
-                        :disabled="
-                            form.processing ||
-                            !form.address ||
-                            !form.capacity ||
-                            !form.isDirty
-                        "
-                        @click="form.patch(updateUrl)"
-                    >Сохранить</v-btn>
-                </div>
-            </v-card-text>
+            <v-card-actions class="d-flex flex-column-reverse flex-sm-row justify-end ga-2 px-4 px-sm-6 py-4">
+                <v-btn
+                    variant="text"
+                    :disabled="form.processing"
+                    @click="close"
+                >
+                    Отмена
+                </v-btn>
+
+                <v-btn
+                    color="primary"
+                    variant="flat"
+                    :loading="form.processing"
+                    :disabled="form.processing || !form.capacity || !form.isDirty"
+                    @click="form.patch(updateUrl)"
+                >
+                    Сохранить
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-container>
 </template>

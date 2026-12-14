@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Modules\Shared\CenterData;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
 use Database\Factories\AttemptFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -175,7 +175,6 @@ class Attempt extends Model
     public function scopeUnreviewed(Builder $query): Builder
     {
         return $query
-            // ->whereNotNull('finished_at')
             ->whereNull('reviewed_at');
     }
 
@@ -206,7 +205,7 @@ class Attempt extends Model
 
     public function timeZone(): string
     {
-        return CenterData::timeZone();
+        return CenterTimezoneResolver::resolve();
     }
 
     protected function startedAtLocal(): Attribute

@@ -1,12 +1,10 @@
-
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { router, usePage } from '@inertiajs/vue3'
 import { useDisplay } from 'vuetify'
-import { useConfirm } from '@/composables/useConfirm'
 import FileViewModal from '@/components/Modals/FileViewModal.vue'
 import BaseLayout from './BaseLayout.vue'
-
+import ProductionBadge from '@/components/ProductionBadge.vue'
 import {
     mdiPaw,
     mdiAccountGroup,
@@ -19,14 +17,19 @@ import {
     mdiMenu,
     mdiClipboardList,
     mdiDevices,
-    mdiAccount,
     mdiChevronDown,
     mdiMenuOpen,
+    mdiKeyOutline,
+    mdiAccount
 } from '@mdi/js'
-import ProductionBadge from '@/components/ProductionBadge.vue'
+import ThemeSwitcher from './ThemeSwitcher.vue'
+import ServerTime from './ServerTime.vue'
 
 const page = usePage<any>()
-const { mobile } = useDisplay()
+
+const { width, xs, mdAndUp } = useDisplay()
+
+const mobile = computed(() => width.value < 1280)
 
 const navigation = computed(
     () => page.props?.auth?.navigation
@@ -42,12 +45,11 @@ const employeeName = computed(
         .join(' ')
 )
 
-const drawer = ref(false)
-const rail = ref(true)
-
 const activeItem = ref<string[]>([page.url ?? ''])
 const opened = ref<string[]>([])
 
+const drawer = ref(false)
+const rail = ref(true)
 
 watch(
     mobile,
@@ -56,15 +58,6 @@ watch(
     },
     { immediate: true }
 )
-
-const logout = async () => {
-    const { confirmOpen } = useConfirm()
-    const ok = await confirmOpen('Выйти из аккаунта?')
-
-    if (!ok) return
-
-    router.post(navigation.value.auth.logout.url)
-}
 
 const visit = (url: string) => {
     if (mobile.value) {
@@ -101,16 +94,31 @@ const menuProps = {
     }
 }
 
+const profileProps = {
+    twoFactorAuth: {
+        icon: mdiKeyOutline,
+    },
+    otherDevices: {
+        icon: mdiDevices,
+    },
+    logout: {
+        icon: mdiLogout,
+    }
+}
+
 type MenuKey = keyof typeof menuProps
+type ProfileKey = keyof typeof profileProps
 </script>
+
 
 <template>
     <BaseLayout>
 
         <v-app-bar
-            density="compact"
+            :density="xs ? 'compact' : 'comfortable'"
+            :height="xs ? 56 : 64"
             flat
-            class="border-b border-gray-200 bg-background pr-4"
+            class="border-b px-2 px-sm-4"
         >
             <v-app-bar-nav-icon
                 v-if="mobile"
@@ -118,59 +126,111 @@ type MenuKey = keyof typeof menuProps
                 aria-label="Открыть меню"
                 @click="drawer = !drawer"
             />
-            
-            <div class="d-flex align-center justify-end pa-2">
-                <v-app-bar-nav-icon
-                    v-if="!mobile"
-                    icon
-                    size="small"
-                    variant="text"
-                    :title="rail ? 'Закрепить меню' : 'Открепить меню'"
-                    @click="rail = !rail"
-                >
-                    <v-icon
-                        :icon="rail ? mdiMenu : mdiMenuOpen"
-                    />
-                </v-app-bar-nav-icon>
-            </div>
 
-            <div class="flex items-center gap-2 font-semibold text-base">
-                <v-icon :icon="mdiPaw" size="22" color="grey" />
-                <span>Тигр</span>
+            <v-btn
+                v-else
+                icon
+                size="small"
+                variant="text"
+                :title="rail ? 'Закрепить меню' : 'Открепить меню'"
+                :aria-label="rail ? 'Закрепить меню' : 'Открепить меню'"
+                @click="rail = !rail"
+            >
+                <v-icon :icon="rail ? mdiMenu : mdiMenuOpen" />
+            </v-btn>
+
+            <div class="d-flex align-center ga-2 ml-2 flex-shrink-0">
+                <v-icon
+                    :icon="mdiPaw"
+                    size="22"
+                    color="medium-emphasis"
+                />
+
+                <span class="text-title-medium font-weight-medium text-high-emphasis">
+                    Тигр
+                </span>
             </div>
 
             <v-spacer />
 
-            <v-menu location="bottom end">
+            <ServerTime
+                v-if="mdAndUp"
+                :time-sync-endpoint="page.props.timeSyncEndpoint"
+                class="mr-2"
+            />
+
+            <ThemeSwitcher />
+
+            <v-menu
+                location="bottom end"
+                :offset="8"
+            >
                 <template #activator="{ props }">
                     <v-btn
                         v-bind="props"
                         variant="text"
-                        class="normal-case"
-                        :append-icon="mdiChevronDown"
+                        class="text-none ml-1 px-2"
+                        :aria-label="`Профиль: ${employeeName}`"
+                        :title="employeeName"
                     >
-                        {{ employeeName }}
+                        <v-avatar
+                            color="primary"
+                            variant="tonal"
+                            size="32"
+                            class="mr-2"
+                        >
+                            <v-icon
+                                v-if="xs"
+                                :icon="mdiAccount"
+                                size="20"
+                            />
+                            <span v-else class="text-caption font-weight-medium">
+                                {{ employeeName
+                                    .split(' ')
+                                    .slice(0, 2)
+                                    .map(part => part.charAt(0))
+                                    .join('')
+                                }}
+                            </span>
+                        </v-avatar>
+
+                        <span
+                            v-if="!xs"
+                            class="text-body-2 font-weight-medium text-truncate"
+                            style="max-width: 160px"
+                        >
+                            {{ employeeName }}
+                        </span>
+
+                        <v-icon
+                            :icon="mdiChevronDown"
+                            size="small"
+                            class="ml-1"
+                        />
                     </v-btn>
                 </template>
 
-                <v-list density="compact" min-width="180">
-                    <v-list-item
-                        title="Другие устройства"
-                        :prepend-icon="mdiDevices"
-                        @click="router.visit('/auth/sessions')"
-                    />
+                <v-card min-width="220" max-width="280">
+                    <v-list density="compact">
+                        <template
+                            v-for="(item, key) in navigation.profile"
+                            :key="key"
+                        >
+                            <v-divider v-if="key === 'logout'" />
 
-                    <v-divider />
-
-                    <v-list-item
-                        :prepend-icon="mdiLogout"
-                        title="Выйти"
-                        value="logout"
-                        @click="logout"
-                    />
-                </v-list>
+                            <v-list-item
+                                :prepend-icon="profileProps[key as ProfileKey]?.icon"
+                                :title="item.label"
+                                @click="router.visit(item.url, {
+                                    method: item.method
+                                })"
+                            />
+                        </template>
+                    </v-list>
+                </v-card>
             </v-menu>
         </v-app-bar>
+
 
         <v-navigation-drawer
             v-model="drawer"
@@ -179,16 +239,10 @@ type MenuKey = keyof typeof menuProps
             :rail="!mobile && rail"
             :expand-on-hover="!mobile && rail"
             :scrim="mobile"
+            :width="280"
         >
-            
-            <div class="flex h-full flex-col">
-                
+            <div class="d-flex flex-column h-100">
 
-                <div class="px-3">
-                    <div class="border-t border-gray-200" />
-                </div>
-
-             
                 <v-list
                     v-model:selected="activeItem"
                     v-model:opened="opened"
@@ -208,11 +262,9 @@ type MenuKey = keyof typeof menuProps
                                 <v-list-item
                                     v-bind="props"
                                     :title="item.label"
-                                    :prepend-icon="
-                                        menuProps[key as MenuKey]?.icon
-                                    "
-                                    class="mb-1 rounded-lg"
+                                    :prepend-icon="menuProps[key as MenuKey]?.icon"
                                     color="primary"
+                                    class="mb-1 rounded-lg"
                                 />
                             </template>
 
@@ -221,8 +273,8 @@ type MenuKey = keyof typeof menuProps
                                 :key="subItem.url"
                                 :value="subItem.url"
                                 :title="subItem.label"
-                                class="mb-1 rounded-lg"
                                 color="primary"
+                                class="mb-1 rounded-lg"
                                 @click.stop="visit(subItem.url)"
                             />
                         </v-list-group>
@@ -231,11 +283,9 @@ type MenuKey = keyof typeof menuProps
                             v-else
                             :value="item.url"
                             :title="item.label"
-                            :prepend-icon="
-                                menuProps[key as MenuKey]?.icon
-                            "
-                            class="mb-1 rounded-lg"
+                            :prepend-icon="menuProps[key as MenuKey]?.icon"
                             color="primary"
+                            class="mb-1 rounded-lg"
                             @click="visit(item.url)"
                         />
                     </template>
@@ -246,6 +296,7 @@ type MenuKey = keyof typeof menuProps
         <ProductionBadge
             v-if="page.props.warningIsProduction"
         />
+
         <slot />
     </BaseLayout>
 

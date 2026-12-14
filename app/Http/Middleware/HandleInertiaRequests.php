@@ -4,10 +4,13 @@ namespace App\Http\Middleware;
 
 use App\Models\Employee;
 use App\Models\ForeignNational;
-use App\Navigation\CenterManageNavigation;
+use App\Modules\Shared\Endpoint;
+use App\Navigation\CenterManagementNavigation;
 use App\Navigation\ExamNavigation;
 use App\Navigation\MainMenuNavigation;
+use App\Navigation\ProfileNavigation;
 use App\Navigation\ReportNavigation;
+use App\Support\CenterTimezoneResolver;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -16,8 +19,10 @@ class HandleInertiaRequests extends Middleware
     public function __construct(
         private MainMenuNavigation $menuNavigation,
         private ReportNavigation $reportNavigation,
-        protected CenterManageNavigation $centerManageNavigation,
-        private ExamNavigation $examNavigation
+        protected CenterManagementNavigation $centerManagementNavigation,
+        private ExamNavigation $examNavigation,
+        protected ProfileNavigation $profileNavigation,
+        protected CenterTimezoneResolver $timezoneProvider
     ) {}
 
     /**
@@ -49,7 +54,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
-
+        
         return array_merge(parent::share($request), [
             'flash' => [
                 'success' => session('success'),
@@ -63,7 +68,13 @@ class HandleInertiaRequests extends Middleware
             'auth.navigation' => fn () => $user
                 ? $this->resolveNavigation($user)
                 : null,
+                
             'warningIsProduction' => app()->isProduction() && auth()->user()?->isPlatformAdmin(),
+
+            'timeSyncEndpoint' => fn () => $user
+                ? Endpoint::get(route('server-time-sync'))->toArray()
+                : null
+            
         ]);
     }
 
@@ -85,6 +96,8 @@ class HandleInertiaRequests extends Middleware
         $navigation = [];
 
         $navigation['menu'] = $this->menuNavigation->resolve($user);
+
+        $navigation['profile'] = $this->profileNavigation->resolve();
 
         $navigation['auth'] = [
             'logout' => [

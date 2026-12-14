@@ -4,22 +4,23 @@ namespace App\Modules\Report;
 
 use App\Enums\BusinessCode;
 use App\Exceptions\BusinessException;
+use App\Http\Controllers\Web\Report\FlatTableDto;
 use App\Models\Attempt;
-use App\Modules\Shared\CenterData;
+use App\Support\CenterTimezoneResolver;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 
-class EnsureFlatTableAvailable
+class FlatTableAvailabilityChecker
 {
     public function execute(
-        Carbon $dateFrom,
-        Carbon $dateTo
+       FlatTableDto $dto
     ): void {
         $period = $this->getPeriod(
-            $dateFrom,
-            $dateTo
+            $dto->getDateFrom(),
+            $dto->getDateTo()
         );
 
-        if ($this->hasNoDataFor($period)) {
+        if ($this->hasNoDataFor($period, $dto->getExamTypeId())) {
             throw new BusinessException(
                 BusinessCode::NoData
             );
@@ -30,7 +31,7 @@ class EnsureFlatTableAvailable
         Carbon $dateFrom,
         Carbon $dateTo
     ): array {
-        $timeZone = CenterData::timeZone();
+        $timeZone = CenterTimezoneResolver::resolve();
 
         $begin = $dateFrom->copy()->setTimezone(
             $timeZone
@@ -46,11 +47,14 @@ class EnsureFlatTableAvailable
         ];
     }
 
-    protected function hasNoDataFor(array $period): bool
+    protected function hasNoDataFor(array $period, int $examTypeId): bool
     {
         return ! Attempt::query()
             ->whereBetween('created_at', $period)
             ->whereNotNull('reviewed_at')
+            ->whereHas('exam.type', 
+                fn(Builder $q) => $q->where('id', $examTypeId)
+            )
             ->exists();
     }
 }

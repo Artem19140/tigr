@@ -14,6 +14,7 @@ enum TaskType: string
     {
         return match ($this) {
             self::SingleChoice => true,
+            self::SingleInput => true,
             default => false
         };
     }

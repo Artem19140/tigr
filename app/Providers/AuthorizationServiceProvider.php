@@ -75,6 +75,18 @@ class AuthorizationServiceProvider extends ServiceProvider
             );
         });
 
+        Gate::define('memorandums-security', fn(Employee $employee) =>
+            $employee->hasPermission(
+                Permission::MemorandumSecurity
+            )
+        );
+
+        Gate::define('memorandums-security-vice-rector', fn(Employee $employee) =>
+            $employee->hasPermission(
+                Permission::MemorandumSecurityViceRector
+            )
+        );
+
         Gate::define('center-manage', function (Employee $employee) {
             return
                 $employee->can('view', Center::class) ||

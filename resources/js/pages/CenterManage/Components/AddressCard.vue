@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import BaseThreeDotDropdown from '@/components/BaseComponents/BaseThreeDotDropdown/BaseThreeDotDropdown.vue';
 import { useConfirmationOptionsDialog } from '@/composables/useConfirmationOptionsDialog';
 import { AddressIndex } from '@/interfaces/Address';
 import { router, useForm } from '@inertiajs/vue3';
-import { mdiDelete, mdiPencil } from '@mdi/js'
 
 const props = defineProps<{
     address:AddressIndex
@@ -12,44 +12,71 @@ const form = useForm()
 
 const deleteAddress = async () => {
     const {open} = useConfirmationOptionsDialog() 
-    const ok = await open(`Деактивировать адрес ${props.address.address} ?`)
+    const ok = await open('Деактивировать адрес?')
     if(!ok) return
 
-    form.delete(props.address.destroyUrl)
+    if(! props.address.actions.destroy) return 
+
+    form.submit(
+        props.address.actions.destroy.endpoint.method, 
+        props.address.actions.destroy.endpoint.url
+    )
+}
+
+const executeAction = (key: string, action: any) => {
+    if(key === 'destroy'){
+        deleteAddress()
+        return 
+    }
+
+    router.visit(action.endpoint.url, {
+        method: action.endpoint.method
+    })
 }
 </script>
 
-<template>
-    <v-card
-        :class="address.isActive ? 'border-gray-200' : 'border-red-200'"
-    >
-        <div class="px-5 py-4">
-            <div class="flex items-start justify-between gap-4">
 
-                <div class="min-w-0 flex-1">
-                    <div class="truncate text-base font-semibold text-high-emphasis">
-                        {{ address.address }}
+<template>
+    <v-card>
+        <v-card-text class="pa-5">
+            <div class="d-flex align-start justify-space-between ga-4">
+                <div class="flex-grow-1" style="min-width: 0;">
+                    <div class="text-title-medium text-high-emphasis text-truncate">
+                        {{ address.fullName }}
                     </div>
 
-                    <div class="mt-1 text-sm text-medium-emphasis">
+                    <div class="mt-1 text-body-small text-medium-emphasis">
                         Вместимость:
-                        <span class="font-medium text-medium-emphasis">
+                        <span class="font-weight-medium">
                             {{ address.capacity }}
                         </span>
                         человек
                     </div>
 
-                    <div
+                    <v-chip
                         v-if="!address.isActive"
-                        class="mt-3 inline-flex items-center rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-600"
+                        color="error"
+                        variant="tonal"
+                        size="small"
+                        class="mt-3"
                     >
                         Адрес неактивен
-                    </div>
+                    </v-chip>
                 </div>
 
-                <div class="flex shrink-0 items-center gap-1">
-                    <v-tooltip
-                        v-if="address.editUrl"
+                <div class="d-flex align-center ga-1 flex-shrink-0">
+                    <base-three-dot-dropdown>
+                        <v-list-item
+                            v-for="(action, key, index) in address.actions"
+                            :key="key"
+                            @click="() => executeAction(key, action)"
+                        >
+                            {{ action?.label }}
+                        </v-list-item>
+                    </base-three-dot-dropdown>
+
+                    <!-- <v-tooltip
+                        v-if="address.actions.edit"
                         text="Редактировать"
                         location="top"
                     >
@@ -59,12 +86,11 @@ const deleteAddress = async () => {
                                 :icon="mdiPencil"
                                 variant="text"
                                 density="comfortable"
-                                color="grey-darken-1"
-                                :disabled="
-                                    form.processing ||
-                                    !address.isActive
-                                "
-                                @click="router.visit(address.editUrl)"
+                                color="secondary"
+                                :disabled="form.processing || !address.isActive"
+                                @click="router.visit(address.actions.edit.endpoint.url, {
+                                    method: address.actions.edit.endpoint.method
+                                })"
                             />
                         </template>
                     </v-tooltip>
@@ -82,16 +108,13 @@ const deleteAddress = async () => {
                                 density="comfortable"
                                 color="error"
                                 :loading="form.processing"
-                                :disabled="
-                                    form.processing ||
-                                    !address.isActive
-                                "
+                                :disabled="form.processing || !address.isActive"
                                 @click="deleteAddress"
                             />
                         </template>
-                    </v-tooltip>
+                    </v-tooltip> -->
                 </div>
             </div>
-        </div>
+        </v-card-text>
     </v-card>
 </template>

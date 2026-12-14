@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests\Report;
 
+use App\Http\Controllers\Web\Report\FrdoDto;
+use App\Support\CenterTimezoneResolver;
+use Carbon\Carbon;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -42,4 +45,17 @@ class FrdoReportRequest extends FormRequest
             ],
         ];
     }
+
+    public function toDto(): FrdoDto 
+    {
+        $type = (string) $this->input('type');
+        $date = Carbon::parse($this->input('date'))
+            ->setTimezone(CenterTimezoneResolver::resolve());
+
+        return new FrdoDto(
+            $type,
+            $date
+        );
+    }
+    
 }

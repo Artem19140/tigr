@@ -38,7 +38,10 @@ class ObservabilityServiceProvider extends ServiceProvider
         });
 
         Event::listen(CommandFinished::class, function (CommandFinished $event) {
-            if ($event->command === 'queue:work') {
+            if ($event->command === 'queue:work') { 
+                return;
+            }
+            if ($event->command === 'schedule:run') { 
                 return;
             }
             Log::info('Artisan command finished', [

@@ -1,6 +1,6 @@
 import { Employee } from "./Employee"
 import { Enrollment } from "./Enrollment"
-import { HttpUrl } from "./Interfaces"
+import { Endpoint } from "./Interfaces"
 
 export interface Exam{
     id:number,
@@ -40,7 +40,7 @@ export interface ExamIndex{
     beginTime: string,
     status: string
     enrollmentsCount: number,
-    show: HttpUrl,
+    show: Endpoint,
     capacity: number,
     isCancelled: boolean
 }
@@ -53,6 +53,11 @@ export interface ExamType{
     tasksCount: number,
     minMark: number,
     blocksUrl: string
+}
+
+export interface ExamTypeCompact{
+    id:number,
+    name:string,
 }
 
 export interface ExamReview{

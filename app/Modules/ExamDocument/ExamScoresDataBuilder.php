@@ -4,6 +4,8 @@ namespace App\Modules\ExamDocument;
 
 use App\Enums\ExamDocument;
 use App\Events\ExamDocumentGenerated;
+use App\Models\AttemptAnswer;
+use App\Models\Enrollment;
 use App\Models\Exam;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
@@ -14,6 +16,7 @@ class ExamScoresDataBuilder
         Exam $exam
     ) {
         $this->loadRelations($exam);
+
         event(new ExamDocumentGenerated($exam, ExamDocument::Scores));
 
         return [
@@ -24,6 +27,7 @@ class ExamScoresDataBuilder
 
     public function loadRelations(Exam $exam): void
     {
+        //need_versioning
         $exam->loadMissing([
             'type' => [
                 'blocks' => fn (HasMany $q) => $q->orderBy('order'),
@@ -54,17 +58,17 @@ class ExamScoresDataBuilder
 
     protected function getRows(Exam $exam): Collection
     {
-        return $exam->enrollments->map(function ($enrollment) use ($exam) {
+        return $exam->enrollments->map(function (Enrollment $enrollment) use ($exam) {
             $row = [
                 'fullName' => $enrollment->foreignNational->full_name,
                 $enrollment->attempt?->total_mark ?? '',
             ];
 
             $marks = $enrollment->attempt?->attemptAnswers
-                ->sortBy(function ($answer) {
+                ->sortBy(function (AttemptAnswer $answer) {
                     return $answer->taskVariant?->task?->order ?? 0;
                 })
-                ->map(fn ($answer) => $answer->mark ?? 0);
+                ->map(fn (AttemptAnswer $answer) => $answer->mark ?? 0);
 
             if ($marks === null) {
 

@@ -4,6 +4,7 @@ import { useConfirm } from '@/composables/useConfirm';
 const {isOpen, message, confirmOk, confirmClose} = useConfirm()
 </script>
 
+
 <template>
     <v-dialog
         v-model="isOpen"
@@ -11,32 +12,35 @@ const {isOpen, message, confirmOk, confirmClose} = useConfirm()
         width="400"
         scroll-strategy="none"
     >
-        <v-card class="overflow-hidden rounded-xl">
-            <v-card-text class="px-6 pt-6">
-                <div class="text-xl font-semibold text-high-emphasis">
+        <v-card>
+            <v-card-text class="pa-6 pb-4">
+                <div class="text-title-large text-high-emphasis">
                     Подтвердите действие
                 </div>
 
-                <div class="mt-2 whitespace-pre-line text-sm leading-relaxed text-medium-emphasis">
+                <div class="text-body-medium text-medium-emphasis mt-2" style="white-space: pre-line;">
                     {{ message }}
                 </div>
             </v-card-text>
 
-            <v-card-text class="px-6 pb-6">
-                <div class="flex justify-end gap-2">
-                    <v-btn
-                        variant="text"
-                        @click="confirmClose"
-                    >
-                        Отмена
-                    </v-btn>
+            <v-card-actions class="px-6 pb-6 pt-0">
+                <v-spacer />
 
-                    <v-btn
-                        color="primary"
-                        @click="confirmOk"
-                    >Подтвердить</v-btn>
-                </div>
-            </v-card-text>
+                <v-btn
+                    variant="text"
+                    @click="confirmClose"
+                >
+                    Отмена
+                </v-btn>
+
+                <v-btn
+                    color="primary"
+                    variant="flat"
+                    @click="confirmOk"
+                >
+                    Подтвердить
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>

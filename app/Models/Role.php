@@ -22,4 +22,10 @@ class Role extends Model
     {
         return self::where('name', $role)->firstOrFail();
     }
+
+    public function label()
+    {
+            return __("roles.{$this->name->value}");
+    }
+    
 }

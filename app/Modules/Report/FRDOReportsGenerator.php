@@ -4,6 +4,7 @@ namespace App\Modules\Report;
 
 use App\Enums\ReportType;
 use App\Events\ReportGenerated;
+use App\Http\Controllers\Web\Report\FrdoDto;
 use App\Models\Attempt;
 use App\Modules\Shared\CenterData;
 use Carbon\Carbon;
@@ -24,15 +25,13 @@ class FRDOReportsGenerator
     ) {}
 
     public function execute(
-        string $date,
-        string $type
+        FrdoDto $dto
     ): IWriter {
-        $date = Carbon::parse($date)->setTimezone(
-            CenterData::timeZone()
-        );
+        $date = $dto->getDate();
+        $type = $dto->getType();
 
         $spreadsheet = $this->generateReport(
-            $date,
+            $date->copy(),
             $type
         );
 

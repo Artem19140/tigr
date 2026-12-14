@@ -12,47 +12,57 @@ const form = useForm()
 const back = useForm()
 </script>
 
+
 <template>
     <Head>
         <title>Говорение подготовка</title>
     </Head>
-    <v-container max-width="700">
-        <v-card class="overflow-hidden rounded-xl">
-            <v-card-text class="px-6 py-10 sm:px-10">
 
-                <div class="flex flex-col items-center text-center">
-                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+    <v-container max-width="700" class="py-6">
+        <v-card>
+            <v-card-text class="px-6 py-10">
+                <div class="d-flex flex-column align-center text-center">
+                    <v-avatar
+                        color="primary"
+                        variant="tonal"
+                        size="64"
+                    >
                         <v-icon
                             :icon="mdiAccountClockOutline"
                             size="36"
-                            color="primary"
                         />
-                    </div>
+                    </v-avatar>
 
-                    <h1 class="mt-4 text-2xl font-semibold text-high-emphasis">
+                    <h1 class="text-headline-medium mt-4 text-high-emphasis">
                         Говорение
                     </h1>
 
-                    <div class="mt-2 text-lg font-medium text-medium-emphasis">
+                    <div class="text-title-medium text-medium-emphasis mt-2">
                         {{ foreignNationalName }}
                     </div>
                 </div>
 
-                <div class="mx-auto mt-8 max-w-md rounded-xl bg-gray-50 px-6 py-5 text-center">
-                    <div class="text-base font-semibold text-high-emphasis">
+                <v-alert
+                    type="info"
+                    variant="tonal"
+                    density="comfortable"
+                    class="mx-auto mt-8 text-center"
+                    max-width="28rem"
+                >
+                    <div class="text-body-medium font-weight-medium">
                         Говорение ещё не начато
                     </div>
 
-                    <div class="mt-1 text-sm text-medium-emphasis">
+                    <div class="text-body-small mt-1">
                         Нажмите кнопку ниже, чтобы начать попытку
                     </div>
-                </div>
+                </v-alert>
 
-                <div class="mt-8 flex flex-col items-center justify-center gap-2 sm:flex-row">
+                <div class="d-flex flex-column flex-sm-row align-center justify-center ga-2 mt-8">
                     <v-btn
                         color="primary"
                         size="large"
-                        class="min-w-32"
+                        min-width="128"
                         :loading="form.processing"
                         :disabled="form.processing || back.processing"
                         :prepend-icon="mdiPlay"

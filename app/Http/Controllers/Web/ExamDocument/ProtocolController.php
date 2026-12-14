@@ -33,7 +33,7 @@ class ProtocolController
     ): Response {
         $exam->loadExists(
             $this->relations()
-        );
+        );abort(500);
 
         $this->ensureGenerationAvailable($exam);
 

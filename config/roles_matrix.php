@@ -51,6 +51,7 @@ return [
     EmployeeRole::Director->value => [
         Permission::ForeignNationalsViewAny->value,
         Permission::ForeignNationalsView->value,
+        Permission::ForeignNationalsExport->value,
 
         Permission::AddressesViewAny->value,
         Permission::AddressesCreate->value,
@@ -73,6 +74,9 @@ return [
         Permission::CentersEdit->value,
         Permission::CentersView->value,
         Permission::CountersUpdate->value,
+
+        Permission::MemorandumSecurity->value,
+        Permission::MemorandumSecurityViceRector->value
     ],
 
     EmployeeRole::CenterAdmin->value => [

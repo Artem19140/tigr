@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Web\Report;
 
 use App\Http\Requests\Report\FlatTableRequest;
-use App\Modules\Report\EnsureFlatTableAvailable;
+use App\Http\Resources\ExamType\ExamTypeCompactResource;
+use App\Models\ExamType;
+use App\Modules\Report\FlatTableAvailabilityChecker;
 use App\Modules\Report\FlatTableGenerator;
-use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Inertia\Inertia;
@@ -21,7 +22,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class FlatTableController
 {
     public function __construct(
-        protected EnsureFlatTableAvailable $ensureGenerationAvailable
+        protected FlatTableAvailabilityChecker $checker
     ) {}
 
     #[Get('flat-table/download', 'reports.flat-table.download')]
@@ -29,26 +30,22 @@ class FlatTableController
         FlatTableRequest $request,
         FlatTableGenerator $flatTableGenerator
     ): StreamedResponse {
-        $dateFrom = Carbon::parse($request->validated('dateFrom'));
-        $dateTo = Carbon::parse($request->validated('dateTo'));
 
-        $this->ensureGenerationAvailable->execute(
-            $dateFrom,
-            $dateTo
+        $dto = $request->toDto();
+
+        $this->checker->execute(
+            $dto
         );
 
-        $fileName = "Плоская_таблица_{$dateFrom->format('d.m.Y')}_{$dateTo->format('d.m.Y')}.csv";
+        $dateFrom = $dto->getDateFrom()->copy()->format('d.m.Y');
+        $dateTo = $dto->getDateTo()->copy()->format('d.m.Y');
 
-        return response()->streamDownload(function () use (
-            $flatTableGenerator,
-            $dateFrom,
-            $dateTo
-        ) {
+        $fileName = "Плоская_таблица_{$dateFrom}_{$dateTo}.csv";
+
+        return response()->streamDownload(fn () =>
             $flatTableGenerator->execute(
-                $dateFrom,
-                $dateTo
-            );
-        },
+                $dto
+            ),
             $fileName,
             [
                 'Content-Type' => 'text/csv; charset=UTF-8',
@@ -59,15 +56,17 @@ class FlatTableController
     public function availability(
         FlatTableRequest $request
     ): JsonResponse {
-        $this->ensureGenerationAvailable->execute(
-            Carbon::parse($request->input('dateFrom')),
-            Carbon::parse($request->input('dateTo'))
+        $dto = $request->toDto();
+
+        $this->checker->execute(
+            $dto
         );
 
         return response()->json([
             'redirectUrl' => route('reports.flat-table.download', [
-                'dateFrom' => $request->validated('dateFrom'),
-                'dateTo' => $request->validated('dateTo'),
+                'dateFrom' => $dto->getDateFrom()->copy()->format('Y-m-d'),
+                'dateTo' => $dto->getDateTo()->copy()->format('Y-m-d'),
+                'examTypeId' => $dto->getExamTypeId()
             ]),
         ]);
     }
@@ -77,6 +76,7 @@ class FlatTableController
     {
         return Inertia::render('Report/FlatTable', [
             'availabilityUrl' => route('reports.flat-table.availability'),
+            'examTypes' => ExamTypeCompactResource::collection(ExamType::all())
         ]);
     }
 }

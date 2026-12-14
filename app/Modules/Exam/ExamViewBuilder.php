@@ -15,24 +15,18 @@ class ExamViewBuilder
         $exam->load([
             'examiners',
             'address',
-            'type',
+            'type.version' => fn($q) => $q->validAt($exam->begin_time)
         ]);
 
         if ($employee->can('viewAny', Enrollment::class)) {
             $exam->load(['enrollments' => [
-                'foreignNational',
-                'attempt',
-            ],
+                    'foreignNational',
+                    'attempt',
+                ],
             ]);
 
             $exam->enrollments = $exam->enrollments
                 ->sortBy('foreignNational.surname_normalized');
-
-            $exam->enrollments->each(function (Enrollment $enrollment) use (
-                $exam
-            ) {
-                $enrollment->setRelation('exam', $exam);
-            });
         }
 
         return $exam;
